@@ -1,0 +1,7 @@
+local.properties
+*.jks
+*.keystore
+*signing-password*.gradle/
+**/build/
+.idea/
+.DS_Store
