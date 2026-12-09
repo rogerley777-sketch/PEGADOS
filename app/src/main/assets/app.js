@@ -1,1 +1,9 @@
-const note=document.getElementById('note');document.getElementById('signin').addEventListener('click',()=>note.textContent='Selecciona Google o correo para iniciar sesión.');document.getElementById('google').addEventListener('click',()=>note.textContent='El inicio con Google requiere conectar la autenticación segura.');document.getElementById('email').addEventListener('click',()=>note.textContent='El acceso por correo estará disponible al activar el servicio de cuentas.');
+const notice=document.getElementById('notice');
+const google=document.getElementById('google');
+const email=document.getElementById('email');
+google?.addEventListener('click',()=>{
+  notice.textContent='Inicio con Google: falta conectar las credenciales OAuth seguras.';
+});
+email?.addEventListener('click',()=>{
+  notice.textContent='Acceso por correo: el servicio de cuentas aún no está conectado.';
+});
