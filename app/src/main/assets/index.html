@@ -1,31 +1,15 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07080f"><title>PEGADOS</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060c"><title>PEGADOS</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main class="screen">
-<header class="top"><div class="brand">PEGADOS</div><button class="signin" id="signin">Iniciar sesión</button></header>
-<section class="poster" aria-label="Bienvenido a PEGADOS">
-<div class="flare"></div>
-<div class="film film-a"></div><div class="film film-b"></div>
-<div class="logo-wrap">
-<svg class="logo" viewBox="0 0 420 310" role="img" aria-label="Emblema PEGADOS">
-<defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#aeb7c8"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#737d91"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6a70"/><stop offset=".5" stop-color="#ed001e"/><stop offset="1" stop-color="#720016"/></linearGradient></defs>
-<path d="M75 35 L218 35 Q330 35 330 125 Q330 213 220 213 L167 213 L136 278 L58 278 L130 89 L75 89Z" fill="url(#silver)" stroke="#fff" stroke-width="5"/>
-<path d="M215 68 Q382 34 383 143 Q385 210 273 263 L223 287 L267 208 Q329 172 312 128 Q299 97 243 112Z" fill="url(#red)" stroke="#ff263c" stroke-width="5"/>
-<path d="M191 125 L264 155 L190 190Z" fill="#fa102d" stroke="#fff" stroke-width="5"/>
-</svg>
-<div class="wordmark">PEGADOS</div><div class="redline"></div>
-</div>
-<div class="category-row">
-<div class="category"><span>▣</span><b>Películas</b></div><div class="category"><span>▣</span><b>Series</b></div><div class="category"><span>✦</span><b>Anime</b></div><div class="category"><span>◎</span><b>Documentales</b></div><div class="category"><span>☺</span><b>Infantil</b></div>
-</div>
-<div class="auth">
-<button class="google" id="google"><strong>G</strong>Continuar con Google</button>
-<button class="email" id="email"><span>✉</span>Continuar con correo</button>
-</div>
-<p class="note" id="note">Tu entretenimiento. A tu manera.</p>
-</section>
-</main><script src="app.js"></script></body></html>
+<main class="entry">
+<img class="official-art" src="assets/pegados-entry.png" alt="PEGADOS — entrada oficial">
+<button class="hotspot google" id="google" aria-label="Continuar con Google"></button>
+<button class="hotspot email" id="email" aria-label="Continuar con correo"></button>
+<p id="notice" role="status" aria-live="polite"></p>
+</main>
+<script src="app.js"></script>
+</body></html>
