@@ -1,50 +1,60 @@
-name: Android APK
+name: PEGADOS Android Release
 on:
   push:
-    branches: [main, principal]
-    paths-ignore:
-      - 'releases/**'
+    branches: [main]
+    paths-ignore: ['releases/**']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: pegados-android-build
+  group: pegados-android-release
   cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+      - name: Check signing credentials
+        env:
+          KEYSTORE: ${{ secrets.PEGADOS_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PEGADOS_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PEGADOS_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PEGADOS_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE" || (echo "Missing PEGADOS_KEYSTORE_BASE64" && exit 1)
+          test -n "$STORE_PASSWORD" || (echo "Missing PEGADOS_STORE_PASSWORD" && exit 1)
+          test -n "$KEY_ALIAS" || (echo "Missing PEGADOS_KEY_ALIAS" && exit 1)
+          test -n "$KEY_PASSWORD" || (echo "Missing PEGADOS_KEY_PASSWORD" && exit 1)
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/pegados-release.jks"
+          echo "PEGADOS_KEYSTORE_FILE=$RUNNER_TEMP/pegados-release.jks" >> "$GITHUB_ENV"
+          echo "PEGADOS_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "PEGADOS_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "PEGADOS_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
       - name: Install Gradle
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
-      - name: Build debug APK
-        run: gradle --no-daemon clean assembleDebug
-      - name: Verify APK archive
+      - name: Build signed release APK
+        run: gradle --no-daemon clean assembleRelease
+      - name: Verify APK signature
         run: |
-          APK=app/build/outputs/apk/debug/app-debug.apk
+          APK=app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           unzip -t "$APK"
-          file "$APK"
-      - name: Publish APK into private repository
+          $ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner verify --verbose --print-certs "$APK"
+      - name: Publish signed APK
         run: |
           mkdir -p releases
-          cp app/build/outputs/apk/debug/app-debug.apk releases/PEGADOS-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk releases/PEGADOS-release.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases/PEGADOS-debug.apk
-          if git diff --cached --quiet; then
-            echo "APK unchanged"
-          else
-            git commit -m "Build PEGADOS Android APK"
-            git pull --rebase origin ${{ github.ref_name }}
-            git push origin HEAD:${{ github.ref_name }}
-          fi
+          git add releases/PEGADOS-release.apk
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build signed PEGADOS release APK"
+          git pull --rebase origin main
+          git push origin HEAD:main
