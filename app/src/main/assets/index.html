@@ -3,62 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090e">
-<title>PEGADOS</title>
+<meta name="theme-color" content="#080612">
+<title>PEGADOS · CUPORA COMPANY</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
-  <button class="brand" data-page="inicio" aria-label="PEGADOS inicio"><span class="brand-mark">P<span>▶</span></span><span>PEGADOS</span></button>
-  <button class="profile-button" id="open-login" aria-label="Iniciar sesión">R</button>
+  <button class="brand" data-page="home" aria-label="PEGADOS inicio"><span class="brand-icon">▶</span><span class="brand-text"><b>PEGADOS</b><small>CUPORA COMPANY</small></span></button>
+  <button class="signin" data-page="login">Iniciar sesión</button>
 </header>
-<main id="app" tabindex="-1">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">TU ESPACIO DE ENTRETENIMIENTO</p>
-      <h1>Historias que<br><em>nos mantienen</em><br><em>pegados.</em></h1>
-      <p class="hero-description">Películas, series, anime y mucho más, en un solo lugar.</p>
-      <button class="primary-button" data-page="catalogo">Explorar catálogo <span>→</span></button>
-    </div>
-    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="play-emblem">▶</div></div>
-  </section>
-  <section class="section categories-section">
-    <div class="section-heading"><div><p class="eyebrow">DESCUBRE</p><h2>Explora por categoría</h2></div></div>
-    <div class="category-grid">
-      <button class="category-card" data-category="Películas"><span>🎬</span><strong>Películas</strong><small>Historias para disfrutar</small></button>
-      <button class="category-card" data-category="Series"><span>📺</span><strong>Series</strong><small>Un capítulo más</small></button>
-      <button class="category-card" data-category="Anime"><span>✦</span><strong>Anime</strong><small>Universos extraordinarios</small></button>
-      <button class="category-card" data-category="Documentales"><span>🌐</span><strong>Documentales</strong><small>Descubre el mundo</small></button>
-      <button class="category-card kids-card" data-category="Infantil"><span>🧸</span><strong>Infantil</strong><small>Aventuras para pequeños</small></button>
-    </div>
-  </section>
-  <section class="section featured-section">
-    <p class="eyebrow">PARA TI</p><h2>Tu próxima historia</h2>
-    <div class="empty-catalog"><span class="spark">✦</span><h3>Estamos preparando el catálogo</h3><p>La aplicación ya tiene navegación propia. Los títulos, las carátulas y la reproducción aparecerán al conectar el catálogo autorizado.</p><button class="text-button" data-page="catalogo">Ver catálogo <span>→</span></button></div>
-  </section>
+<main id="app">
+<section class="hero">
+ <p class="micro">PEGADOS / GLOBAL ENTERTAINMENT</p>
+ <p class="status"><i></i> SISTEMA ACTIVO · EXPERIENCIA INMERSIVA</p>
+ <p class="eyebrow">TU MUNDO DE ENTRETENIMIENTO</p>
+ <h1>Siempre hay<br>algo<br><span>que te<br>engancha.</span></h1>
+ <p class="intro">Películas, series, anime, animación y mucho más. Todo tu entretenimiento en un solo lugar.</p>
+ <div class="hero-actions"><button class="gradient-button" data-page="catalog">Explorar catálogo <b>→</b></button><button class="outline-button" data-page="plan">Conoce el plan</button></div>
+ <p class="disclaimer">Una marca de CUPORA · Prototipo en desarrollo · Publicación sujeta a licencias verificadas.</p>
+ <div class="visual-orbit"><div class="poster poster-back">PELÍCULAS</div><div class="poster poster-front">SERIES</div></div>
+</section>
+<section class="discover">
+ <p class="eyebrow">DESCUBRE PEGADOS</p><h2>Todo lo que buscas<br><span>está en PEGADOS.</span></h2>
+ <p>Películas, series, anime y mucho más. Tu mundo de entretenimiento comienza aquí.</p>
+ <div class="category-grid">
+  <button data-category="Películas">🎬<b>Películas</b></button><button data-category="Series">📺<b>Series</b></button><button data-category="Anime">✦<b>Anime</b></button><button data-category="Documentales">🌐<b>Documentales</b></button><button data-category="Infantil">🧸<b>Infantil</b></button>
+ </div>
+</section>
 </main>
-<nav class="bottom-nav" aria-label="Navegación principal">
-  <button class="nav-item active" data-page="inicio"><span>⌂</span>Inicio</button>
-  <button class="nav-item" data-page="catalogo"><span>▦</span>Catálogo</button>
-  <button class="nav-item" data-page="buscar"><span>⌕</span>Buscar</button>
-  <button class="nav-item" data-page="lista"><span>♡</span>Mi lista</button>
-</nav>
-<div class="modal-backdrop" id="auth-modal" hidden>
-  <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <button class="close-button" id="close-login" aria-label="Cerrar">×</button>
-    <div class="auth-brand"><span class="brand-mark">P<span>▶</span></span><b>PEGADOS</b></div>
-    <p class="eyebrow">TU CUENTA</p><h2 id="auth-title">Entra a PEGADOS</h2>
-    <button class="google-button" id="google-login"><b>G</b> Continuar con Google</button>
-    <div class="separator"><span>o con tu correo</span></div>
-    <form id="email-form">
-      <label for="email">Correo electrónico</label><input id="email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
-      <label for="password">Contraseña</label><input id="password" type="password" placeholder="Tu contraseña" autocomplete="current-password" required minlength="6">
-      <button class="primary-button full-button" type="submit">Continuar con correo</button>
-    </form>
-    <button class="text-button forgot-button" id="forgot-password">Olvidé mi contraseña</button>
-    <p class="auth-note" id="auth-note">El acceso seguro se activará al conectar el servicio de cuentas.</p>
-  </section>
-</div>
+<nav class="bottom-nav"><button class="active" data-page="home">⌂<small>Inicio</small></button><button data-page="catalog">▦<small>Catálogo</small></button><button data-page="search">⌕<small>Buscar</small></button><button data-page="list">♡<small>Mi lista</small></button></nav>
 <script src="app.js"></script>
 </body>
 </html>
