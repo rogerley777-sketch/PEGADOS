@@ -1,6 +1,17 @@
 const app=document.getElementById('app');
 const homeMarkup=app.innerHTML;
 const categories=['Películas','Series','Anime','Documentales','Infantil'];
+
+const editorial=[
+ {title:"Horizonte de cristal",type:"Películas",tag:"ARTE CONCEPTUAL",desc:"Una travesía visual por mundos que todavía esperan ser descubiertos."},
+ {title:"Ecos de otro mundo",type:"Series",tag:"COLECCIÓN EDITORIAL",desc:"Cada historia abre una puerta. Cada episodio, un nuevo universo."},
+ {title:"La última frontera",type:"Anime",tag:"UNIVERSO ANIME",desc:"Imaginación, energía y aventura en una identidad creada para PEGADOS."},
+ {title:"Planeta vivo",type:"Documentales",tag:"HISTORIAS REALES",desc:"Una ventana visual a la belleza y los misterios de nuestro planeta."}
+];
+const art={"Películas":"assets/poster-cinema.svg","Series":"assets/poster-series.svg","Anime":"assets/poster-anime.svg","Documentales":"assets/poster-docs.svg","Infantil":"assets/poster-kids.svg"};
+function editorialCards(){return '<div class="title-grid">'+editorial.map((x,i)=>'<button class="title-card" data-title="'+i+'"><img src="'+art[x.type]+'" alt=""><span class="title-tag">'+x.tag+'</span><b>'+x.title+'</b><small>'+x.type+' · CONCEPTO VISUAL</small></button>').join('')+'</div>';}
+function titleMarkup(i){const x=editorial[i];return '<section class="detail-page"><button class="detail-back" data-page="catalog">← VOLVER AL CATÁLOGO</button><div class="detail-art"><img src="'+art[x.type]+'" alt=""></div><div class="detail-copy"><p class="micro">'+x.tag+'</p><h1>'+x.title+'</h1><div class="detail-meta"><span>PEGADOS ORIGINAL</span><span>ARTE CONCEPTUAL</span><span>TE</span></div><p>'+x.desc+'</p><div class="concept-note">PIEZA CONCEPTUAL · NO DISPONIBLE PARA REPRODUCCIÓN</div><button class="gradient-button" data-page="catalog">EXPLORAR CATÁLOGO</button></div></section>';}
+
 const savedKey='pegados.savedCategories.v1';
 let page='home';
 let saved=readSaved();
@@ -14,7 +25,8 @@ function render(name,value){
  page=name;setNav(name);
  if(name==='home'){app.innerHTML=homeMarkup;pageTop();return;}
  if(name==='login'){app.innerHTML=loginMarkup();window.scrollTo(0,0);return;}
- if(name==='catalog'){app.innerHTML='<section class="page"><p class="micro">PEGADOS / CATÁLOGO</p><h1>Explora tu entretenimiento</h1><p>Elige una categoría para explorar. El catálogo de títulos se habilitará al conectar la fuente de contenido autorizada.</p>'+categoryCards(categories)+'</section>';window.scrollTo(0,0);return;}
+ if(name==='catalog'){app.innerHTML='<section class="page"><p class="micro">PEGADOS / CATÁLOGO</p><h1>Explora tu entretenimiento</h1><p>Conceptos visuales de la identidad PEGADOS. No son títulos disponibles para reproducción.</p>'+editorialCards()+'<h2 class="catalog-subhead">Explora por universo</h2>'+categoryCards(categories)+'</section>';window.scrollTo(0,0);return;}
+ if(name==='title'){app.innerHTML=titleMarkup(value);window.scrollTo(0,0);return;}
  if(name==='category'){const isSaved=saved.includes(value);app.innerHTML='<section class="page"><p class="micro">PEGADOS / '+value.toUpperCase()+'</p><h1>'+value+'</h1><p>Esta sección está preparada. Los títulos y la reproducción aparecerán cuando se conecte el catálogo autorizado.</p><button class="gradient-button" data-save="'+value+'">'+(isSaved?'✓ Guardado en Mi lista':'＋ Guardar sección en Mi lista')+'</button><p><button class="outline-button" data-page="catalog">Volver al catálogo</button></p></section>';window.scrollTo(0,0);return;}
  if(name==='search'){app.innerHTML='<section class="page"><p class="micro">PEGADOS / DESCUBRIR</p><h1>Buscar</h1><input id="query" placeholder="Buscar películas, series, anime..." autocomplete="off" style="width:100%;height:55px;padding:14px;border-radius:12px;background:#181127;color:white;border:1px solid #8060a5"><div id="search-results">'+categoryCards(categories)+'</div><p id="search-note">Busca por categoría. Los títulos estarán disponibles al conectar el catálogo.</p></section>';window.scrollTo(0,0);return;}
  if(name==='list'){app.innerHTML='<section class="page"><p class="micro">PEGADOS / PERSONAL</p><h1>Mi lista</h1><p>Tus secciones guardadas en este dispositivo.</p>'+(saved.length?categoryCards(saved):'<p>Aún no guardaste secciones. Explora el catálogo y pulsa “Guardar sección”.</p>')+'</section>';window.scrollTo(0,0);return;}
@@ -22,6 +34,7 @@ function render(name,value){
 }
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-page]');if(p){render(p.dataset.page);return;}
+ const t=e.target.closest('[data-title]');if(t){render('title',Number(t.dataset.title));return;}
  const c=e.target.closest('[data-category]');if(c){render('category',c.dataset.category);return;}
  const s=e.target.closest('[data-save]');if(s){const v=s.dataset.save;saved=saved.includes(v)?saved.filter(x=>x!==v):[...saved,v];persist();render('category',v);return;}
  const a=e.target.closest('[data-auth]');if(a){const m=document.getElementById('auth-message');if(m)m.textContent='El acceso con '+a.dataset.auth+' todavía no está conectado. No se enviaron datos ni se inició sesión.';}
