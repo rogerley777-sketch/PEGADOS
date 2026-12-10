@@ -303,3 +303,24 @@ Verificación: Aardman publica sales@aardman.com como contacto de su equipo de d
 - **Arcade Media:** no hay respuesta comercial confirmada en las capturas actuales.
 
 No contar respuestas automáticas como interés comercial ni como catálogo ofrecido. Mantener seguimiento escrito y no solicitar reuniones.
+
+
+### Siguiente expansión de catálogo — 10 diciembre 2026
+
+| Empresa | Alcance público confirmado | Contacto | Estado |
+|---|---|---|---|
+| Trogon Studios | Licenciamiento de películas y TV para SVOD, AVOD, FAST, TVOD y digital; trabaja con plataformas y broadcasters | info@trogonstudios.com | Borrador Gmail creado; NO enviado |
+| O2 Play | Distribuye películas/series y licencia directamente a plataformas SVOD, AVOD y TVOD; el catálogo web visible está etiquetado 2021, por lo que se solicita inventario actualizado | atendimento@o2play.com | Borrador Gmail creado; NO enviado |
+| Fremantle | Declara más de 40.000 horas de programas terminados y formatos con derechos disponibles por regiones y plataformas, incluyendo streaming y FAST | Formulario oficial de contacto; seleccionar Distribution & Rights | Pendiente preparar envío por formulario; no se inventó email |
+
+Borradores:
+- Trogon: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884194119725643800%2Bmsg-a:r3446805311633977909
+- O2 Play: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884194121248576823%2Bmsg-a:r2999450589677589199
+
+Fuentes oficiales consultadas:
+- Trogon, segmentos de compradores y ventanas SVOD/AVOD/FAST/TVOD: https://trogonstudios.com/
+- O2 Play, licenciamiento directo a plataformas y contacto: https://o2play.com.br/en/
+- Fremantle, catálogo y derechos: https://fremantle.com/distribution
+- Fremantle, formulario general y opción Distribution & Rights: https://fremantle.com/contact
+
+La cifra de 40.000 horas de Fremantle corresponde a su colección global de formatos y programas; no significa que todas esas horas estén disponibles para PEGADOS ni para Latinoamérica. La disponibilidad se debe confirmar por título y territorio.
