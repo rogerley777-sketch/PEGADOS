@@ -295,3 +295,11 @@ Mensajes:
 - Alternativa: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884191268531985321|msg-f:1884191473447742467
 
 Verificación: Aardman publica sales@aardman.com como contacto de su equipo de distribución y describe su catálogo de animación y ventas VOD; Arcade Media publica contacto@arcademedia.mx y declara distribución de anime en más de 17 países de la región. Para Alternativa, el mensaje se envió a distribution@alternativa.film, contacto incluido en la investigación previa; no se ha recibido confirmación de entrega ni respuesta. Los envíos solicitan información por escrito y no proponen reuniones ni aceptan condiciones comerciales.
+
+
+### Respuestas recibidas — 10 diciembre 2026
+- **Alternativa Distribution:** respondió que está revisando su estrategia de distribución y suspendió temporalmente todas las nuevas adquisiciones de películas hasta completar ese proceso. Estado: pausado/no priorizar; no enviar seguimiento comercial por ahora. Su invitación al festival/open call 2027 no constituye una oferta de licenciamiento OTT.
+- **Aardman:** el usuario recibió una respuesta automática del equipo de ventas que confirma recepción e indica que intentarán responder cuando sea posible; advierte que no pueden contestar individualmente todos los correos. Estado: recibido, pendiente de evaluación humana; no es una propuesta ni confirmación de derechos disponibles.
+- **Arcade Media:** no hay respuesta comercial confirmada en las capturas actuales.
+
+No contar respuestas automáticas como interés comercial ni como catálogo ofrecido. Mantener seguimiento escrito y no solicitar reuniones.
