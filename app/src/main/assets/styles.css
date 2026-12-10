@@ -95,3 +95,7 @@
 .detail-copy>p:not(.micro){color:#c4bacd;line-height:1.7;font-size:14px}
 .concept-note{border:1px solid #b779ff55;background:#54216b2e;border-radius:8px;padding:12px;margin:20px 0;color:#d9b6ff;font-size:9px;letter-spacing:1px;font-weight:900}
 @media(min-width:700px){.title-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.detail-page{display:grid;grid-template-columns:minmax(300px,420px) minmax(300px,1fr);gap:40px;padding:45px 9vw}.detail-back{grid-column:1/-1}.detail-art{width:100%}.detail-copy{margin:10px 0}}
+
+
+.category-empty{display:flex;flex-direction:column;gap:8px;margin:24px 0;padding:24px 18px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(135deg,#251435,#100d19)}
+.category-empty b{font-size:17px}.category-empty span{font-size:12px;color:#aaa1b6;line-height:1.6}
