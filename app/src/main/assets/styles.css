@@ -171,3 +171,16 @@
 .welcome-footer{margin:0;color:#a99ab4;font-size:10px;letter-spacing:.5px}
 @media(min-width:700px){.welcome-screen{padding-top:22px}.welcome-frame{border:1px solid #b879e866;border-radius:18px;box-shadow:0 25px 90px #0006;padding:0 34px 25px}.welcome-hero{padding-top:52px}.welcome-art{height:205px}.welcome-auth{padding-bottom:20px}.welcome-google,.welcome-email{min-height:76px}}
 @media(max-width:390px){.welcome-screen{padding-left:7px;padding-right:7px}.welcome-frame{padding-left:9px;padding-right:9px}.welcome-brand{padding-top:20px}.welcome-logo{width:56px;height:56px;font-size:38px}.welcome-hero{padding-top:38px}.welcome-art{height:165px}.welcome-screen-card{width:116px;height:130px}.welcome-orbit{width:42px;height:42px}.welcome-google,.welcome-email{min-height:64px}.welcome-session{font-size:10px}}
+
+
+/* PEGADOS auth form */
+.email-auth-form{display:grid;gap:10px;margin:14px 0 8px;padding:17px;border:1px solid #ffffff30;border-radius:14px;background:#100a19cc;text-align:left}
+.email-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:5px}
+.email-auth-tabs button{min-height:38px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff08;color:#e7d8f3;font-weight:800;font-size:12px}
+.email-auth-tabs button.selected{background:#6b318a;border-color:#c28be9;color:#fff}
+.email-auth-form label{font-size:11px;color:#e4d4ef;font-weight:800;margin-top:4px}
+.email-auth-form input{width:100%;min-height:48px;border:1px solid #ffffff35;border-radius:9px;padding:12px 13px;background:#090711;color:#fff;font:inherit;font-size:14px;outline:none}
+.email-auth-form input:focus{border-color:#c18cff;box-shadow:0 0 0 2px #a45dff33}
+.email-auth-form .email-submit{width:100%;margin-top:6px}
+.auth-message.error{color:#ffb5bd}
+button:disabled{cursor:wait}
