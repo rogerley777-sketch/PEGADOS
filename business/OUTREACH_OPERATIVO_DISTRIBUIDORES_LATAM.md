@@ -247,3 +247,13 @@ Enlaces a los mensajes enviados:
 - Dori Media: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884162656159817508|msg-f:1884190947628178537
 - Studio 100: https://mail.google.com/mail/?authuser=roger777@gmail.com#all/thread-f:1884162657533370164|msg-f:1884190948977015621
 - Amashort: https://mail.google.com/mail/?authuser=roger777@gmail.com#all/thread-f:1884162659249259998|msg-f:1884190950922476956
+
+
+### Seguimiento de respuestas y corrección — 10 diciembre 2026
+- **Amashort:** el primer envío a hello@amashort.com rebotó con “dirección no encontrada”; no debe contarse como entregado. Se verificó info@amashort.com en publicaciones oficiales de Amashort/LinkedIn y se reenvió allí la consulta. Enlace: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884191178345708719|msg-f:1884191179934298007. El reenvío figura como enviado; no hay confirmación de lectura ni respuesta.
+- **DMD/CINDIE:** Maurice van Sabben respondió que CINDIE funciona como servicio curado SVOD/AVOD/FAST, no como catálogo para licenciar título por título. Solicitó situación corporativa, países/fecha de lanzamiento, proyección de usuarios/dispositivos y stack técnico. Se preparó una respuesta por escrito y quedó como borrador sin enviar: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884160132015131032. La respuesta declara PEGADOS en preparación, sin constitución empresarial afirmada, sin países/fecha definidos, sin base activa ni proyección validada; menciona desarrollo preliminar web/Android y Supabase previsto para autenticación/catálogo, con CMS OTT, reproductor y sistema publicitario aún no cerrados. También pregunta por escrito si CINDIE ofrece distribución, canal de marca blanca o asociación para OTT externa.
+- **SOFA/Synapse:** respuesta automática que deriva todas las solicitudes al formulario https://sofadigital.com/form; no es una propuesta ni aceptación comercial.
+
+Fuentes Amashort:
+- Contacto info@amashort.com publicado en su perfil oficial de LinkedIn y publicaciones: https://ar.linkedin.com/company/amashort
+- Web oficial: https://www.amashort.com/es/quienes-somos
