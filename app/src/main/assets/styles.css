@@ -48,3 +48,27 @@
 .category:after{background:linear-gradient(0deg,#07070df7 0%,#07070d55 46%,#07070d00 100%)}
 .category b{font-size:19px;text-shadow:0 2px 12px #000}
 @media(min-width:700px){.category{min-height:240px}}
+
+
+/* PEGADOS discovery editorial shelf */
+.shelf-section{padding:38px 18px 42px;background:#090811;border-top:1px solid #ffffff14;overflow:hidden}
+.shelf-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.shelf-heading .eyebrow{margin-bottom:10px}
+.shelf-heading h2{font-size:clamp(29px,7vw,37px);line-height:1.05;letter-spacing:-1.4px;margin:0}
+.shelf-heading h2 span{background:linear-gradient(95deg,#bf80ff,#43d7ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shelf-tag{font-size:7px;letter-spacing:1.2px;color:#c8a4f5;border:1px solid #a66cda66;padding:7px 8px;border-radius:30px;white-space:nowrap;margin-bottom:4px}
+.shelf-track{display:flex;gap:12px;overflow-x:auto;padding:3px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#7545a2 #171020}
+.shelf-card{position:relative;isolation:isolate;flex:0 0 72%;min-height:205px;border:1px solid #ffffff32;border-radius:12px;padding:15px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;scroll-snap-align:start;box-shadow:0 12px 26px #0006}
+.shelf-card:before{content:"";position:absolute;z-index:-2;inset:0;background-size:cover;background-position:center;transition:transform .35s ease}
+.shelf-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#07070df5 0%,#07070d60 60%,#07070d08 100%)}
+.shelf-card:active:before{transform:scale(1.04)}
+.shelf-cinema:before{background-image:url("assets/poster-cinema.svg")}
+.shelf-series:before{background-image:url("assets/poster-series.svg")}
+.shelf-anime:before{background-image:url("assets/poster-anime.svg")}
+.shelf-docs:before{background-image:url("assets/poster-docs.svg")}
+.shelf-number{position:absolute;top:13px;left:14px;font-size:10px;letter-spacing:2px;color:#ffffffc9}
+.shelf-label{font-size:8px;letter-spacing:1.7px;color:#e9d8ff;margin-bottom:auto}
+.shelf-card b{font-size:25px;line-height:1.02;letter-spacing:-.8px;margin:30px 0 14px;text-shadow:0 2px 14px #000}
+.shelf-card i{font-size:10px;font-style:normal;letter-spacing:1px;color:#d9b4ff;font-weight:900}
+.shelf-note{font-size:9px;line-height:1.55;color:#837b90;margin:3px 2px 0}
+@media(min-width:700px){.shelf-section{padding:55px 9vw}.shelf-card{flex-basis:260px;min-height:280px}.shelf-heading h2{font-size:42px}}
