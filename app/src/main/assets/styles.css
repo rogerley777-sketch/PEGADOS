@@ -376,3 +376,6 @@ body.auth-gate #app{min-height:100vh}
  .hero-bottom{font-size:7px;padding:12px 14px}
  .category{min-height:158px}
 }
+
+/* Personal discovery shortcut */
+.return-strip{display:flex;align-items:center;gap:13px;padding:20px 17px;background:linear-gradient(105deg,#171027,#10151e);border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14}.return-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#a45dff,#36cbe6);font-size:20px;box-shadow:0 7px 22px #813de544}.return-copy{min-width:0;display:flex;flex-direction:column;gap:4px}.return-copy small{font-size:8px;letter-spacing:1.6px;color:#66dbe9;font-weight:900}.return-copy b{font-size:13px;line-height:1.3}.return-copy span{font-size:10px;line-height:1.4;color:#bcb4c9}.return-strip>button{margin-left:auto;flex:0 0 auto;border:1px solid #a875e9;border-radius:9px;background:#211532;padding:10px 11px;color:#e5d4ff;font-size:9px;font-weight:900;letter-spacing:.6px}.return-strip>button b{font-size:13px;margin-left:4px}@media(min-width:700px){.return-strip{padding:22px 9vw}.return-copy b{font-size:15px}.return-copy span{font-size:11px}}
