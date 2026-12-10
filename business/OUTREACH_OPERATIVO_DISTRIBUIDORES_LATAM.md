@@ -183,3 +183,22 @@ Se enviaron consultas iniciales y, posteriormente, una aclaración por correo de
 2. Personalizar primero Habanero y Glowstar; no mandar el mismo texto genérico.
 3. Completar el formulario de Grupo SOFA con información concreta y solicitar derivación a adquisiciones/licenciamiento OTT.
 4. Antes de enviar nuevos correos, revisar destinatario, rol, catálogo, objetivo y texto final. No aceptar mínimos, anticipos, exclusividades ni compromisos sin aprobación expresa del fundador.
+
+
+### Propuestas personalizadas preparadas — 10 diciembre 2026
+Se prepararon dos borradores en Gmail. **No se han enviado.** Están personalizados según el tipo de catálogo y los datos publicados por cada empresa.
+
+| Empresa | Destinatario verificado | Enfoque del mensaje | Estado |
+|---|---|---|---|
+| Habanero Film Sales | acalvino@habanerofilmsales.com (Alfredo Calvino, Sales & Acquisitions) | Cine latinoamericano/caribeño; selección curada, títulos disponibles, derechos digitales por territorio y opciones de participación en ingresos | Borrador Gmail creado; pendiente de revisión |
+| Glowstar Media | karina@glowstar-media.com (Karina Spina, International Sales) | Catálogo de contenidos terminados, series, factual/entretenimiento e infantil; inventario y matriz de derechos OTT | Borrador Gmail creado; pendiente de revisión |
+
+Borradores:
+- Habanero: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884162537398816368%2Bmsg-a:r-6363048264415106828
+- Glowstar: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884162538228914279%2Bmsg-a:r1737674983608594291
+
+Criterio de redacción: PEGADOS se describe como proyecto OTT en desarrollo. Se pregunta si pueden evaluar participación sobre ingresos efectivamente generados sin anticipo ni mínimo garantizado; se reconoce que pueden proponer otras estructuras, sin aceptar ninguna. Se solicita primero catálogo y disponibilidad real de derechos. No se promete fecha de lanzamiento, usuarios, financiación ni capacidad de pago.
+
+Fuentes de verificación:
+- Habanero, enfoque y modelo compartido: https://habanerofilmsales.com/about-us ; catálogo/servicios: https://habanerofilmsales.com/services ; contacto directo de Alfredo: https://habanerofilmsales.com/contact
+- Glowstar, catálogo y solicitud del catálogo vigente: https://glowstar-media.com/gestion-de-contenidos/ ; contacto de ventas internacionales: https://glowstar-media.com/quienes-somos/
