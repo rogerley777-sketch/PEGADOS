@@ -36,3 +36,15 @@
 .hero-index{right:9%;bottom:8px;z-index:2;color:#e9d9ff;text-shadow:0 2px 12px #090611}
 @media(min-width:700px){.hero-art{position:absolute;right:2%;top:145px;width:48%;height:470px;aspect-ratio:auto;margin:0}.hero-art-image{width:115%;height:100%;max-height:none;transform:translateX(-4%)}.hero-index{right:15%;bottom:18px}}
 @media(max-width:390px){.hero-art{height:auto;aspect-ratio:1.22/1;margin-top:0}.hero-art-image{width:120%;transform:translateX(-8%)}}
+
+
+/* Category art cards: bespoke PEGADOS poster artwork */
+.category-movies:before{background-image:linear-gradient(0deg,#09070ff2 0%,#09070f30 70%),url("assets/poster-cinema.svg");background-size:cover;background-position:center}
+.category-series:before{background-image:linear-gradient(0deg,#09070ff2 0%,#09070f30 70%),url("assets/poster-series.svg");background-size:cover;background-position:center}
+.category-anime:before{background-image:linear-gradient(0deg,#09070ff2 0%,#09070f30 70%),url("assets/poster-anime.svg");background-size:cover;background-position:center}
+.category-docs:before{background-image:linear-gradient(0deg,#09070ff2 0%,#09070f30 70%),url("assets/poster-docs.svg");background-size:cover;background-position:center}
+.category-kids:before{background-image:linear-gradient(0deg,#09070ff2 0%,#09070f30 70%),url("assets/poster-kids.svg");background-size:cover;background-position:center}
+.category{min-height:190px;border-radius:13px;border-color:#ffffff2c;box-shadow:inset 0 0 35px #07070c22,0 12px 26px #00000024}
+.category:after{background:linear-gradient(0deg,#07070df7 0%,#07070d55 46%,#07070d00 100%)}
+.category b{font-size:19px;text-shadow:0 2px 12px #000}
+@media(min-width:700px){.category{min-height:240px}}
