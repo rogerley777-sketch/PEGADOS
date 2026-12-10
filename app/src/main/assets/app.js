@@ -76,7 +76,7 @@ function statusLabel(v){return ({pending:'Pendiente de revisión',under_review:'
 async function loadMySubmissions(){const el=document.getElementById('my-submissions');if(!el)return;const s=await freshSession();if(!s){el.innerHTML='<p>Inicia sesión para consultar tus propuestas.</p>';return;}try{const r=await fetch(SUPABASE_URL+'/rest/v1/producer_title_submissions?select=id,title,content_type,status,created_at,proposed_fee,proposed_currency&owner_user_id=eq.'+encodeURIComponent(s.user.id)+'&order=created_at.desc',{headers:authHeaders(s.access_token)});const rows=await r.json();if(!r.ok)throw new Error(rows.message||'No se pudieron cargar las propuestas.');el.innerHTML=rows.length?'<div class="submission-list">'+rows.map(x=>'<article class="submission-card"><div><b>'+safeText(x.title)+'</b><span>'+safeText(x.content_type)+'</span></div><strong>'+safeText(statusLabel(x.status))+'</strong><small>'+new Date(x.created_at).toLocaleDateString('es-PE')+(x.proposed_fee!==null?' · '+safeText(x.proposed_fee)+' '+safeText(x.proposed_currency):'')+'</small></article>').join('')+'</div>':'<div class="category-empty"><b>Aún no has presentado títulos.</b><span>Envía tu primera obra desde PEGADOS PARTNERS.</span><button class="gradient-button" data-page="partners">PRESENTAR CONTENIDO →</button></div>';}catch(e){el.innerHTML='<p class="auth-message error">'+safeText(e.message)+'</p>';}}
 
 function render(name,value){
- page=name;setNav(name);
+ page=name;document.body.classList.toggle('auth-gate',name==='login');setNav(name);
  if(name==='home'){app.innerHTML=homeMarkup;pageTop();return;}
  if(name==='login'){app.innerHTML=loginMarkup();window.scrollTo(0,0);return;}
  if(name==='account'){app.innerHTML=accountMarkup();window.scrollTo(0,0);return;}
@@ -102,4 +102,5 @@ document.addEventListener('input',e=>{
  if(e.target.id==='query'){const q=e.target.value.trim().toLocaleLowerCase('es');const hits=categories.filter(c=>c.toLocaleLowerCase('es').includes(q));const titles=editorial.map((x,i)=>({...x,index:i})).filter(x=>(x.title+' '+x.type).toLocaleLowerCase('es').includes(q));const target=document.getElementById('search-results');if(target)target.innerHTML=q?((titles.length?'<div class="title-grid">'+titles.map(x=>'<button class="title-card" data-title="'+x.index+'"><img src="'+art[x.type]+'" alt=""><b>'+x.title+'</b><small>'+x.type+' · CONCEPTO VISUAL</small></button>').join('')+'</div>':'')+(hits.length?categoryCards(hits):'')):(categoryCards(categories)+editorialCards());const note=document.getElementById('search-note');if(note)note.textContent=q?(titles.length||hits.length?'Resultados conceptuales. No son títulos disponibles para reproducción.':'No encontramos coincidencias.'):'Busca categorías o explora las piezas conceptuales. Los títulos comerciales se añadirán con sus licencias.';}
 });
 
+render(getSession()&&getSession().user?'home':'login');
 handleAuthCallback();
