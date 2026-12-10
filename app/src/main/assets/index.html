@@ -9,10 +9,17 @@
 </head>
 <body>
 <main class="entry">
-  <img class="official-art" src="assets/pegados-entry.webp" alt="PEGADOS">
-  <button class="hotspot google" id="google" aria-label="Continuar con Google"></button>
-  <button class="hotspot email" id="email" aria-label="Continuar con correo"></button>
-  <button class="hotspot forgot" id="forgot" aria-label="Olvidaste tu contraseña"></button>
+  <section class="art-frame" aria-label="Pantalla de acceso PEGADOS">
+    <img class="official-art" src="assets/pegados-entry.webp" alt="PEGADOS: películas, series, anime, documentales e infantil">
+    <button class="hotspot category movies" data-category="Películas" aria-label="Películas"></button>
+    <button class="hotspot category series" data-category="Series" aria-label="Series"></button>
+    <button class="hotspot category anime" data-category="Anime" aria-label="Anime"></button>
+    <button class="hotspot category docs" data-category="Documentales" aria-label="Documentales"></button>
+    <button class="hotspot category kids" data-category="Infantil" aria-label="Infantil"></button>
+    <button class="hotspot google" id="google" aria-label="Continuar con Google"></button>
+    <button class="hotspot email" id="email" aria-label="Continuar con correo"></button>
+    <button class="hotspot forgot" id="forgot" aria-label="Olvidaste tu contraseña"></button>
+  </section>
   <p id="notice" role="status" aria-live="polite"></p>
 </main>
 <script src="app.js"></script>
