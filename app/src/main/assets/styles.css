@@ -184,3 +184,38 @@
 .email-auth-form .email-submit{width:100%;margin-top:6px}
 .auth-message.error{color:#ffb5bd}
 button:disabled{cursor:wait}
+
+
+/* PEGADOS PARTNERS — direct submissions from studios and independent creators */
+.partners-invite{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0;padding:36px 20px 42px;overflow:hidden;border-top:1px solid #b879e844;background:radial-gradient(ellipse at 80% 40%,#63308066,transparent 45%),linear-gradient(135deg,#1b1028,#0a0911)}
+.partners-invite>div:first-child{max-width:620px}
+.partners-invite .eyebrow{font-size:9px;letter-spacing:2px;color:#d3a2f5;font-weight:900}
+.partners-invite h2{font-size:clamp(28px,7vw,44px);line-height:1.04;letter-spacing:-1.4px;margin:10px 0 12px}
+.partners-invite h2 span{background:linear-gradient(90deg,#d8a2ff,#55d9eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.partners-invite p:not(.eyebrow){max-width:580px;color:#c6bbd0;font-size:13px;line-height:1.7}
+.partners-invite .gradient-button{margin-top:10px;min-height:52px;padding:0 22px}
+.partners-invite-mark{flex:0 0 90px;width:90px;height:90px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#bd59e8,#321348);box-shadow:0 12px 40px #c33be955;font-size:60px;font-weight:950}
+.partners-invite-mark span{font-size:14px;color:#7ce6f5;align-self:start;margin:12px 0 0 -18px}
+.partners-page{max-width:900px;margin:0 auto;padding:28px 18px 65px}
+.partners-page>h1{font-size:clamp(36px,9vw,58px);line-height:1.02;letter-spacing:-2px;margin:8px 0 15px}
+.partners-page>h1 span{background:linear-gradient(90deg,#d8a2ff,#55d9eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.partners-page>p:not(.micro){color:#c7bdcf;font-size:14px;line-height:1.7}
+.partner-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0 35px}
+.partner-benefits>div{display:flex;flex-direction:column;gap:8px;min-height:125px;padding:14px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08}
+.partner-benefits b{font-size:10px;color:#c68aff;letter-spacing:2px}
+.partner-benefits strong{font-size:13px}
+.partner-benefits small{font-size:10px;line-height:1.5;color:#a99eb4}
+.partner-form{display:grid;gap:11px;padding:20px;border:1px solid #ffffff25;border-radius:16px;background:linear-gradient(145deg,#171020,#0d0b13);box-shadow:0 18px 50px #0005}
+.partner-form h2{font-size:21px;margin:9px 0 3px}
+.partner-form label{font-size:11px;font-weight:800;color:#ded0eb}
+.partner-form input,.partner-form textarea,.partner-form select{width:100%;min-height:47px;padding:12px;border:1px solid #ffffff30;border-radius:9px;background:#090811;color:#fff;font:inherit;font-size:13px}
+.partner-form textarea{resize:vertical;min-height:105px}
+.partner-form input:focus,.partner-form textarea:focus,.partner-form select:focus{outline:1px solid #bb80e8;border-color:#bb80e8}
+.partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.partner-grid>div{display:grid;gap:8px;min-width:0}
+.partner-divider{height:1px;background:#ffffff20;margin:14px 0 7px}
+.partner-check{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.partner-check input{width:18px;min-height:18px;flex:0 0 18px;margin:0;accent-color:#a45dff}
+.partner-legal{font-size:10px;line-height:1.6;color:#a99eb4}
+@media(max-width:520px){.partners-invite-mark{display:none}.partner-benefits{grid-template-columns:1fr}.partner-benefits>div{min-height:0}.partner-form{padding:15px}.partner-grid{grid-template-columns:1fr}}
+@media(min-width:800px){.partners-invite{padding:55px 9vw}.partners-page{padding:45px 35px 75px}.partner-form{padding:30px}}
