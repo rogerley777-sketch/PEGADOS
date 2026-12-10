@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090d"><title>PEGADOS</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060c">
+<title>PEGADOS</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#" aria-label="PEGADOS inicio"><span class="brand-mark">P</span><span>PEGADOS</span></a><button class="avatar" id="profileBtn" aria-label="Perfil">R</button></header>
-<main id="view" tabindex="-1">
-<section class="hero"><div class="eyebrow">TU ESPACIO DE ENTRETENIMIENTO</div><h1>Historias que<br><em>nos mantienen pegados.</em></h1><p>Películas, series, anime y mucho más, en un solo lugar.</p><button class="primary" data-go="catalogo">Explorar catálogo <span>→</span></button><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div></section>
-<section class="section"><div class="section-head"><div><div class="eyebrow">DESCUBRE</div><h2>Explora por categoría</h2></div></div><div class="categories">
-<button class="category" data-category="Películas"><span>🎬</span><b>Películas</b></button><button class="category" data-category="Series"><span>📺</span><b>Series</b></button><button class="category" data-category="Anime"><span>🍥</span><b>Anime</b></button><button class="category" data-category="Documentales"><span>🌎</span><b>Documentales</b></button><button class="category" data-category="Infantil"><span>🧸</span><b>Infantil</b></button>
-</div></section>
-<section class="section featured"><div class="section-head"><div><div class="eyebrow">PARA TI</div><h2>Tu próxima historia</h2></div></div><div class="empty-card"><div class="empty-icon">✦</div><h3>El catálogo se está preparando</h3><p>Esta versión ya tiene navegación y búsqueda. Los títulos y la reproducción aparecerán cuando se conecte el catálogo autorizado.</p><button class="text-btn" data-go="catalogo">Ver catálogo <span>→</span></button></div></section>
+<main class="entry">
+  <img class="official-art" src="assets/pegados-entry.jpg" alt="PEGADOS">
+  <button class="hotspot google" id="google" aria-label="Continuar con Google"></button>
+  <button class="hotspot email" id="email" aria-label="Continuar con correo"></button>
+  <button class="hotspot forgot" id="forgot" aria-label="Olvidaste tu contraseña"></button>
+  <p id="notice" role="status" aria-live="polite"></p>
 </main>
-<nav class="bottom-nav" aria-label="Navegación principal"><button class="nav-item active" data-page="inicio"><span>⌂</span>Inicio</button><button class="nav-item" data-page="catalogo"><span>▦</span>Catálogo</button><button class="nav-item" data-page="buscar"><span>⌕</span>Buscar</button><button class="nav-item" data-page="mi-lista"><span>♡</span>Mi lista</button></nav>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+</body>
+</html>
