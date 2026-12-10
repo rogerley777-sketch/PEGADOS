@@ -119,3 +119,67 @@ Completar únicamente con datos reales:
 - Presentación comercial de PEGADOS y estado real del proyecto.
 
 No enviar como si PEGADOS fuera una sociedad constituida si todavía no lo está. Si se presenta como proyecto en desarrollo, decirlo expresamente.
+
+
+---
+
+## ACTUALIZACIÓN DE CONTROL — 10 DICIEMBRE 2026
+
+Esta sección prevalece sobre los estados antiguos de borrador que aparecen arriba. El registro histórico no se elimina.
+
+### Contactos enviados y aclaración posterior
+Se enviaron consultas iniciales y, posteriormente, una aclaración por correo dentro de cada conversación para precisar que PEGADOS solicita propuestas documentadas por escrito y no reuniones introductorias. La aclaración pide inventario, derechos por territorio/modalidad, exclusividad, condiciones económicas, materiales y borrador contractual. No implica aceptación de condiciones ni compromiso económico.
+
+| Empresa | Contacto usado | Consulta inicial | Aclaración | Estado comprobado |
+|---|---|---|---|---|
+| Screenbright Media | asantos@screenbright.net | Enviada | Enviada | Sin respuesta comercial comprobada |
+| Playmakers | info@playmakers.com.ar | Enviada | Enviada | Sin respuesta comercial comprobada |
+| Comarex | sales@comarex.tv | Enviada | Enviada | Sin respuesta comercial comprobada; validar que el buzón sea el canal adecuado |
+| Foton Distribution | info@fotondistribution.com | Enviada | Enviada | Sin respuesta comercial comprobada |
+| CDC United Network | jimmy@cdcun.com | Enviada | Enviada | Sin respuesta comercial comprobada |
+| DMD Limited | info@dmdlimited.com | Enviada | Enviada | Sin respuesta comercial comprobada |
+| Synapse / Grupo SOFA | info@synapse.com.br | Enviada | Enviada | Respuesta automática recibida: Grupo SOFA centraliza solicitudes en https://sofadigital.com/form; falta completar formulario con dossier detallado |
+| Spot Films | sales@spotfilms.com | Enviada | Enviada | Sin respuesta comercial comprobada |
+| Pragda | marta@pragda.com | Enviada | Enviada | Sin respuesta comercial comprobada |
+
+**Importante:** “Enviada” significa que el correo salió desde Gmail; no significa que haya sido leído, aceptado ni que exista una negociación activa. No se ha confirmado catálogo licenciado, exclusividad ni acuerdo con ninguno.
+
+### Nuevos prospectos investigados — aún NO contactados
+
+#### 1. Habanero Film Sales — prioridad para cine latinoamericano/caribeño
+- Web: https://habanerofilmsales.com/
+- Contactos publicados en su web: Alfredo Calvino — acalvino@habanerofilmsales.com; Patricia Martin — patriciamartin@habanerofilmsales.com; buzón general hello@habanerofilmsales.com.
+- Encaje: agencia internacional independiente centrada en largometrajes latinoamericanos y caribeños, ficción y no ficción; trabaja con distribuidores, broadcasters y outlets digitales.
+- Señal comercial relevante: su web describe un modelo de negocio de ingresos compartidos favorable a productores. Esto NO confirma que acepte el modelo específico de PEGADOS ni que todos los títulos estén disponibles para SVOD/AVOD/FAST.
+- Riesgo/limitación: parece una agencia boutique y su catálogo no debe asumirse como biblioteca masiva. Puede aportar diferenciación regional, no necesariamente volumen suficiente para lanzar toda la plataforma.
+- Fuentes: https://habanerofilmsales.com/about-us ; https://habanerofilmsales.com/services ; https://habanerofilmsales.com/contact
+- Estado: investigado; no enviado. Próximo paso: preparar propuesta personalizada solicitando catálogo completo y derechos OTT por país/modalidad.
+
+#### 2. Glowstar Media — prioridad alta para series, factual, infantil y formatos
+- Web: https://glowstar-media.com/
+- Contacto de ventas internacionales publicado en su web: karina@glowstar-media.com. Buzón de catálogo: sales@glowstar-media.com.
+- Encaje: distribuye producciones terminadas y formatos de ficción/no ficción; solicita por correo su catálogo actualizado. Ha anunciado representación regional de contenidos infantiles y acuerdos de distribución para Latinoamérica.
+- Riesgo/limitación: no se ha verificado el número total de títulos/horas ni qué derechos OTT están disponibles país por país. Algunos títulos pueden tener ventanas o territorios ya comprometidos.
+- Fuentes: https://glowstar-media.com/gestion-de-contenidos/ ; https://glowstar-media.com/who-we-are/ ; https://glowstar-media.com/novedades/
+- Estado: investigado; no enviado. Próximo paso: pedir catálogo actualizado y matriz de derechos, con foco en series e infantil; consultar revenue share sin mínimo garantizado como alternativa, no como condición impuesta.
+
+#### 3. Grey Juice Lab — proveedor/aggregator potencial, no tratar como licensor confirmado
+- Web: https://www.greyjuicelab.com/
+- Contacto publicado: info@greyjuicelab.com.
+- Encaje: servicios de estrategia y adquisición de contenidos, gestión de derechos, procesamiento, entrega, metadata, marketing y reporting OTT; trabaja con estudios y distribuidores internacionales.
+- Riesgo/limitación: su rol público es principalmente de agregación y servicios para operadores. No asumir que es dueño del catálogo ni que puede licenciar directamente. Consultar si puede presentar titulares de derechos que acepten revenue share y si su servicio exige fees.
+- Fuentes: https://www.greyjuicelab.com/services/content-aggregation ; https://www.greyjuicelab.com/
+- Estado: investigado; no enviado. Próximo paso: solo contactar con consulta de modelo de servicio, fees y acceso a licenciatarios; no presentar como proveedor de catálogo confirmado.
+
+#### 4. Under The Milky Way — encaje indirecto; baja prioridad para suministro de biblioteca
+- Web: https://www.underthemilkyway.com/
+- Encaje: agregador y distribuidor digital que conecta titulares de derechos con plataformas VOD, con actividad internacional y red de plataformas.
+- Riesgo/limitación: la información pública describe principalmente distribución de películas de los titulares hacia plataformas como Apple, Amazon y Google; no confirma que suministre un catálogo a una OTT nueva como PEGADOS. Puede ser un canal para titulares individuales, no necesariamente un licenciante.
+- Fuentes: https://www.underthemilkyway.com/services ; https://www.underthemilkyway.com/
+- Estado: investigado; no contactar por ahora salvo que confirme servicio de adquisición/licenciamiento entrante para plataformas.
+
+### Próximo trabajo antes de nuevos envíos
+1. Preparar dossier institucional breve de PEGADOS, describiendo honestamente el estado de proyecto en desarrollo y el modelo comercial propuesto.
+2. Personalizar primero Habanero y Glowstar; no mandar el mismo texto genérico.
+3. Completar el formulario de Grupo SOFA con información concreta y solicitar derivación a adquisiciones/licenciamiento OTT.
+4. Antes de enviar nuevos correos, revisar destinatario, rol, catálogo, objetivo y texto final. No aceptar mínimos, anticipos, exclusividades ni compromisos sin aprobación expresa del fundador.
