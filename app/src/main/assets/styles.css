@@ -219,3 +219,15 @@ button:disabled{cursor:wait}
 .partner-legal{font-size:10px;line-height:1.6;color:#a99eb4}
 @media(max-width:520px){.partners-invite-mark{display:none}.partner-benefits{grid-template-columns:1fr}.partner-benefits>div{min-height:0}.partner-form{padding:15px}.partner-grid{grid-template-columns:1fr}}
 @media(min-width:800px){.partners-invite{padding:55px 9vw}.partners-page{padding:45px 35px 75px}.partner-form{padding:30px}}
+
+/* PEGADOS platform identity + account modules */
+.brand-icon{overflow:hidden;padding:0;background:#100c1d;border:1px solid #c58bff66}.brand-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.account-page{max-width:850px;margin:0 auto;padding:32px 18px 70px}.account-page>h1{font-size:clamp(36px,9vw,58px);letter-spacing:-2px;margin:8px 0 16px}
+.account-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #ffffff25;border-radius:15px;background:linear-gradient(120deg,#21132e,#11101b);margin:24px 0}
+.account-avatar{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:950;background:linear-gradient(140deg,#b85cff,#32cde5)}
+.account-card>div:last-child{display:grid;gap:5px}.account-card span{font-size:12px;color:#bfb4cb;overflow-wrap:anywhere}
+.account-actions{display:grid;gap:10px;margin:20px 0}.account-action{position:relative;display:grid;gap:6px;text-align:left;padding:17px 45px 17px 16px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff08}
+.account-action b{font-size:15px}.account-action span{font-size:11px;line-height:1.5;color:#bdb2c9}.account-action i{position:absolute;right:16px;top:22px;font-style:normal;font-size:18px;color:#d4a0ff}
+.account-signout{width:100%;min-height:48px}.submission-list{display:grid;gap:10px;margin:20px 0}.submission-card{display:grid;gap:8px;padding:16px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff08}
+.submission-card>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.submission-card>div b{font-size:15px}.submission-card>div span,.submission-card small{font-size:10px;color:#b8a9c5}.submission-card strong{font-size:11px;color:#cda0ff}
+@media(min-width:800px){.account-page{padding:48px 35px 80px}.account-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
