@@ -231,3 +231,42 @@ button:disabled{cursor:wait}
 .account-signout{width:100%;min-height:48px}.submission-list{display:grid;gap:10px;margin:20px 0}.submission-card{display:grid;gap:8px;padding:16px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff08}
 .submission-card>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.submission-card>div b{font-size:15px}.submission-card>div span,.submission-card small{font-size:10px;color:#b8a9c5}.submission-card strong{font-size:11px;color:#cda0ff}
 @media(min-width:800px){.account-page{padding:48px 35px 80px}.account-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* PEGADOS premium access screen refresh — preserves official brand mark and auth actions */
+.welcome-screen{min-height:calc(100vh - 151px);padding:0 0 26px;background:#08070d;position:relative}
+.welcome-screen:before{content:"";position:absolute;inset:0 0 auto;height:560px;pointer-events:none;background:radial-gradient(ellipse at 78% 34%,#7b35a855 0%,transparent 46%),linear-gradient(180deg,#151020 0%,#08070d 100%)}
+.welcome-frame{position:relative;max-width:720px;min-height:calc(100vh - 176px);padding:0 20px 26px;border:0;background:transparent}
+.welcome-brand{justify-content:flex-start;gap:12px;padding:24px 0 0}
+.welcome-logo{width:54px;height:54px;border-radius:16px;background:#100c1d;border:1px solid #c58bff88;box-shadow:0 0 28px #9a52db33;overflow:hidden}
+.welcome-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.welcome-brand b{font-size:clamp(25px,6vw,32px);letter-spacing:2px}
+.welcome-brand small{font-size:8px;letter-spacing:2.6px}
+.welcome-hero{text-align:left;padding:42px 0 0}
+.welcome-eyebrow{font-size:9px;letter-spacing:2.2px;color:#d2a2ff;margin-bottom:15px}
+.welcome-hero h1{font-size:clamp(38px,9vw,54px);line-height:1.02;letter-spacing:-1.9px}
+.welcome-hero h1 span{background:linear-gradient(90deg,#d6a0ff,#76dff0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-copy{margin:14px 0 0;max-width:380px;color:#c7bdcf;font-size:14px;line-height:1.6}
+.welcome-art{height:190px;margin:8px auto 0;max-width:440px}
+.welcome-screen-card{width:148px;height:160px;border-radius:18px;transform:rotate(-5deg);background:linear-gradient(145deg,#9e59d1,#45205e 58%,#14101e);box-shadow:0 20px 65px #a23dd944,inset 0 0 0 1px #ffffff22}
+.welcome-screen-card b{letter-spacing:2.4px;font-size:19px}
+.welcome-screen-card small{font-size:6px;letter-spacing:1.6px}
+.welcome-auth{max-width:520px;margin:8px auto 0;padding:0;text-align:left}
+.welcome-divider{gap:12px;margin:0 0 18px;color:#cfc1db}
+.welcome-divider b{font-size:9px;letter-spacing:1.4px;text-align:center}
+.welcome-divider span{background:linear-gradient(90deg,transparent,#8e70a5)}
+.welcome-divider span:last-child{background:linear-gradient(90deg,#8e70a5,transparent)}
+.welcome-google,.welcome-email{min-height:58px;border:1px solid #ffffff24;border-radius:13px;margin:0 0 10px;background:linear-gradient(110deg,#21182c,#15111e);color:#fff;justify-content:flex-start;padding:0 18px;gap:14px;box-shadow:0 10px 28px #0004;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.welcome-google:active,.welcome-email:active{transform:scale(.985);border-color:#c18cff}
+.welcome-google b,.welcome-email b{font-size:15px;font-weight:750;letter-spacing:0}
+.provider-logo{width:27px;height:27px;flex:0 0 27px}
+.mail-logo{width:30px;height:30px;flex-basis:30px}
+.welcome-forgot{display:block;margin:7px auto 0;color:#cda7ef;font-size:13px}
+.welcome-session{margin:18px 0 14px;color:#a99fb4;font-size:10px}
+.welcome-footer{font-size:9px;letter-spacing:1.2px;color:#776c82}
+.email-auth-form{border-radius:16px;border-color:#ffffff25;background:linear-gradient(145deg,#1b1428,#100c18);box-shadow:0 16px 45px #0005}
+.email-auth-tabs button{min-height:44px;border-radius:10px}
+.email-auth-form input{min-height:52px;border-radius:11px}
+.email-auth-form .email-submit{border-radius:11px}
+@media(min-width:700px){.welcome-frame{padding:0 34px 28px}.welcome-brand{padding-top:30px}.welcome-hero{padding-top:55px}.welcome-art{height:205px}.welcome-auth{margin-top:12px}.welcome-google,.welcome-email{min-height:62px}}
+@media(max-width:390px){.welcome-frame{padding-left:17px;padding-right:17px}.welcome-brand{padding-top:19px}.welcome-logo{width:48px;height:48px}.welcome-hero{padding-top:32px}.welcome-art{height:168px}.welcome-screen-card{width:132px;height:146px}.welcome-google,.welcome-email{min-height:54px}.welcome-google b,.welcome-email b{font-size:14px}}
