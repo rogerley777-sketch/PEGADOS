@@ -257,3 +257,24 @@ Enlaces a los mensajes enviados:
 Fuentes Amashort:
 - Contacto info@amashort.com publicado en su perfil oficial de LinkedIn y publicaciones: https://ar.linkedin.com/company/amashort
 - Web oficial: https://www.amashort.com/es/quienes-somos
+
+
+### Nueva ronda de prospectos — borradores preparados, no enviados (10 diciembre 2026)
+
+| Empresa | Destinatario publicado | Especialidad/encaje | Estado |
+|---|---|---|---|
+| Aardman | sales@aardman.com | Animación infantil y familiar; derechos globales gestionados por su equipo de distribución, con disponibilidad por territorio | Borrador Gmail creado; NO enviado |
+| Arcade Media | contacto@arcademedia.mx | Distribución de anime japonés en Latinoamérica; declara actividad en más de 17 países | Borrador Gmail creado; NO enviado |
+| Alternativa Distribution | distribution@alternativa.film | Cine de ficción, documental y animación de impacto del Sur Global; sublicencia a TV/streaming | Borrador Gmail creado; NO enviado |
+
+Borradores:
+- Aardman: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884191265064834150%2Bmsg-a:r5855664211747878329
+- Arcade Media: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884191266777107862%2Bmsg-a:r9031161787656618465
+- Alternativa Distribution: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884191268531985321%2Bmsg-a:r8055460803798174488
+
+Los mensajes solicitan catálogo, derechos OTT por país, ventanas, idiomas y condiciones. No piden reuniones ni aceptan mínimos, anticipos o exclusividades. Permanecen como borradores, sin enviar.
+
+Fuentes oficiales:
+- Aardman Distribution: https://aardman.com/distribution/
+- Arcade Media Distribution: https://arcademedia.mx/distribution
+- Alternativa Distribution: https://alternativa.film/distribution
