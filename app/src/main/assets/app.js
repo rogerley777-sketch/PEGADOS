@@ -22,13 +22,16 @@ async function syncSavedCategories(){
  const s=await freshSession();if(!s||!s.user)return;
  const base=SUPABASE_URL+'/rest/v1/user_saved_items';
  const headers=authHeaders(s.access_token);
- const del=await fetch(base+'?owner_user_id=eq.'+encodeURIComponent(s.user.id)+'&item_type=eq.category',{method:'DELETE',headers});
- if(!del.ok)throw new Error('No se pudo actualizar Mi lista en la nube.');
+ // Primero guarda la versión nueva; nunca borres la copia anterior si el guardado falla.
  if(saved.length){
   const rows=saved.map(item_key=>({owner_user_id:s.user.id,item_type:'category',item_key}));
   const put=await fetch(base,{method:'POST',headers:{...headers,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});
   if(!put.ok)throw new Error('No se pudieron guardar tus categorías en la nube.');
  }
+ // Después de confirmar el guardado, elimina solo las categorías que ya no están en la lista.
+ const keep=saved.length?'&item_key=not.in.('+saved.map(x=>'"'+x.replace(/"/g,'\\"')+'"').join(',')+')':'';
+ const del=await fetch(base+'?owner_user_id=eq.'+encodeURIComponent(s.user.id)+'&item_type=eq.category'+keep,{method:'DELETE',headers});
+ if(!del.ok)throw new Error('La lista se guardó, pero no se pudieron sincronizar las categorías eliminadas.');
 }
 async function loadSavedCategories(){
  const s=await freshSession();if(!s||!s.user)return;
