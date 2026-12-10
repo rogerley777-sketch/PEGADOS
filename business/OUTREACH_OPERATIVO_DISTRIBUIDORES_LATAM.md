@@ -1,7 +1,7 @@
 # PEGADOS — Outreach operativo a distribuidores LATAM
 
 Actualizado: 2026-12-10
-Estado general: preparación lista; correos NO enviados. Falta identidad corporativa autorizada del remitente y aprobación del representante para enviar.
+Estado general: dos borradores preparados en Gmail; NO enviados. Falta validar identidad corporativa del remitente, representante autorizado y aprobación final del contenido.
 
 ## Reglas
 - No afirmar que PEGADOS ya tiene usuarios, financiación, acuerdos, licencias o fecha de lanzamiento.
@@ -17,7 +17,7 @@ Estado general: preparación lista; correos NO enviados. Falta identidad corpora
 - Evidencia pública: la empresa se describe como distribuidora/agregadora VOD con foco en Latinoamérica, Brasil y mercado hispano de Norteamérica; trabaja con películas, series, documentales y animación para AVOD/FAST, SVOD y TVOD.
 - Punto de conversación: en entrevista de enero de 2025 su fundador indicó que trabajaban con licencias panregionales exclusivas; esto no confirma disponibilidad actual para PEGADOS.
 - Fuentes: https://screenbright.net/ ; https://www.produ.com/especiales/content-americas-2025/noticias/andres-santos-de-screenbright-media-tenemos-200-peliculas-dobladas-y-miles-de-horas-de-contenido-para-latam-y-ee-uu/
-- Estado: por contactar.
+- Estado: borrador creado en Gmail; pendiente de revisión y autorización para enviar.
 
 ### Mensaje personalizado
 Asunto: PEGADOS | Solicitud de propuesta de catálogo OTT panregional y exclusividad
@@ -52,7 +52,7 @@ Adquisiciones y Licenciamiento
 - Evidencia pública: el sitio oficial anuncia licenciamiento de películas, series, documentales, formatos e infantil para S-VOD y A-VOD/FAST.
 - Nota de verificación: la página en inglés indica 2,343+ horas y 117+ títulos; la página en español presenta cifras distintas (2,641+ horas y 132+ títulos), mientras el encabezado promocional menciona más de 3,000 horas. Pedir inventario actualizado; no usar una cifra única como confirmada.
 - Fuente: https://playmakerspro.com/ ; https://playmakers.com.ar/
-- Estado: por contactar.
+- Estado: borrador creado en Gmail; pendiente de revisión y autorización para enviar.
 
 ### Mensaje personalizado
 Asunto: PEGADOS | Solicitud de catálogo amplio para SVOD/AVOD en Latinoamérica
@@ -104,8 +104,8 @@ PEGADOS es una plataforma OTT en preparación para Latinoamérica. Buscamos eval
 ## Seguimiento (completar después de cada contacto)
 | Empresa | Fecha de envío | Contacto | Respuesta | Catálogo recibido | Exclusividad | Próximo paso |
 |---|---|---|---|---|---|---|
-| Screenbright Media | Pendiente | asantos@screenbright.net | Pendiente | No | No confirmado | Enviar correo |
-| Playmakers | Pendiente | info@playmakerspro.com | Pendiente | No | No confirmado | Enviar correo |
+| Screenbright Media | Borrador Gmail creado | asantos@screenbright.net | Pendiente | No | No confirmado | Validar remitente y enviar |
+| Playmakers | Borrador Gmail creado | info@playmakerspro.com | Pendiente | No | No confirmado | Validar remitente y enviar |
 | CDC United Network | Pendiente | Formulario oficial | Pendiente | No | No confirmado | Solicitar área Digital |
 | Comarex | Pendiente | Verificar | Pendiente | No | No confirmado | Validar contacto |
 | Foton Distribution | Pendiente | Verificar | Pendiente | No | No confirmado | Validar contacto |
