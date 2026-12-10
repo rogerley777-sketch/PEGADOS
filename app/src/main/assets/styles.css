@@ -328,3 +328,51 @@ body.auth-gate #app{min-height:100vh}
 .welcome-google{background:#fff!important;color:#202124!important;border:1px solid #dadce0!important;box-shadow:0 2px 7px #0003!important}
 .welcome-google b{color:#202124!important;font-weight:600!important}
 .welcome-google:active{background:#f7f8f8!important;border-color:#c6c6c6!important;box-shadow:0 2px 9px #0003!important}
+
+
+/* PEGADOS home experience refresh — mobile-first cinematic discovery */
+.cinema-hero{min-height:590px;padding-bottom:0;background:radial-gradient(ellipse at 78% 45%,#3d235f 0%,#171126 38%,#08080f 78%)}
+.hero-atmosphere{background:linear-gradient(90deg,#08070ff5 0%,#08070fcf 52%,#08070f20 100%),radial-gradient(ellipse at 78% 55%,#31b8d355,transparent 45%)}
+.hero-content{padding:48px 21px 0;max-width:620px}
+.hero-kicker{margin-bottom:35px;line-height:1.6}
+.cinema-hero h1{font-size:clamp(48px,12vw,76px);letter-spacing:-3.2px;line-height:.94}
+.hero-copy{max-width:315px;font-size:15px;line-height:1.65;color:#e0d9e9}
+.hero-art{right:-20%;top:245px;width:75%;height:300px;opacity:.82}
+.hero-art-image{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 38px #0009)}
+.hero-bottom{padding:13px 18px;letter-spacing:1.2px}
+.intro-strip{padding:16px 12px;gap:14px}
+.discover{padding:42px 17px 45px}
+.section-heading{align-items:end;margin-bottom:19px}
+.discover h2{font-size:clamp(30px,8vw,38px)}
+.category-grid{gap:10px}
+.category{min-height:174px;border-radius:14px;box-shadow:0 12px 25px #0004}
+.category b{font-size:19px}
+.shelf-section{padding:36px 17px 39px}
+.shelf-card{flex-basis:78%;min-height:218px;border-radius:15px}
+.shelf-track{scrollbar-width:none}
+.shelf-track::-webkit-scrollbar{display:none}
+.brand-statement{padding:52px 24px 58px}
+.brand-statement h2{font-size:clamp(34px,9vw,46px)}
+.brand-statement h2 span{display:inline-block;max-width:620px}
+.partners-invite{border-radius:0}
+.category,.shelf-card,.gradient-button,.text-link{transition:transform .2s ease,filter .2s ease,border-color .2s ease}
+.category:active,.shelf-card:active,.gradient-button:active{transform:scale(.985);filter:brightness(1.12)}
+@media(min-width:700px){
+ .cinema-hero{min-height:680px}
+ .hero-content{padding:72px 9vw}
+ .hero-art{right:3%;top:100px;width:48%;height:470px;opacity:1}
+ .hero-kicker{margin-bottom:45px}
+ .hero-copy{font-size:17px}
+ .discover{padding:62px 9vw}
+ .shelf-section{padding:52px 9vw}
+ .shelf-card{flex-basis:280px;min-height:300px}
+}
+@media(max-width:390px){
+ .cinema-hero{min-height:565px}
+ .hero-content{padding-left:18px;padding-right:18px}
+ .hero-kicker{font-size:8px;margin-bottom:29px}
+ .cinema-hero h1{font-size:48px}
+ .hero-art{right:-27%;top:260px;width:83%;opacity:.68}
+ .hero-bottom{font-size:7px;padding:12px 14px}
+ .category{min-height:158px}
+}
