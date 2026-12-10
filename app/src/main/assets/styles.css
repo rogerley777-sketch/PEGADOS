@@ -129,3 +129,45 @@
 .login-back{display:block;margin:24px auto 0;padding:10px 15px;border:1px solid #ffffff27;border-radius:8px;background:#ffffff08;color:#d6c2ed;font-size:10px;font-weight:800}
 .auth-message{min-height:18px;margin:10px 0 0;color:#e3c5ff;font-size:10px;text-align:center;line-height:1.5}
 @media(min-width:700px){.login-page{min-height:calc(100vh - 151px);display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,510px);align-items:center;padding:55px 9vw;gap:7vw}.login-visual{height:480px;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 25px 80px #0005}.login-monogram{width:112px;height:112px;font-size:76px}.login-wordmark{font-size:38px}.login-content{width:100%;padding:30px 0}.login-content h1{font-size:50px}}
+
+
+/* PEGADOS — welcome / sign-in screen inspired by the requested CUPORA layout */
+.welcome-screen{min-height:calc(100vh - 151px);padding:0 12px 25px;background:radial-gradient(ellipse at 50% 15%,#64258b 0%,#29143d 43%,#100b1b 78%);overflow:hidden}
+.welcome-frame{max-width:650px;min-height:calc(100vh - 176px);margin:0 auto;padding:0 10px;border-left:1px solid #b879e866;border-right:1px solid #b879e866;background:linear-gradient(180deg,#160d22eF,#170e23f7 65%,#120b1b)}
+.welcome-brand{display:flex;align-items:center;justify-content:center;gap:14px;padding:25px 8px 0}
+.welcome-logo{width:65px;height:65px;display:grid;place-items:center;position:relative;border-radius:18px;background:linear-gradient(145deg,#bd59e8,#6e28a9 60%,#321348);box-shadow:0 8px 30px #c33be955,inset 0 0 0 1px #ffffff55;font-size:44px;font-weight:950;letter-spacing:-5px}
+.welcome-logo span{position:absolute;right:7px;top:8px;font-size:13px;letter-spacing:0;color:#7ce6f5}
+.welcome-brand>div:last-child{display:flex;flex-direction:column;gap:4px}
+.welcome-brand b{font-size:clamp(25px,7vw,35px);letter-spacing:-1px;font-weight:950}
+.welcome-brand small{font-size:7px;letter-spacing:2.3px;color:#cbb2dc;font-weight:800}
+.welcome-hero{text-align:center;padding:48px 8px 0}
+.welcome-eyebrow{font-size:8px;letter-spacing:2px;color:#d49bf2;font-weight:900;margin:0 0 20px}
+.welcome-hero h1{font-size:clamp(39px,10vw,58px);line-height:1.04;letter-spacing:-2.2px;font-weight:950;margin:0}
+.welcome-hero h1 span{background:linear-gradient(90deg,#d8a2ff,#f18bc9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-copy{max-width:430px;margin:20px auto 0;color:#e0d4e9;font-size:clamp(14px,3.7vw,18px);line-height:1.55}
+.welcome-art{height:190px;max-width:420px;margin:7px auto 0;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.welcome-halo{position:absolute;width:210px;height:140px;border-radius:50%;background:#a83bdc77;filter:blur(42px);z-index:-1}
+.welcome-screen-card{position:relative;width:132px;height:148px;border:1px solid #ffffff8a;border-radius:15px;transform:rotate(-6deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,#a64ad0,#51206f 58%,#1c102b);box-shadow:0 18px 45px #08040e99,inset 0 0 30px #ffffff24}
+.screen-glow{position:absolute;inset:9px;border:1px solid #ffffff40;border-radius:9px}
+.screen-play{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:#ffffffed;color:#6d2c91;font-size:17px;box-shadow:0 0 28px #f3aaff99}
+.welcome-screen-card b{font-size:17px;letter-spacing:2px}
+.welcome-screen-card small{font-size:5px;letter-spacing:1.3px;color:#f4d9ff}
+.welcome-orbit{position:absolute;width:49px;height:49px;border:1px solid #ffffff4f;border-radius:15px;display:grid;place-items:center;background:#ffffff15;color:#f7c8ff;font-size:23px;box-shadow:0 8px 25px #0003}
+.orbit-left{left:12%;top:65px;transform:rotate(-13deg)}
+.orbit-right{right:12%;top:55px;transform:rotate(12deg);color:#8beafa}
+.orbit-bottom{left:24%;bottom:5px;width:37px;height:37px;font-size:19px;border-radius:50%;color:#f4c76d}
+.welcome-auth{max-width:510px;margin:5px auto 0;padding:0 0 22px;text-align:center}
+.welcome-divider{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 27px;color:#e4c8f3}
+.welcome-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,#a98ab9)}
+.welcome-divider span:last-child{background:linear-gradient(90deg,#a98ab9,transparent)}
+.welcome-divider b{font-size:clamp(10px,3vw,14px);white-space:nowrap}
+.welcome-google,.welcome-email{position:relative;width:100%;min-height:70px;border:0;border-radius:50px;margin:0 0 15px;background:#fff;color:#15121a;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 8px 22px #08040e35}
+.welcome-google b,.welcome-email b{font-size:clamp(16px,4.4vw,21px);font-weight:850;letter-spacing:-.3px}
+.google-mark{font-size:31px;font-weight:950;color:#4285f4}
+.mail-mark{width:31px;height:25px;border-radius:6px;background:#171321;color:#fff;display:grid;place-items:center;font-size:21px}
+.welcome-forgot{border:0;background:none;color:#e6c8f5;font-size:16px;font-weight:800;padding:13px 10px 8px}
+.welcome-session{display:flex;justify-content:center;align-items:center;gap:8px;margin:27px 0 22px;color:#ded2e7;font-size:12px}
+.welcome-session i{width:7px;height:7px;border-radius:50%;background:#e3b76e;box-shadow:0 0 10px #e3b76e88}
+.welcome-footer{margin:0;color:#a99ab4;font-size:10px;letter-spacing:.5px}
+@media(min-width:700px){.welcome-screen{padding-top:22px}.welcome-frame{border:1px solid #b879e866;border-radius:18px;box-shadow:0 25px 90px #0006;padding:0 34px 25px}.welcome-hero{padding-top:52px}.welcome-art{height:205px}.welcome-auth{padding-bottom:20px}.welcome-google,.welcome-email{min-height:76px}}
+@media(max-width:390px){.welcome-screen{padding-left:7px;padding-right:7px}.welcome-frame{padding-left:9px;padding-right:9px}.welcome-brand{padding-top:20px}.welcome-logo{width:56px;height:56px;font-size:38px}.welcome-hero{padding-top:38px}.welcome-art{height:165px}.welcome-screen-card{width:116px;height:130px}.welcome-orbit{width:42px;height:42px}.welcome-google,.welcome-email{min-height:64px}.welcome-session{font-size:10px}}
