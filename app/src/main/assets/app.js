@@ -37,6 +37,7 @@ async function loadSavedCategories(){
  const rows=await r.json();const cloud=rows.map(x=>x.item_key).filter(x=>categories.includes(x));
  saved=[...new Set([...cloud,...saved])];localStorage.setItem(savedKey,JSON.stringify(saved));
  await syncSavedCategories();
+ savedCloudLoaded=true;
 }
 function setNav(name){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
 function pageTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}
