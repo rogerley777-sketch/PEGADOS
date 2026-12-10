@@ -202,3 +202,27 @@ Criterio de redacción: PEGADOS se describe como proyecto OTT en desarrollo. Se 
 Fuentes de verificación:
 - Habanero, enfoque y modelo compartido: https://habanerofilmsales.com/about-us ; catálogo/servicios: https://habanerofilmsales.com/services ; contacto directo de Alfredo: https://habanerofilmsales.com/contact
 - Glowstar, catálogo y solicitud del catálogo vigente: https://glowstar-media.com/gestion-de-contenidos/ ; contacto de ventas internacionales: https://glowstar-media.com/quienes-somos/
+
+
+### Política comercial obligatoria — sin reuniones
+A partir del 10 de diciembre de 2026, el proceso de prospección y negociación de PEGADOS es por escrito. No proponer ni solicitar reuniones, videollamadas, llamadas introductorias ni encuentros comerciales. Pedir catálogo, matriz de derechos, condiciones económicas, propuesta y borrador contractual por correo o formulario. Solo cambiar esta política si el fundador lo solicita expresamente.
+
+### Nuevos prospectos y borradores personalizados — 10 diciembre 2026
+
+| Empresa | Contacto oficial | Encaje para PEGADOS | Estado |
+|---|---|---|---|
+| Dori Media Group | maria@dorimedia.com — María Pérez Campi, Directora de Ventas para Latinoamérica y US Hispanic | Catálogo multigénero: series, películas, reality, entretenimiento, documentales, infantil y digital; más de 100 países según su web | Borrador Gmail creado; NO enviado |
+| Studio 100 International | distribution@studio100int.com — equipo de distribución de series | Catálogo internacional de series y películas, especialmente relevante para contenidos infantiles y familiares | Borrador Gmail creado; NO enviado |
+| Amashort | hello@amashort.com — contacto general oficial | Agencia de ventas de documentales, series documentales, animación y cortometrajes latinoamericanos | Borrador Gmail creado; NO enviado |
+
+Borradores:
+- Dori Media: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884162656159817508%2Bmsg-a:r-9168892503038458390
+- Studio 100 International: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884162657533370164%2Bmsg-a:r5615378702929188499
+- Amashort: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all?compose=thread-f:1884162659249259998%2Bmsg-a:r-3616012810823968442
+
+Criterio: todos los borradores solicitan catálogo, disponibilidad real de derechos OTT por país, idiomas, ventanas y condiciones económicas. Preguntan por la posibilidad de revenue share sin anticipo ni mínimo garantizado, sin aceptar compromisos. Ninguno invita a reunión.
+
+Fuentes de verificación:
+- Dori Media, catálogo y contacto regional: https://dorimedia.com/what-we-do/distribution/
+- Studio 100 International, catálogo y contactos de distribución: https://www.studio100international.com/en/distribution-sales/
+- Amashort, especialidad y proceso de licenciamiento: https://www.amashort.com/en/about-us
