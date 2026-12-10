@@ -6,7 +6,7 @@ let page='home';
 let saved=readSaved();
 function readSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||'[]').filter(x=>categories.includes(x));}catch(_){return [];}}
 function persist(){localStorage.setItem(savedKey,JSON.stringify(saved));}
-function setNav(name){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}\nfunction pageTop(){pageTop();document.documentElement.scrollTop=0;document.body.scrollTop=0;}
+function setNav(name){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}\nfunction pageTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}
 function categoryCards(items){return '<div class="category-grid">'+items.map(c=>'<button data-category="'+c+'"><span>'+({ 'Películas':'🎬','Series':'📺','Anime':'✦','Documentales':'🌐','Infantil':'🧸'}[c])+'</span><b>'+c+'</b><small>'+(saved.includes(c)?'En tu lista':'Explorar sección')+'</small></button>').join('')+'</div>';}
 function loginMarkup(){return '<section class="login-page"><div class="login-brand">PEGADOS</div><div class="login-subtitle">CUPORA COMPANY</div><h1>Tu entretenimiento.<br><span>Tu espacio.</span></h1><p class="intro">Estamos preparando tu acceso seguro a PEGADOS.</p><div class="login-panel"><div class="lock">✦</div><strong>Tu cuenta estará protegida</strong><p>El registro y el inicio de sesión se habilitarán al conectar el servicio de autenticación. No solicitamos ni enviamos datos mientras esta conexión no esté lista.</p></div><button class="outline-button login-back" data-page="home">Volver al inicio</button></section>';}
 function render(name,value){
