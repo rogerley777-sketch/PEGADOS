@@ -99,3 +99,33 @@
 
 .category-empty{display:flex;flex-direction:column;gap:8px;margin:24px 0;padding:24px 18px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(135deg,#251435,#100d19)}
 .category-empty b{font-size:17px}.category-empty span{font-size:12px;color:#aaa1b6;line-height:1.6}
+
+
+/* PEGADOS — acceso cinematográfico, limpio y moderno */
+.login-page{position:relative;isolation:isolate;max-width:none;min-height:calc(100vh - 151px);margin:0;padding:0 0 42px;overflow:hidden;text-align:left;background:radial-gradient(ellipse at 50% 8%,#3b1758 0%,#171024 38%,#090811 76%)}
+.login-visual{height:265px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid #ffffff20;background:linear-gradient(145deg,#211032,#0b0a12 72%)}
+.login-glow{position:absolute;width:270px;height:210px;border-radius:50%;background:#a64bdb55;filter:blur(65px);top:5px}
+.login-orbit{position:absolute;width:290px;height:115px;border:1px solid #d18aff55;border-radius:50%;transform:rotate(-23deg)}
+.login-orbit-two{width:340px;height:145px;border-color:#54d9ee44;transform:rotate(22deg)}
+.login-monogram{position:relative;width:82px;height:82px;display:grid;place-items:center;border:1px solid #ffffff88;border-radius:23px;transform:rotate(-7deg);background:linear-gradient(145deg,#b66cff,#50227a 65%,#11101b);box-shadow:0 15px 55px #b54be966,inset 0 0 24px #ffffff22;font-size:56px;font-weight:950;letter-spacing:-7px;text-shadow:0 4px 20px #16051e}
+.login-monogram span{color:#57dff0}
+.login-overline{position:relative;margin:20px 0 5px;color:#c9a5ed;font-size:8px;font-weight:900;letter-spacing:3px}
+.login-wordmark{position:relative;font-size:29px;font-weight:950;letter-spacing:6px;text-shadow:0 4px 22px #000}
+.login-tagline{position:relative;margin:6px 0 0;color:#c8bfd4;font-size:11px;letter-spacing:1px}
+.login-content{position:relative;max-width:510px;margin:0 auto;padding:34px 23px 20px}
+.login-content .eyebrow{margin-bottom:13px;font-size:9px}
+.login-content h1{font-size:clamp(36px,9vw,48px);line-height:1.03;letter-spacing:-1.8px;margin:0 0 15px}
+.login-content h1 span{background:linear-gradient(95deg,#c58aff,#55d9eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login-description{max-width:360px;margin:0 0 25px;color:#bdb4ca;font-size:13px;line-height:1.65}
+.login-options{display:grid;gap:11px}
+.login-google,.login-email{width:100%;min-height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;font-weight:850}
+.login-google{position:relative;border:1px solid #ffffffc9;background:#f8f7fa;color:#17131d;box-shadow:0 8px 24px #0003}
+.google-mark{font-size:20px;font-weight:950;color:#4285f4}
+.login-google b,.login-email b{position:absolute;right:17px;font-size:18px}
+.login-email{position:relative;border:1px solid #a77ad066;background:#ffffff08;color:#f5efff}
+.login-status{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 10px;color:#b9aec8;font-size:9px;letter-spacing:.4px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#d5a45c;box-shadow:0 0 10px #d5a45c88}
+.login-legal{max-width:360px;margin:0 auto;color:#81788e;font-size:9px;line-height:1.6;text-align:center}
+.login-back{display:block;margin:24px auto 0;padding:10px 15px;border:1px solid #ffffff27;border-radius:8px;background:#ffffff08;color:#d6c2ed;font-size:10px;font-weight:800}
+.auth-message{min-height:18px;margin:10px 0 0;color:#e3c5ff;font-size:10px;text-align:center;line-height:1.5}
+@media(min-width:700px){.login-page{min-height:calc(100vh - 151px);display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,510px);align-items:center;padding:55px 9vw;gap:7vw}.login-visual{height:480px;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 25px 80px #0005}.login-monogram{width:112px;height:112px;font-size:76px}.login-wordmark{font-size:38px}.login-content{width:100%;padding:30px 0}.login-content h1{font-size:50px}}
