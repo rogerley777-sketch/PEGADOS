@@ -278,3 +278,20 @@ Fuentes oficiales:
 - Aardman Distribution: https://aardman.com/distribution/
 - Arcade Media Distribution: https://arcademedia.mx/distribution
 - Alternativa Distribution: https://alternativa.film/distribution
+
+
+### Envío confirmado — tercera ronda — 10 diciembre 2026
+Por autorización expresa del fundador, se enviaron los tres borradores de la ronda infantil/anime/cine independiente. Gmail confirmó los tres envíos:
+
+| Empresa | Destinatario | Estado |
+|---|---|---|
+| Aardman | sales@aardman.com | Enviado |
+| Arcade Media | contacto@arcademedia.mx | Enviado |
+| Alternativa Distribution | distribution@alternativa.film | Enviado |
+
+Mensajes:
+- Aardman: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884191265064834150|msg-f:1884191470806383701
+- Arcade Media: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884191266777107862|msg-f:1884191472363473151
+- Alternativa: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884191268531985321|msg-f:1884191473447742467
+
+Verificación: Aardman publica sales@aardman.com como contacto de su equipo de distribución y describe su catálogo de animación y ventas VOD; Arcade Media publica contacto@arcademedia.mx y declara distribución de anime en más de 17 países de la región. Para Alternativa, el mensaje se envió a distribution@alternativa.film, contacto incluido en la investigación previa; no se ha recibido confirmación de entrega ni respuesta. Los envíos solicitan información por escrito y no proponen reuniones ni aceptan condiciones comerciales.
