@@ -270,3 +270,53 @@ button:disabled{cursor:wait}
 .email-auth-form .email-submit{border-radius:11px}
 @media(min-width:700px){.welcome-frame{padding:0 34px 28px}.welcome-brand{padding-top:30px}.welcome-hero{padding-top:55px}.welcome-art{height:205px}.welcome-auth{margin-top:12px}.welcome-google,.welcome-email{min-height:62px}}
 @media(max-width:390px){.welcome-frame{padding-left:17px;padding-right:17px}.welcome-brand{padding-top:19px}.welcome-logo{width:48px;height:48px}.welcome-hero{padding-top:32px}.welcome-art{height:168px}.welcome-screen-card{width:132px;height:146px}.welcome-google,.welcome-email{min-height:54px}.welcome-google b,.welcome-email b{font-size:14px}}
+
+
+/* PEGADOS brand system: original violet/cyan identity, cinematic access */
+.welcome-screen{background:radial-gradient(ellipse at 50% 25%,#28143f 0%,#130d20 48%,#08070e 100%);position:relative;isolation:isolate;overflow:hidden}
+.welcome-screen:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 30%,#9a50e833,transparent 42%),radial-gradient(ellipse at 90% 48%,#27cbe522,transparent 38%),linear-gradient(180deg,#08070e 0%,transparent 25%,#08070e 100%)}
+.welcome-frame{max-width:720px;padding:0 18px 26px;border:0;background:transparent}
+.welcome-brand{justify-content:flex-start;gap:12px;padding:20px 0 0}
+.welcome-logo{width:54px;height:54px;padding:0;border-radius:16px;background:#090811;border:1px solid #b77aff99;box-shadow:0 0 30px #9a55e844;overflow:hidden}
+.welcome-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.welcome-brand b{font-size:clamp(25px,6vw,32px);letter-spacing:2px}
+.welcome-brand small{font-size:8px;letter-spacing:2.4px;color:#c9b9dc}
+.welcome-hero{text-align:center;padding:30px 0 0}
+.welcome-eyebrow{font-size:9px;letter-spacing:2.4px;color:#d5a4ff;margin:0 0 13px}
+.welcome-hero h1{font-size:clamp(36px,9vw,54px);line-height:1;letter-spacing:-1.8px}
+.welcome-hero h1 span{background:linear-gradient(90deg,#d6a0ff,#8b57e8 55%,#56d9ec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-copy{font-size:14px;line-height:1.55;max-width:390px;margin:14px auto 0;color:#d0c4dc}
+.welcome-cinema-art{height:174px;max-width:460px;margin:22px auto 5px;position:relative;display:flex;align-items:center;justify-content:center;perspective:700px}
+.cinema-poster{position:absolute;width:112px;height:145px;border-radius:13px;overflow:hidden;display:flex;align-items:flex-end;padding:12px;box-sizing:border-box;border:1px solid #ffffff38;box-shadow:0 18px 40px #0008,inset 0 0 30px #ffffff16}
+.cinema-poster:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#d2a0ff99,transparent 40%,#080711 90%)}
+.cinema-poster span{position:absolute;top:10px;left:12px;font-size:9px;letter-spacing:2px;color:#fff9}
+.cinema-poster b{position:relative;font-size:11px;line-height:1.15;letter-spacing:1px;color:white}
+.poster-one{left:calc(50% - 156px);transform:rotate(-12deg);background:radial-gradient(circle at 65% 25%,#b879ff,#43266f 48%,#11101e)}
+.poster-two{left:calc(50% - 56px);top:3px;transform:rotate(2deg);background:radial-gradient(circle at 45% 25%,#55d9eb,#205477 48%,#10101c);z-index:1}
+.poster-three{left:calc(50% + 44px);transform:rotate(11deg);background:radial-gradient(circle at 60% 22%,#a86ce6,#42215d 50%,#10101b)}
+.cinema-emblem{position:absolute;z-index:3;width:104px;height:104px;top:33px;left:calc(50% - 52px);border-radius:27px;background:#090811eF;border:1px solid #d4a2ff99;box-shadow:0 0 34px #a35cff88,0 18px 36px #0009;transform:rotate(-5deg);overflow:hidden}
+.cinema-emblem img{width:100%;height:100%;display:block}
+.welcome-genres{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:5px auto 18px;color:#d8c8e7;font-size:8px;letter-spacing:1.2px}
+.welcome-genres i{font-style:normal;color:#55d8ec;font-size:8px}
+.welcome-auth{max-width:520px;margin:8px auto 0;padding:0;text-align:center}
+.welcome-divider{gap:12px;margin:0 0 17px;color:#d8c8e7}
+.welcome-divider b{font-size:9px;letter-spacing:1.5px;text-align:center}
+.welcome-divider span{background:linear-gradient(90deg,transparent,#a56ed1)}
+.welcome-divider span:last-child{background:linear-gradient(90deg,#a56ed1,transparent)}
+.welcome-google,.welcome-email{width:100%;min-height:60px;border:1px solid #b88ae655;border-radius:15px;margin:0 0 11px;background:linear-gradient(110deg,#21172f,#11101b);color:#fff;justify-content:center;padding:0 18px;gap:14px;box-shadow:0 10px 30px #0006,inset 0 1px #ffffff10;transition:transform .18s,border-color .18s,box-shadow .18s}
+.welcome-google{border-color:#b786ecaa;box-shadow:0 0 22px #a85bff20,0 10px 28px #0006}
+.welcome-google:active,.welcome-email:active{transform:scale(.985);border-color:#55d9ec;box-shadow:0 0 24px #52d7ed33}
+.welcome-google b,.welcome-email b{font-size:15px;font-weight:750;letter-spacing:0}
+.provider-logo{width:27px;height:27px;flex:0 0 27px}
+.mail-logo{width:30px;height:30px;flex-basis:30px}
+.welcome-create{width:100%;min-height:54px;border:1px solid #b27cff;border-radius:14px;margin:5px 0 8px;background:linear-gradient(105deg,#8f4bd1,#6332a2 58%,#247e9a);color:#fff;font-weight:800;letter-spacing:1.3px;box-shadow:0 8px 28px #8746d344;display:flex;align-items:center;justify-content:center;gap:12px}
+.welcome-create span{font-size:20px}
+.welcome-forgot{display:block;margin:8px auto 0;color:#d4a5ff;font-size:13px}
+.welcome-session{margin:15px 0 12px;color:#b9acc7;font-size:10px}
+.welcome-footer{font-size:9px;letter-spacing:1.2px;color:#80758e}
+.email-auth-form{border-radius:16px;border-color:#a77bd655;background:linear-gradient(145deg,#21172f,#100c18);box-shadow:0 16px 45px #0007}
+.email-auth-tabs button{min-height:44px;border-radius:10px}
+.email-auth-form input{min-height:52px;border-radius:11px}
+.email-auth-form .email-submit{border-radius:11px}
+@media(min-width:700px){.welcome-frame{padding:0 34px 28px}.welcome-brand{padding-top:30px}.welcome-hero{padding-top:45px}.welcome-cinema-art{height:190px}.welcome-auth{margin-top:12px}}
+@media(max-width:390px){.welcome-frame{padding-left:16px;padding-right:16px}.welcome-brand{padding-top:17px}.welcome-logo{width:48px;height:48px}.welcome-hero{padding-top:25px}.welcome-cinema-art{height:155px;margin-top:18px}.cinema-poster{width:96px;height:128px}.cinema-emblem{width:92px;height:92px;left:calc(50% - 46px);top:31px}.welcome-google,.welcome-email{min-height:55px}.welcome-google b,.welcome-email b{font-size:14px}}
