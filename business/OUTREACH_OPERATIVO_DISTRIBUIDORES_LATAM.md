@@ -226,3 +226,24 @@ Fuentes de verificación:
 - Dori Media, catálogo y contacto regional: https://dorimedia.com/what-we-do/distribution/
 - Studio 100 International, catálogo y contactos de distribución: https://www.studio100international.com/en/distribution-sales/
 - Amashort, especialidad y proceso de licenciamiento: https://www.amashort.com/en/about-us
+
+
+### Envío confirmado — 10 diciembre 2026
+Por instrucción expresa del fundador, se enviaron los cinco borradores personalizados que estaban pendientes. Gmail confirmó el envío de los cinco mensajes:
+
+| Empresa | Destinatario | Estado |
+|---|---|---|
+| Habanero Film Sales | acalvino@habanerofilmsales.com | Enviado |
+| Glowstar Media | karina@glowstar-media.com | Enviado |
+| Dori Media Group | maria@dorimedia.com | Enviado |
+| Studio 100 International | distribution@studio100int.com | Enviado |
+| Amashort | hello@amashort.com | Enviado |
+
+Los cinco mensajes solicitan información y propuestas por escrito. No proponen reuniones ni llamadas y no aceptan anticipos, mínimos garantizados, exclusividades ni otras obligaciones. El envío no confirma recepción, respuesta, disponibilidad de derechos ni acuerdo comercial.
+
+Enlaces a los mensajes enviados:
+- Habanero: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884162537398816368|msg-f:1884190944193552161
+- Glowstar: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884162538228914279|msg-f:1884190945797074287
+- Dori Media: https://mail.google.com/mail/?authuser=rogerley777@gmail.com#all/thread-f:1884162656159817508|msg-f:1884190947628178537
+- Studio 100: https://mail.google.com/mail/?authuser=roger777@gmail.com#all/thread-f:1884162657533370164|msg-f:1884190948977015621
+- Amashort: https://mail.google.com/mail/?authuser=roger777@gmail.com#all/thread-f:1884162659249259998|msg-f:1884190950922476956
