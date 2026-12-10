@@ -72,3 +72,26 @@
 .shelf-card i{font-size:10px;font-style:normal;letter-spacing:1px;color:#d9b4ff;font-weight:900}
 .shelf-note{font-size:9px;line-height:1.55;color:#837b90;margin:3px 2px 0}
 @media(min-width:700px){.shelf-section{padding:55px 9vw}.shelf-card{flex-basis:260px;min-height:280px}.shelf-heading h2{font-size:42px}}
+
+
+/* Editorial title cards and detail view */
+.title-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:24px 0 34px}
+.title-card{position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:12px;background:#151020;text-align:left;padding:0 0 14px;display:flex;flex-direction:column;min-width:0;box-shadow:0 12px 28px #0005}
+.title-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.title-card b{font-size:16px;line-height:1.2;padding:12px 12px 5px}
+.title-card small{font-size:8px;letter-spacing:1px;color:#b6a7c8;padding:0 12px}
+.title-tag{position:absolute;top:10px;left:9px;padding:6px 7px;border-radius:20px;background:#090711bb;border:1px solid #ffffff44;font-size:7px;letter-spacing:1px;color:#f1ddff}
+.editorial-intro{display:flex;flex-direction:column;gap:8px;padding:15px;border-left:2px solid #b879ff;background:linear-gradient(90deg,#4b216333,transparent);margin:25px 0 10px}
+.editorial-intro span{font-size:8px;letter-spacing:2px;color:#c9a5ed}.editorial-intro b{font-size:18px;letter-spacing:1px}
+.catalog-subhead{font-size:22px;letter-spacing:-.5px;margin:30px 0 0}
+.detail-page{min-height:85vh;background:radial-gradient(ellipse at 50% 10%,#54216b66,transparent 52%),#090811;padding:24px 18px 50px}
+.detail-back{border:0;background:none;color:#d4adff;font-size:10px;letter-spacing:1px;font-weight:900;padding:8px 0 18px}
+.detail-art{max-width:420px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid #ffffff33;box-shadow:0 22px 65px #0008}
+.detail-art img{width:100%;max-height:430px;object-fit:cover;display:block}
+.detail-copy{max-width:600px;margin:24px auto 0}
+.detail-copy h1{font-size:36px;letter-spacing:-1.4px;margin:0 0 14px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.detail-meta span{font-size:8px;letter-spacing:1px;padding:7px 9px;border:1px solid #ffffff30;border-radius:5px;color:#d6c7e7}
+.detail-copy>p:not(.micro){color:#c4bacd;line-height:1.7;font-size:14px}
+.concept-note{border:1px solid #b779ff55;background:#54216b2e;border-radius:8px;padding:12px;margin:20px 0;color:#d9b6ff;font-size:9px;letter-spacing:1px;font-weight:900}
+@media(min-width:700px){.title-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.detail-page{display:grid;grid-template-columns:minmax(300px,420px) minmax(300px,1fr);gap:40px;padding:45px 9vw}.detail-back{grid-column:1/-1}.detail-art{width:100%}.detail-copy{margin:10px 0}}
