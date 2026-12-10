@@ -320,3 +320,11 @@ button:disabled{cursor:wait}
 .email-auth-form .email-submit{border-radius:11px}
 @media(min-width:700px){.welcome-frame{padding:0 34px 28px}.welcome-brand{padding-top:30px}.welcome-hero{padding-top:45px}.welcome-cinema-art{height:190px}.welcome-auth{margin-top:12px}}
 @media(max-width:390px){.welcome-frame{padding-left:16px;padding-right:16px}.welcome-brand{padding-top:17px}.welcome-logo{width:48px;height:48px}.welcome-hero{padding-top:25px}.welcome-cinema-art{height:155px;margin-top:18px}.cinema-poster{width:96px;height:128px}.cinema-emblem{width:92px;height:92px;left:calc(50% - 46px);top:31px}.welcome-google,.welcome-email{min-height:55px}.welcome-google b,.welcome-email b{font-size:14px}}
+
+
+/* PEGADOS approved tagline + pre-entry authentication gate + official Google button */
+body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
+body.auth-gate #app{min-height:100vh}
+.welcome-google{background:#fff!important;color:#202124!important;border:1px solid #dadce0!important;box-shadow:0 2px 7px #0003!important}
+.welcome-google b{color:#202124!important;font-weight:600!important}
+.welcome-google:active{background:#f7f8f8!important;border-color:#c6c6c6!important;box-shadow:0 2px 9px #0003!important}
