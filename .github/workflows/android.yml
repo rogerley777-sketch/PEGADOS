@@ -21,14 +21,43 @@ jobs:
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
       - name: Build debug APK
         run: gradle --no-daemon clean assembleDebug
-      - name: Verify APK
+      - name: Verify debug APK
         run: |
           APK=app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
           unzip -t "$APK"
+      - name: Prepare release signing key
+        if: ${{ secrets.PEGADOS_KEYSTORE_BASE64 != '' && secrets.PEGADOS_STORE_PASSWORD != '' && secrets.PEGADOS_KEY_ALIAS != '' && secrets.PEGADOS_KEY_PASSWORD != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PEGADOS_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pegados-release.jks"
+          test -s "$RUNNER_TEMP/pegados-release.jks"
+      - name: Build signed release APK
+        if: ${{ secrets.PEGADOS_KEYSTORE_BASE64 != '' && secrets.PEGADOS_STORE_PASSWORD != '' && secrets.PEGADOS_KEY_ALIAS != '' && secrets.PEGADOS_KEY_PASSWORD != '' }}
+        env:
+          PEGADOS_KEYSTORE_FILE: ${{ runner.temp }}/pegados-release.jks
+          PEGADOS_STORE_PASSWORD: ${{ secrets.PEGADOS_STORE_PASSWORD }}
+          PEGADOS_KEY_ALIAS: ${{ secrets.PEGADOS_KEY_ALIAS }}
+          PEGADOS_KEY_PASSWORD: ${{ secrets.PEGADOS_KEY_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
+      - name: Verify signed release APK
+        if: ${{ secrets.PEGADOS_KEYSTORE_BASE64 != '' && secrets.PEGADOS_STORE_PASSWORD != '' && secrets.PEGADOS_KEY_ALIAS != '' && secrets.PEGADOS_KEY_PASSWORD != '' }}
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          unzip -t "$APK"
+          $ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner verify --verbose "$APK"
       - uses: actions/upload-artifact@v4
         with:
           name: PEGADOS-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: ${{ secrets.PEGADOS_KEYSTORE_BASE64 != '' && secrets.PEGADOS_STORE_PASSWORD != '' && secrets.PEGADOS_KEY_ALIAS != '' && secrets.PEGADOS_KEY_PASSWORD != '' }}
+        with:
+          name: PEGADOS-release-signed-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
