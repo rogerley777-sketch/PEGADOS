@@ -9,6 +9,7 @@ import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.JavascriptInterface;
 import androidx.browser.customtabs.CustomTabsIntent;
+import org.json.JSONObject;
 
 public class AdminActivity extends Activity {
     private WebView web;
@@ -26,14 +27,26 @@ public class AdminActivity extends Activity {
         WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(true); s.setAllowContentAccess(true); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW); s.setSupportZoom(false);
         web.addJavascriptInterface(new AdminBridge(),"PegadosAdmin");
         web.setWebViewClient(new WebViewClient()); web.setWebChromeClient(new WebChromeClient()); setContentView(web);
-        loadIntent(getIntent());
+        web.setWebViewClient(new WebViewClient(){ @Override public void onPageFinished(WebView view,String url){ super.onPageFinished(view,url); deliverCallback(getIntent()); }});
+        web.loadUrl("file:///android_asset/index.html");
     }
-    private void loadIntent(Intent intent) {
+    private void deliverCallback(Intent intent) {
         Uri data=intent!=null?intent.getData():null;
-        if(data!=null && "pegadosadmin".equals(data.getScheme()) && "auth-callback".equals(data.getHost())) web.loadUrl("file:///android_asset/index.html?"+(data.getEncodedQuery()==null?"":data.getEncodedQuery()));
-        else web.loadUrl("file:///android_asset/index.html");
+        if(data==null || !"pegadosadmin".equals(data.getScheme()) || !"auth-callback".equals(data.getHost())) return;
+        String fragment=data.getFragment();
+        if(fragment==null || fragment.isEmpty()) return;
+        Uri params=Uri.parse("https://callback.local/?"+fragment);
+        try {
+            JSONObject tokens=new JSONObject();
+            for(String key:new String[]{"access_token","refresh_token","expires_in","token_type","provider_token"}) {
+                String value=params.getQueryParameter(key);
+                if(value!=null) tokens.put(key,value);
+            }
+            web.evaluateJavascript("window.handleNativeOAuthCallback && window.handleNativeOAuthCallback("+tokens.toString()+")",null);
+            setIntent(new Intent());
+        } catch(Exception ignored) {}
     }
-    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(web!=null)loadIntent(intent);}
+    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(web!=null)deliverCallback(intent);}
     @Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
     @Override protected void onDestroy(){if(web!=null){web.destroy();web=null;}super.onDestroy();}
 }
