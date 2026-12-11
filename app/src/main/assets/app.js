@@ -1,6 +1,8 @@
 const app=document.getElementById('app');
 const homeMarkup=app.innerHTML;
-const categories=['Películas','Series','Anime','Documentales','Infantil'];
+const categories=["Películas","Series","Anime","Documentales","Infantil","Acción y aventura","Romance y drama","Ciencia ficción","Terror y suspenso","Comedia","Thriller y misterio","Fantasía","Crimen","Clásicos del cine","Cine latinoamericano","Cine peruano","Novelas y telenovelas","K-dramas","Reality shows","Cortometrajes","Musicales y conciertos","Deportes","Naturaleza y animales","Historia y cultura","Educación","Fe y valores","Familia","Preescolar"];
+function normalizeTitleCategories(values,type){const base=({film:['Películas'],series:['Series'],documentary:['Documentales'],anime:['Anime'],animation:['Infantil','Familia'],kids:['Infantil','Familia','Preescolar'],educational:['Educación'],reality:['Reality shows'],short:['Cortometrajes'],music_video:['Musicales y conciertos'],sports:['Deportes'],movie:['Películas']})[type]||[];const chosen=Array.isArray(values)?values.filter(x=>categories.includes(x)):[];return [...new Set([...base,...chosen])];}
+
 
 const editorial=[
  {title:"El último horizonte",type:"Películas",tag:"DESTACADO",desc:"Una expedición más allá de lo conocido cambiará todo lo que sabemos.",tone:"violet",rating:"8.9",quality:"4K",categories:["Ciencia ficción","Aventura","Acción y aventura"]},
@@ -18,11 +20,11 @@ function safePosterUrl(value){try{const u=new URL(value);return u.protocol==='ht
 function catalogType(value){return ({film:'Películas',series:'Series',documentary:'Documentales',anime:'Anime',animation:'Infantil',kids:'Infantil',educational:'Documentales',reality:'Series',short:'Películas',music_video:'Series'})[value]||'Películas';}
 async function loadPublishedTitles(){
  try{
-  const url=SUPABASE_URL+'/rest/v1/producer_title_submissions?select=id,title,content_type,synopsis,release_year,runtime_minutes,poster_url,trailer_url,original_language&status=eq.published&rights_confirmation=eq.true&order=created_at.desc';
+  const url=SUPABASE_URL+'/rest/v1/producer_title_submissions?select=id,title,content_type,categories,synopsis,release_year,runtime_minutes,poster_url,trailer_url,original_language&status=eq.published&rights_confirmation=eq.true&order=created_at.desc';
   const r=await fetch(url,{headers:{apikey:SUPABASE_KEY}});
   if(!r.ok)throw new Error('No se pudo actualizar el catálogo.');
   const rows=await r.json();
-  rows.forEach(row=>{if(publishedIds.has(row.id))return;publishedIds.add(row.id);editorial.push({id:row.id,title:row.title,type:catalogType(row.content_type),tag:'DISPONIBLE EN PEGADOS',desc:row.synopsis||'Descubre este título en PEGADOS.',tone:'cyan',rating:'NUEVO',quality:row.release_year?String(row.release_year):'PEGADOS',poster_url:safePosterUrl(row.poster_url),trailer_url:safePosterUrl(row.trailer_url),runtime_minutes:row.runtime_minutes,original_language:row.original_language,published:true});});
+  rows.forEach(row=>{if(publishedIds.has(row.id))return;publishedIds.add(row.id);editorial.push({id:row.id,title:row.title,type:catalogType(row.content_type),categories:normalizeTitleCategories(row.categories,row.content_type),tag:'DISPONIBLE EN PEGADOS',desc:row.synopsis||'Descubre este título en PEGADOS.',tone:'cyan',rating:'NUEVO',quality:row.release_year?String(row.release_year):'PEGADOS',poster_url:safePosterUrl(row.poster_url),trailer_url:safePosterUrl(row.trailer_url),runtime_minutes:row.runtime_minutes,original_language:row.original_language,published:true});});
   if(page==='home')refreshHomeShelves();
   if(page==='catalog'){const grid=document.getElementById('catalog-grid');if(grid)grid.innerHTML=editorialCards();}
  }catch(e){console.warn('PEGADOS catálogo:',e.message);}
@@ -66,7 +68,7 @@ async function loadSavedCategories(){
 }
 function setNav(name){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
 function pageTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}
-function categoryCards(items){const cls={'Películas':'category-movies','Series':'category-series','Anime':'category-anime','Documentales':'category-docs','Infantil':'category-kids'};const meta={'Películas':'01 / GRAN PANTALLA','Series':'02 / MARATONES','Anime':'03 / OTROS MUNDOS','Documentales':'04 / VIDA REAL','Infantil':'05 / EN FAMILIA'};const art={'Películas':'assets/poster-cinema.svg','Series':'assets/poster-series.svg','Anime':'assets/poster-anime.svg','Documentales':'assets/poster-docs.svg','Infantil':'assets/poster-kids.svg'};return '<div class="category-grid">'+items.map(c=>'<button class="category '+cls[c]+'" data-category="'+c+'"><img class="category-art" src="'+art[c]+'" alt="" loading="lazy"><small>'+meta[c]+'</small><b>'+c+'</b><span>'+(saved.includes(c)?'Guardado en tu lista':'Descubre esta sección')+'</span><i>↗</i></button>').join('')+'</div>';}
+function categoryCards(items){const icons={'Películas':'▣','Series':'▤','Anime':'✧','Documentales':'◉','Infantil':'★','Acción y aventura':'⚡','Romance y drama':'♥','Ciencia ficción':'✦','Terror y suspenso':'☾','Comedia':'☺','Thriller y misterio':'⌕','Fantasía':'✧','Crimen':'◆','Clásicos del cine':'▣','Cine latinoamericano':'◈','Cine peruano':'✦','Novelas y telenovelas':'▤','K-dramas':'♡','Reality shows':'◉','Cortometrajes':'▣','Musicales y conciertos':'♫','Deportes':'⚽','Naturaleza y animales':'❋','Historia y cultura':'⌂','Educación':'✎','Fe y valores':'✧','Familia':'♥','Preescolar':'★'};return '<div class="category-grid">'+items.map((name,i)=>'<button class="category category-browse category-tone-'+(i%5)+'" data-category="'+name+'"><span class="category-icon">'+(icons[name]||'✦')+'</span><small>PEGADOS / '+String(i+1).padStart(2,'0')+'</small><b>'+name+'</b><span>'+(saved.includes(name)?'Guardado en Mi lista':'Explorar colección')+'</span><i>↗</i></button>').join('')+'</div>';}
 
 const SUPABASE_URL='https://yfmapfvwyiatxsknaliu.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmbWFwZnZ3eWlhdHhza25hbGl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDg2OTMsImV4cCI6MjExMjQ4NDY5M30.RIAsWvzPpiQTJ39ZGwhomyePA352sBQI3Jjz62k4GFI';
@@ -101,7 +103,7 @@ async function loadMySubmissions(){const el=document.getElementById('my-submissi
 
 function render(name,value){
  page=name;document.body.classList.toggle('auth-gate',name==='login');setNav(name);
- if(name==='home'){app.innerHTML=homeMarkup;refreshHomeShelves();loadPublishedTitles();pageTop();return;}
+ if(name==='home'){app.innerHTML=homeMarkup;const categoryHost=app.querySelector('.stream-categories');if(categoryHost){categoryHost.classList.add('stream-categories-expanded');categoryHost.innerHTML=categoryCards(categories);}refreshHomeShelves();loadPublishedTitles();pageTop();return;}
  if(name==='login'){app.innerHTML=loginMarkup();window.scrollTo(0,0);return;}
  if(name==='email-access'){app.innerHTML=emailAccessMarkup(value||'signin');window.scrollTo(0,0);return;}
  if(name==='account'){app.innerHTML=accountMarkup();window.scrollTo(0,0);return;}
