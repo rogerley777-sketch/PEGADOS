@@ -749,3 +749,132 @@ body{background:var(--bg);color:#f8f7fc}
  .account-action{min-height:94px;padding:16px 42px 15px 15px}
  .partner-form{padding:15px}
 }
+
+
+/* FINAL MOBILE EXPERIENCE PASS — actual selectors used by the PEGADOS screens */
+.cinema-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 75% 38%,#3a1b5d88 0%,transparent 48%),
+ radial-gradient(ellipse at 15% 70%,#102b4c88 0%,transparent 45%),#08070f
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.hero-content .micro{color:#c18cff;font-size:9px;letter-spacing:2.7px}
+.hero-kicker{display:flex;align-items:center;gap:9px;color:#7be5ef;letter-spacing:1.4px;font-weight:850}
+.hero-kicker i{width:8px;height:8px;border-radius:50%;background:#53e1ef;box-shadow:0 0 15px #53e1ef;flex:none}
+.cinema-hero h1{font-size:clamp(43px,10vw,68px);line-height:.99;letter-spacing:-2.6px}
+.cinema-hero h1 span{background:linear-gradient(100deg,#c17cff 0%,#777df8 48%,#4bd8ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:460px;color:#c5c0d0;line-height:1.65}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-actions .gradient-button{min-height:56px;border-radius:14px;box-shadow:0 12px 35px #7e39d955}
+.round-action{width:54px;height:54px;border-radius:14px;border:1px solid #b98aff77;background:#ffffff0a;color:#fff;font-size:28px}
+.hero-art{z-index:1;filter:drop-shadow(0 25px 45px #0009)}
+.hero-art-image{object-fit:contain}
+.hero-bottom{position:relative;z-index:2;color:#9f96ad;border-top:1px solid #ffffff12}
+.intro-strip{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2.5vw,22px);flex-wrap:wrap;padding:18px 14px;background:#0e0c16;border-block:1px solid #ffffff12;color:#c6b4df;font-size:8px;letter-spacing:1.4px;font-weight:850}
+.intro-strip i{color:#58d6e8;font-style:normal}
+.return-strip{
+ display:flex;align-items:center;gap:13px;padding:17px 18px;
+ margin:20px 16px 0;border:1px solid #a875d94d;border-radius:17px;
+ background:linear-gradient(110deg,#20152f,#11101b 75%);
+ box-shadow:0 15px 35px #0004
+}
+.return-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#a45bff20;color:#d2a5ff;font-size:20px}
+.return-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.return-copy small{font-size:7px;letter-spacing:1.6px;color:#bd8cf4;font-weight:900}
+.return-copy b{font-size:12px;line-height:1.35}
+.return-copy span{font-size:9px;line-height:1.45;color:#a9a2b4}
+.return-strip>button{flex:none;border:1px solid #a879df77;background:#ffffff08;color:#e1c9ff;border-radius:10px;padding:11px 10px;font-size:8px;font-weight:900;letter-spacing:.7px}
+.discover{padding:38px 17px 42px;background:radial-gradient(ellipse at 0% 50%,#21152f55,transparent 55%),#0a0911}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:20px}
+.section-heading .eyebrow,.shelf-heading .eyebrow{font-size:8px;letter-spacing:1.7px;color:#b98aff;font-weight:900}
+.section-heading h2{font-size:clamp(31px,7.7vw,43px);line-height:1.02;letter-spacing:-1.7px;margin:0}
+.section-heading h2 span{background:linear-gradient(90deg,#c28aff,#54d6eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.text-link{flex:none;color:#d2a5ff;background:none;border:0;font-size:8px;letter-spacing:1px;font-weight:900;padding:9px 0}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.category{position:relative;isolation:isolate;min-height:178px;padding:14px;overflow:hidden;text-align:left}
+.category:before{z-index:-2;inset:0!important;opacity:1!important;transform:scale(1.02);transition:transform .35s}
+.category:after{z-index:-1;inset:0!important}
+.category:active:before{transform:scale(1.08)}
+.category small{font-size:7px;letter-spacing:1.1px}
+.category b{font-size:18px;margin:0 0 5px}
+.category span{font-size:10px;line-height:1.4}
+.category i{font-style:normal}
+.shelf-section{
+ display:block!important;padding:38px 17px 42px;
+ background:radial-gradient(ellipse at 90% 30%,#27143e66,transparent 45%),#090811;
+ border-top:1px solid #ffffff12;overflow:hidden
+}
+.shelf-heading{align-items:flex-end;margin-bottom:19px}
+.shelf-heading h2{font-size:clamp(30px,7.5vw,42px);line-height:1.02;letter-spacing:-1.7px}
+.shelf-tag{flex:none;padding:8px 10px;border:1px solid #b47ce955;border-radius:30px;font-size:7px;letter-spacing:1px;color:#d4b2fa}
+.shelf-track{
+ display:grid;grid-auto-flow:column;grid-auto-columns:minmax(78%,1fr);
+ grid-auto-columns:78%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+ scroll-snap-type:x mandatory;padding:3px 1px 14px;scrollbar-width:none
+}
+.shelf-track::-webkit-scrollbar{display:none}
+.shelf-card{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:flex-end;min-height:290px;
+ padding:18px;border:1px solid #ffffff35;border-radius:19px;
+ overflow:hidden;text-align:left;scroll-snap-align:start;
+ background:#171125;box-shadow:0 18px 36px #0007
+}
+.shelf-card:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .45s}
+.shelf-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#09070d00 15%,#09070d38 45%,#08070ff2 100%)}
+.shelf-card:active:before{transform:scale(1.06)}
+.shelf-cinema:before{background-image:url("assets/poster-cinema.svg")}
+.shelf-series:before{background-image:url("assets/poster-series.svg")}
+.shelf-anime:before{background-image:url("assets/poster-anime.svg")}
+.shelf-docs:before{background-image:url("assets/poster-docs.svg")}
+.shelf-number{position:absolute;top:15px;left:16px;font-size:8px;letter-spacing:2px;color:#fff}
+.shelf-label{font-size:8px;letter-spacing:1.8px;color:#e2c8ff;font-weight:900;margin-bottom:12px}
+.shelf-card>b{font-size:29px;line-height:1.02;letter-spacing:-1px;color:#fff}
+.shelf-card>i{font-style:normal;color:#d6a7ff;font-size:10px;font-weight:900;letter-spacing:1px;margin-top:16px}
+.shelf-note{font-size:9px;line-height:1.6;color:#898397;margin:8px 2px 0}
+.partners-invite{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:42px 20px 46px;
+ background:radial-gradient(ellipse at 90% 30%,#57277b88,transparent 48%),
+ radial-gradient(ellipse at 5% 90%,#153e5966,transparent 45%),#100b1b;
+ border-top:1px solid #ffffff18
+}
+.partners-invite h2{font-size:clamp(34px,8.5vw,48px);line-height:1.02;letter-spacing:-1.8px}
+.partners-invite h2 span{background:linear-gradient(90deg,#c48bff,#53d8ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.partners-invite-mark{opacity:.12;font-size:180px;font-weight:950;line-height:1;right:-10px;bottom:-35px;pointer-events:none}
+@media(min-width:700px){
+ .cinema-hero{min-height:640px;padding:35px 6vw}
+ .hero-content{padding:70px 0 30px;max-width:55%}
+ .hero-art{position:absolute;right:3%;top:100px;width:48%;height:490px;margin:0}
+ .intro-strip{padding:22px}
+ .return-strip{margin:28px 6vw 0;padding:20px 24px}
+ .discover,.shelf-section{padding:55px 6vw}
+ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .category{min-height:250px;padding:20px}
+ .category b{font-size:23px}
+ .category span{font-size:12px}
+ .shelf-track{grid-auto-columns:34%;gap:17px}
+ .shelf-card{min-height:370px;padding:23px}
+ .partners-invite{padding:65px 7vw}
+ .partners-invite>div:first-child{max-width:720px}
+}
+@media(max-width:390px){
+ .cinema-hero h1{font-size:43px;letter-spacing:-2.1px}
+ .hero-art{width:100%;margin-left:0;aspect-ratio:1.12/1}
+ .hero-art-image{width:118%;transform:translateX(-8%)}
+ .hero-bottom{gap:8px;font-size:6px}
+ .return-strip{margin-inline:12px;padding:13px 12px;gap:9px}
+ .return-icon{width:34px;height:34px}
+ .return-copy b{font-size:10px}
+ .return-copy span{font-size:8px}
+ .return-strip>button{font-size:7px;padding:10px 8px}
+ .discover{padding:32px 14px 36px}
+ .category{min-height:158px;padding:12px}
+ .category b{font-size:16px}
+ .category span{font-size:9px}
+ .shelf-section{padding:32px 14px 36px}
+ .shelf-track{grid-auto-columns:86%}
+ .shelf-card{min-height:260px;padding:16px}
+ .shelf-card>b{font-size:26px}
+ .partners-invite{padding:36px 17px 40px}
+}
