@@ -12,7 +12,7 @@ Esta carpeta es una aplicación web separada de la app Android PEGADOS. No agreg
 Usuarios, pagos/ingresos, reproducción y notificaciones aparecen como módulos pendientes porque el repositorio actual no contiene sus contratos de datos/API.
 
 ## Seguridad obligatoria antes de producción
-La comprobación del rol en el navegador solo controla la navegación. Supabase debe imponer autorización real mediante RLS/policies en `pegados_admins`, `producer_profiles` y `producer_title_submissions`, con privilegios de escritura exclusivos del fundador. Verificar también que exista un único fundador autorizado y que ningún usuario pueda asignarse ese rol. No declarar este centro listo para producción hasta auditar esas políticas y probarlas con una cuenta no fundadora.
+La base PEGADOS ya tiene RLS activo en estas tablas. La migración `20261211144637_founder_only_pegados_admin_access` ajustó `private.is_pegados_admin()` para autorizar únicamente `role = 'founder'` y creó un índice único parcial para permitir un solo fundador. Se verificó que la función autoriza la identidad fundadora existente y rechaza una identidad desconocida. Antes de producción, todavía se debe probar el flujo completo con una cuenta real no fundadora y revisar la política de cada tabla. La comprobación del navegador no sustituye la autorización del servidor.
 
 No incluir claves service-role, contraseñas, tokens ni archivos de firma en el frontend.
 
