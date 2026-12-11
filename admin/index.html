@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>PEGADOS · Centro de control</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">P</span><span>PEGADOS<small>CONTROL CENTRAL</small></span></a>
+  <div class="workspace"><span class="dot"></span> ENTORNO DE PRUEBA <b>LOCAL</b></div>
+  <nav id="nav">
+    <button class="nav-item active" data-view="overview"><i>▦</i>Resumen</button>
+    <button class="nav-item" data-view="catalog"><i>▣</i>Catálogo</button>
+    <button class="nav-item" data-view="partners"><i>◎</i>Distribuidoras</button>
+    <button class="nav-item" data-view="users"><i>♙</i>Usuarios</button>
+    <button class="nav-item" data-view="revenue"><i>↗</i>Ingresos</button>
+    <button class="nav-item" data-view="settings"><i>⚙</i>Configuración</button>
+  </nav>
+  <div class="side-bottom"><div class="avatar">RL</div><div><strong>Fundador</strong><small>Acceso de propietario</small></div><span class="secure">●</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu" id="menu">☰</button><div><span class="eyebrow">PEGADOS / ADMINISTRACIÓN</span><h1 id="page-title">Resumen general</h1></div><div class="top-actions"><span class="status"><i></i> Sistema local</span><button class="outline" id="export">Exportar datos</button></div></header>
+<section class="content">
+<div class="notice"><b>Modo de prueba</b><span>Los registros se guardan en este dispositivo. Aún no hay conexión activa con Supabase ni datos reales de audiencia o ingresos.</span></div>
+<div id="view"></div>
+<footer>PEGADOS · Panel privado del fundador <span>Versión inicial de administración · No conectado a producción</span></footer>
+</section>
+</main>
+</div>
+<dialog id="modal"><form method="dialog" id="record-form"><div class="modal-head"><div><span class="eyebrow">GESTIÓN DE PEGADOS</span><h2 id="modal-title">Nuevo registro</h2></div><button class="close" value="cancel">×</button></div><div id="fields"></div><div class="modal-actions"><button class="outline" value="cancel">Cancelar</button><button class="primary" id="save-record" value="default">Guardar registro</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
