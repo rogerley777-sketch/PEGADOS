@@ -1134,3 +1134,13 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .showcase-pagination span{margin-left:8px;color:#a9a0b9;font-size:7px;letter-spacing:1.8px}
 .future-auth{position:relative;z-index:2}.future-divider{margin-bottom:17px}.future-google,.future-email{min-height:57px;border-radius:12px}.future-login .welcome-create{margin-top:16px}.future-login .welcome-footer{letter-spacing:2px}
 @media(min-width:700px){.portal-stage{height:300px}.portal-core{transform:perspective(500px) rotateY(-8deg) scale(1.08)}}
+
+
+/* PEGADOS multi-category catalog */
+.partner-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 10px}
+.partner-category-option{display:flex!important;align-items:center;gap:9px;padding:10px 11px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;color:#e8dff0!important;font-size:11px!important;font-weight:700;min-width:0}
+.partner-category-option input{width:17px!important;height:17px;min-height:17px!important;flex:0 0 17px;margin:0;accent-color:#b56aff}
+.partner-category-option:has(input:checked){border-color:#b56aff;background:#9b4de522}
+.stream-title-categories{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.stream-title-categories span{padding:6px 10px;border:1px solid #9b71c955;border-radius:30px;background:#9b71c91a;color:#e4caff;font-size:10px;font-weight:750}
+@media(max-width:380px){.partner-category-grid{grid-template-columns:1fr}}
