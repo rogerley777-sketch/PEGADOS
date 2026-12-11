@@ -24,7 +24,7 @@
 <g stroke="url(#neon)" stroke-width="3" fill="#141a38">
  <rect x="35" y="240" width="118" height="150" rx="12" transform="rotate(-8 35 240)"/><rect x="747" y="225" width="118" height="150" rx="12" transform="rotate(8 747 225)"/>
 </g>
-<g fill="#a4eaff" opacity=".45"><circle cx="95" cy="300" r="34"/><path d="M55 368q40-65 80 0" /><circle cx="806" cy="290" r="34"/><path d="M766 358q40-65 80 0"/></g>
+<image href="poster-cinema.svg" x="42" y="252" width="105" height="125" preserveAspectRatio="xMidYMid slice"/><image href="poster-kids.svg" x="753" y="237" width="105" height="125" preserveAspectRatio="xMidYMid slice"/><g fill="#a4eaff" opacity=".45"><circle cx="95" cy="300" r="34"/><path d="M55 368q40-65 80 0" /><circle cx="806" cy="290" r="34"/><path d="M766 358q40-65 80 0"/></g>
 <!-- family silhouettes on couch -->
 <path d="M160 490q0-52 62-52h456q62 0 62 52v55H160z" fill="#080b1c" stroke="#7f70bd" stroke-width="3"/>
 <path d="M220 485q-20-84 35-111 46-18 67 37l17 74M389 485q-18-74 31-96 45-13 62 41l10 55M535 485q-16-91 43-111 56-8 72 65l8 46" fill="#050914" stroke="#273c72" stroke-width="3"/>
