@@ -1054,3 +1054,9 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .stream-detail-art:after{z-index:-1;background:linear-gradient(180deg,#05071100 10%,#050711df 100%)}
 @media(min-width:700px){.poster-row{grid-auto-columns:17%}.stream-poster:hover .poster-artwork{transform:scale(1.06)}}
 @media(max-width:390px){.poster-row{grid-auto-columns:37%}.stream-poster>b{font-size:12px}}
+
+/* Login: categorías con ilustración original, no glifos genéricos */
+.future-genres span{min-height:76px;gap:4px;padding:5px 2px}
+.future-genres span img{display:block;width:100%;height:38px;object-fit:cover;object-position:center 38%;border-radius:6px;filter:saturate(1.12);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
+.future-genres b{font-size:8px;line-height:1.1;text-align:center;white-space:normal}
+@media(max-width:390px){.future-genres span{min-height:67px}.future-genres span img{height:33px}.future-genres b{font-size:7px}}
