@@ -878,3 +878,19 @@ body{background:var(--bg);color:#f8f7fc}
  .shelf-card>b{font-size:26px}
  .partners-invite{padding:36px 17px 40px}
 }
+
+
+/* PEGADOS — ajuste fino de Discovery; conserva la interfaz aprobada */
+.shelf-card .shelf-number{
+ position:absolute!important;top:15px!important;left:16px!important;
+ display:block!important;margin:0!important;padding:0!important;
+ z-index:2!important;font-size:8px!important;line-height:1.2!important;
+ letter-spacing:2px!important;color:#fff!important
+}
+.shelf-card .shelf-label{
+ position:absolute!important;top:39px!important;left:16px!important;
+ display:block!important;margin:0!important;padding:0!important;
+ z-index:2!important;font-size:8px!important;line-height:1.3!important;
+ letter-spacing:1.8px!important;color:#e2c8ff!important;font-weight:900!important
+}
+.shelf-card>b,.shelf-card>i{position:relative;z-index:2}
