@@ -1,7 +1,7 @@
 name: PEGADOS Official Signed Android Build
 on:
   push:
-    branches: [reinicio-desde-cero, pegados-founder-separado]
+    branches: [reinicio-desde-cero, pegados-founder-separado, pegados-admin-separado]
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if gradle --no-daemon clean assembleRelease :founderapp:assembleRelease; then
+            if gradle --no-daemon clean assembleRelease :founderapp:assembleRelease :adminapp:assembleRelease; then
               exit 0
             fi
             if [[ "$attempt" -lt 3 ]]; then
@@ -61,14 +61,14 @@ jobs:
         run: |
           set -euo pipefail
           APK=app/build/outputs/apk/release/app-release.apk
-          FOUNDER_APK=founderapp/build/outputs/apk/release/founderapp-release.apk
+          FOUNDER_APK=founderapp/build/outputs/apk/release/founderapp-release.apk\n          ADMIN_APK=adminapp/build/outputs/apk/release/adminapp-release.apk
           test -s "$APK"
-          test -s "$FOUNDER_APK"
+          test -s "$FOUNDER_APK"\n          test -s "$ADMIN_APK"
           unzip -t "$APK"
-          unzip -t "$FOUNDER_APK"
+          unzip -t "$FOUNDER_APK"\n          unzip -t "$ADMIN_APK"
           APKSIGNER="$ANDROID_HOME"/build-tools/"$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"/apksigner
           "$APKSIGNER" verify --verbose "$APK"
-          "$APKSIGNER" verify --verbose "$FOUNDER_APK"
+          "$APKSIGNER" verify --verbose "$FOUNDER_APK"\n          "$APKSIGNER" verify --verbose "$ADMIN_APK"
       - name: Publish official signed APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -81,5 +81,13 @@ jobs:
         with:
           name: PEGADOS-FOUNDER-OFICIAL-FIRMADA
           path: founderapp/build/outputs/apk/release/founderapp-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish PEGADOS CONTROL standalone signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEGADOS-CONTROL-APK-FIRMADA
+          path: adminapp/build/outputs/apk/release/adminapp-release.apk
           if-no-files-found: error
           retention-days: 30
