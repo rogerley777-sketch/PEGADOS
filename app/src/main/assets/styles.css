@@ -1103,3 +1103,22 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .stream-detail-art{background-image:radial-gradient(ellipse at 65% 20%,#38dfff55,transparent 38%),linear-gradient(140deg,#172d64,#090c20 65%,#42145f)}
 .stream-detail-copy h1{text-shadow:0 0 22px #7e52ff55}
 @media(max-width:390px){.stream-hero{min-height:430px}.stream-hero-copy{padding-top:190px}.stream-categories button{min-height:92px}.stream-categories button img{height:49px}.future-login .future-city-scene{height:clamp(390px,120vw,490px)}}
+
+
+/* PEGADOS — acceso Portal: composición CSS original, sin imágenes de plantilla */
+.future-login{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 33%,#28204a 0%,#100d20 38%,#08070e 76%);}
+.future-login:before,.future-login:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.future-login:before{width:340px;height:340px;top:155px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,#6b3ad833 0%,#3a2b6a22 42%,transparent 70%)}
+.future-login:after{width:180%;height:1px;top:390px;left:-40%;background:linear-gradient(90deg,transparent,#8d65ff88,#45d9ee88,transparent);box-shadow:0 0 30px #a45dff66}
+.portal-stage{height:265px;max-width:420px;margin:10px auto 12px;position:relative;display:grid;place-items:center;overflow:hidden;}
+.portal-stage:before{content:"";position:absolute;width:270px;height:100px;bottom:23px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,#7c54ff55,transparent 70%);filter:blur(12px)}
+.portal-orbit{position:absolute;left:50%;top:45%;border:1px solid #9a7aff55;border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg);box-shadow:0 0 22px #824cff22,inset 0 0 18px #5ad9ef12}
+.portal-orbit-one{width:290px;height:155px}.portal-orbit-two{width:235px;height:120px;transform:translate(-50%,-50%) rotate(32deg);border-color:#54d9ed66}
+.portal-core{position:relative;width:138px;height:174px;display:grid;place-items:center;transform:perspective(500px) rotateY(-8deg);border:1px solid #d4b6ff99;border-radius:48% 48% 12px 12px;background:linear-gradient(155deg,#b88aff44 0%,#503a8d55 35%,#101a35 100%);box-shadow:0 0 28px #9d61ff55,0 0 85px #4b9be533,inset 0 0 32px #d3c2ff22;clip-path:polygon(50% 0,100% 20%,92% 100%,8% 100%,0 20%)}
+.portal-core-ring{position:absolute;width:102px;height:102px;border:2px solid #8ceaffcc;border-radius:50%;box-shadow:0 0 16px #48d7efaa,inset 0 0 18px #48d7ef55}
+.portal-core-mark{font-size:55px;font-weight:950;letter-spacing:-5px;color:#fff;text-shadow:0 0 18px #a98aff,0 0 38px #48d7ef;z-index:1}
+.portal-core-floor{position:absolute;bottom:0;width:100%;height:25px;background:linear-gradient(90deg,#9b65ff55,#4ed8ef88,#9b65ff55);filter:blur(9px)}
+.portal-caption{position:absolute;bottom:4px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:9px;letter-spacing:3px;color:#bdb3d6}.portal-caption b{color:#fff}.portal-caption i{font-size:17px;color:#68e7f5;font-style:normal;margin-left:3px}
+.portal-sparks{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 16% 26%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 82% 18%,#80eaff 45%,transparent 60%),radial-gradient(1px 1px at 73% 68%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 23% 72%,#b78cff 45%,transparent 60%),radial-gradient(1px 1px at 91% 52%,#fff 45%,transparent 60%);opacity:.75;pointer-events:none}
+.future-auth{position:relative;z-index:2}.future-divider{margin-bottom:17px}.future-google,.future-email{min-height:57px;border-radius:12px}.future-login .welcome-create{margin-top:16px}.future-login .welcome-footer{letter-spacing:2px}
+@media(min-width:700px){.portal-stage{height:300px}.portal-core{transform:perspective(500px) rotateY(-8deg) scale(1.08)}}
