@@ -1217,3 +1217,13 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .stream-categories-expanded .category-browse:after{background:linear-gradient(180deg,rgba(8,7,15,.04) 0%,rgba(8,7,15,.24) 100%)}
 .stream-categories-expanded .category-browse i{position:absolute;right:14px;bottom:13px;z-index:2;font-size:19px;line-height:1}
 .stream-categories-expanded .category-browse>span:not(.category-icon){padding-right:18px}
+
+/* FIX definitivo: tarjetas de categorías también en Buscar y Mi lista */
+.category-browse{height:154px!important;min-height:154px!important;padding:14px!important;border-radius:16px!important;justify-content:flex-end}
+.category-browse:before{display:none!important}
+.category-browse:after{background:linear-gradient(180deg,rgba(8,7,15,.02) 0%,rgba(8,7,15,.18) 100%)!important}
+.category-browse .category-icon{font-size:23px;line-height:1;margin-bottom:12px}
+.category-browse small{font-size:8px;letter-spacing:1.2px;margin-bottom:auto}
+.category-browse b{font-size:17px;line-height:1.15;margin:10px 0 5px;overflow-wrap:anywhere}
+.category-browse>span:not(.category-icon){font-size:10px;line-height:1.35;padding-right:24px;max-width:100%}
+.category-browse i{position:absolute!important;right:13px!important;bottom:12px!important;z-index:3;font-size:18px!important;line-height:1!important}
