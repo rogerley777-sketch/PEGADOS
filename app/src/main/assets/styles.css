@@ -491,3 +491,37 @@ body.auth-gate #app{min-height:100vh}
  .hero-art-image{width:116%!important;max-height:290px!important;transform:translateX(-7%)!important}
  .hero-bottom{font-size:7px!important;padding:12px 13px!important}
 }
+
+
+/* PEGADOS cinematic entrance refinement */
+.cinema-hero{min-height:0;padding:0 0 0;background:radial-gradient(ellipse at 50% 58%,#30204a 0%,#12101d 48%,#08080e 100%);display:flex;flex-direction:column}
+.hero-atmosphere{background:radial-gradient(ellipse at 50% 55%,#9a50d52b,transparent 58%),linear-gradient(180deg,#08070f00 35%,#08070f99 100%)}
+.hero-content{width:100%;max-width:760px;margin:0 auto;padding:48px 22px 0;text-align:center}
+.hero-content .micro{margin-bottom:15px}
+.hero-kicker{margin:0 auto 25px;max-width:340px;line-height:1.7}
+.cinema-hero h1{font-size:clamp(48px,11.5vw,76px);line-height:.98;letter-spacing:-2.8px;margin:0 auto 16px;max-width:650px}
+.hero-copy{font-size:15px;line-height:1.65;max-width:340px;margin:0 auto 20px;color:#d8d0e2}
+.hero-actions{justify-content:center;gap:10px}
+.hero-art{position:relative;inset:auto;width:min(100%,680px);height:auto;aspect-ratio:1.25/1;margin:2px auto 0;overflow:hidden;opacity:1}
+.hero-art-image{display:block;width:116%;height:100%;max-height:390px;object-fit:contain;object-position:center;transform:translateX(-7%);filter:drop-shadow(0 22px 42px #a83de944)}
+.hero-index{right:12%;bottom:12px}
+.hero-bottom{position:relative;inset:auto;display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid #ffffff1b;background:#0b0912;color:#b9aec8;font-size:8px;letter-spacing:1.3px}
+.brand-statement{display:none!important}
+.discover{background:linear-gradient(180deg,#0b0a12,#100b1b);padding-top:46px}
+.section-heading{align-items:flex-end}
+@media(min-width:700px){
+ .cinema-hero{min-height:0}
+ .hero-content{padding:64px 28px 0}
+ .hero-art{position:relative;inset:auto;width:min(78%,760px);height:auto;aspect-ratio:1.6/1;margin:-6px auto 0}
+ .hero-art-image{width:110%;max-height:520px;transform:translateX(-5%)}
+ .hero-bottom{padding:16px 8vw}
+}
+@media(max-width:390px){
+ .hero-content{padding:38px 17px 0}
+ .hero-kicker{font-size:8px;margin-bottom:20px}
+ .cinema-hero h1{font-size:46px;letter-spacing:-2px}
+ .hero-copy{font-size:13px;margin-bottom:17px}
+ .hero-art{width:108%;margin-left:-4%;aspect-ratio:1.18/1}
+ .hero-art-image{width:124%;transform:translateX(-10%)}
+ .hero-bottom{font-size:7px;letter-spacing:.8px;padding:12px 12px}
+}
