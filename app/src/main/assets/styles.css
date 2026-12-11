@@ -1077,3 +1077,29 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .future-scene-vignette{background:linear-gradient(180deg,#05081700 45%,#070a17a8 84%,#080b18 100%)}
 .future-city-lightline{position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#b14cff,#39dcff,#b14cff,transparent);box-shadow:0 0 18px #8c4dff}
 @media(max-width:390px){.future-city-scene{height:clamp(350px,108vw,420px);margin-inline:-10px}}
+
+/* PEGADOS cinematic universe — entrance and signed-in interior share one art direction */
+.future-login .future-city-scene{height:clamp(420px,126vw,570px);margin-inline:-13px;background:#030817;overflow:hidden}
+.future-login .future-city-scene>img{object-fit:cover;object-position:center 48%;transform:scale(1.015)}
+.future-login .future-scene-vignette{background:linear-gradient(180deg,#04091b00 35%,#05081733 60%,#080b18 100%)}
+.future-login .future-genres span{background:linear-gradient(155deg,#171b3c,#090e22);border:1px solid #6c78c966;box-shadow:inset 0 0 20px #4d58c522,0 8px 24px #0008}
+.stream-hero{min-height:470px;overflow:hidden;isolation:isolate}
+.stream-hero-art{inset:0;position:absolute;overflow:hidden}
+.stream-hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 43%;transform:scale(1.01);filter:saturate(1.2) contrast(1.08)}
+.stream-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#050817d9 0%,#05081788 48%,transparent 100%),linear-gradient(0deg,#050817 0%,transparent 58%);border-radius:inherit}
+.stream-hero-copy{position:relative;z-index:1;max-width:560px;padding-top:210px}
+.stream-hero-copy h1{font-size:clamp(36px,9vw,62px);line-height:.93;text-shadow:0 5px 24px #000}
+.stream-hero-copy h1 span{color:#9cecff;text-shadow:0 0 22px #38cfff88}
+.stream-dots{z-index:2}
+.stream-categories{gap:9px}
+.stream-categories button{min-width:0;min-height:104px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.stream-categories button img{width:100%;height:58px;object-fit:cover;object-position:center 40%;border-radius:8px;mask-image:linear-gradient(180deg,#000 62%,transparent 100%);filter:saturate(1.25) drop-shadow(0 0 8px #4ddfff55)}
+.stream-categories b{position:relative;z-index:1}
+.category{overflow:hidden;isolation:isolate}
+.category-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.56;filter:saturate(1.3);mask-image:linear-gradient(180deg,#000 0%,#0009 60%,transparent 100%)}
+.category:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#080b1c12 0%,#080b1cd9 100%)}
+.category small,.category b,.category span,.category i{position:relative;z-index:1}
+.stream-catalog-head{background:radial-gradient(ellipse at 80% 0%,#246dbd55,transparent 45%),radial-gradient(ellipse at 12% 30%,#a53de744,transparent 40%)}
+.stream-detail-art{background-image:radial-gradient(ellipse at 65% 20%,#38dfff55,transparent 38%),linear-gradient(140deg,#172d64,#090c20 65%,#42145f)}
+.stream-detail-copy h1{text-shadow:0 0 22px #7e52ff55}
+@media(max-width:390px){.stream-hero{min-height:430px}.stream-hero-copy{padding-top:190px}.stream-categories button{min-height:92px}.stream-categories button img{height:49px}.future-login .future-city-scene{height:clamp(390px,120vw,490px)}}
