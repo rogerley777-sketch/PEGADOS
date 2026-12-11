@@ -1,4 +1,5 @@
 const app=document.getElementById('app');
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const homeMarkup=app.innerHTML;
 const categories=["Películas","Series","Anime","Documentales","Infantil","Acción y aventura","Romance y drama","Ciencia ficción","Terror y suspenso","Comedia","Thriller y misterio","Fantasía","Crimen","Clásicos del cine","Cine latinoamericano","Cine peruano","Novelas y telenovelas","K-dramas","Reality shows","Cortometrajes","Musicales y conciertos","Deportes","Naturaleza y animales","Historia y cultura","Educación","Fe y valores","Familia","Preescolar"];
 function normalizeTitleCategories(values,type){const base=({film:['Películas'],series:['Series'],documentary:['Documentales'],anime:['Anime'],animation:['Infantil','Familia'],kids:['Infantil','Familia','Preescolar'],educational:['Educación'],reality:['Reality shows'],short:['Cortometrajes'],music_video:['Musicales y conciertos'],sports:['Deportes'],movie:['Películas']})[type]||[];const chosen=Array.isArray(values)?values.filter(x=>categories.includes(x)):[];return [...new Set([...base,...chosen])];}
