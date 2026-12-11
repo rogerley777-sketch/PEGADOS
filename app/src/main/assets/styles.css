@@ -1203,3 +1203,11 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 
 /* PEGADOS mobile: keep category labels fully visible on narrow cards */
 @media(max-width:430px){.stream-categories b{font-size:clamp(7px,2.1vw,8px);line-height:1.1;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:center}}
+
+
+
+/* PEGADOS detail actions — playback/download remain unavailable until licensed sources are connected */
+.stream-detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 8px}
+.stream-detail-actions button{min-height:46px;flex:1 1 130px;justify-content:center}
+.stream-detail-actions button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55);box-shadow:none}
+.stream-detail-actions button[data-save-title]{opacity:1;filter:none;cursor:pointer}
