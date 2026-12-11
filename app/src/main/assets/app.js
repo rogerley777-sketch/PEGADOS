@@ -47,7 +47,7 @@ function pageTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;doc
 function categoryCards(items){const cls={'Películas':'category-movies','Series':'category-series','Anime':'category-anime','Documentales':'category-docs','Infantil':'category-kids'};const meta={'Películas':'01 / GRAN PANTALLA','Series':'02 / MARATONES','Anime':'03 / OTROS MUNDOS','Documentales':'04 / VIDA REAL','Infantil':'05 / EN FAMILIA'};return '<div class="category-grid">'+items.map(c=>'<button class="category '+cls[c]+'" data-category="'+c+'"><small>'+meta[c]+'</small><b>'+c+'</b><span>'+(saved.includes(c)?'Guardado en tu lista':'Descubre esta sección')+'</span><i>↗</i></button>').join('')+'</div>';}
 
 const SUPABASE_URL='https://yfmapfvwyiatxsknaliu.supabase.co';
-const SUPABASE_KEY='sb_publishable_-Ps1rZ1GiJ1r7LIqOPlj4g_UdjmgIcL';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmbWFwZnZ3eWlhdHhza25hbGl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDg2OTMsImV4cCI6MjExMjQ4NDY5M30.RIAsWvzPpiQTJ39ZGwhomyePA352sBQI3Jjz62k4GFI';
 const REDIRECT_URL='pegados://auth-callback';
 const SESSION_KEY='pegados.auth.session.v1';
 let authBusy=false;
