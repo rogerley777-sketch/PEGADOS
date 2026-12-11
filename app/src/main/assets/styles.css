@@ -1060,3 +1060,13 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .future-genres span img{display:block;width:100%;height:38px;object-fit:cover;object-position:center 38%;border-radius:6px;filter:saturate(1.12);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
 .future-genres b{font-size:8px;line-height:1.1;text-align:center;white-space:normal}
 @media(max-width:390px){.future-genres span{min-height:67px}.future-genres span img{height:33px}.future-genres b{font-size:7px}}
+
+/* Login cinematic city: artwork only, no phone mockup; native auth controls stay functional */
+.future-city-scene{height:clamp(390px,112vw,540px);margin:0 -13px;overflow:hidden;background:#050a18;isolation:isolate}
+.future-city-scene>img{width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:saturate(1.18) contrast(1.06)}
+.future-scene-vignette{background:linear-gradient(180deg,#07102000 30%,#080b1740 58%,#080b18 100%),linear-gradient(90deg,#080b1825,transparent 50%,#080b1825)}
+.future-city-caption{bottom:14px}
+.future-city-caption b{text-shadow:0 0 18px #9c45ff88,0 3px 18px #000}
+.future-genres{margin-top:8px}
+.future-login .welcome-google,.future-login .welcome-email,.future-login .welcome-create,.future-login .welcome-forgot{position:relative;z-index:2}
+@media(max-width:390px){.future-city-scene{height:clamp(355px,108vw,430px);margin-inline:-10px}.future-city-caption{bottom:10px}}
