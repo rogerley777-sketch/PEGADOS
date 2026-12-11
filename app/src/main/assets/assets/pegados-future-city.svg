@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" fill="none">
+<defs>
+ <linearGradient id="sky" x1="450" y1="0" x2="450" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#07152e"/><stop offset=".48" stop-color="#11163a"/><stop offset="1" stop-color="#080914"/></linearGradient>
+ <radialGradient id="planet"><stop stop-color="#58cfff" stop-opacity=".2"/><stop offset=".78" stop-color="#1573b9" stop-opacity=".08"/><stop offset="1" stop-color="#38c9ff" stop-opacity=".65"/></radialGradient>
+ <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ec4cff"/><stop offset=".55" stop-color="#765bff"/><stop offset="1" stop-color="#35eaff"/></linearGradient>
+ <linearGradient id="ground" x1="450" y1="420" x2="450" y2="620"><stop stop-color="#2b3c88" stop-opacity=".4"/><stop offset="1" stop-color="#050812"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="900" height="620" fill="url(#sky)"/>
+<circle cx="452" cy="120" r="185" fill="#138bd8" opacity=".18" filter="url(#glow)"/><circle cx="452" cy="120" r="176" fill="url(#planet)" stroke="#50d8ff" stroke-opacity=".75" stroke-width="4"/>
+<path d="M276 130c62-95 285-140 363-4M295 167c94-61 229-74 316-10" stroke="#b5edff" stroke-opacity=".28" stroke-width="2"/>
+<path d="M0 400 0 180h70v220h22V130h56v270h25V210h68v190h34V270h58v130h34V240h65v160h42V195h55v205h35V145h70v255h26V210h59v190h32V125h65v275h31V180h50v220h30V250h53v150h22V200h43v200Z" fill="#0a1027" stroke="#365c9a" stroke-opacity=".5"/>
+<g fill="#39d9ff" opacity=".72"><path d="M33 205h5v10h-5zm30 35h5v12h-5zm70-78h5v13h-5zm50 83h5v10h-5zm95 41h5v12h-5zm90-35h5v11h-5zm130-20h5v12h-5zm88-65h5v13h-5zm100 54h5v12h-5zm80-90h5v13h-5zm75 95h5v12h-5z"/></g>
+<g fill="#d84cff" opacity=".7"><path d="M108 170h5v12h-5zm112 65h5v12h-5zm120-18h5v12h-5zm195 4h5v12h-5zm135-72h5v12h-5zm115 90h5v12h-5z"/></g>
+<path d="M0 400h900v220H0z" fill="url(#ground)"/>
+<path d="M0 445c160-35 280-20 450-20s300-20 450 20" stroke="url(#neon)" stroke-width="3" opacity=".9" filter="url(#glow)"/><path d="M0 445c160-35 280-20 450-20s300-20 450 20" stroke="url(#neon)" stroke-width="2"/>
+<path d="M0 500 260 455h380l260 45M0 550l310-45h280l310 45" stroke="#49cfff" stroke-opacity=".35" stroke-width="2"/>
+<!-- luminous entertainment gateway -->
+<path d="M300 390v-58c0-53 67-94 150-94s150 41 150 94v58" stroke="url(#neon)" stroke-width="9" opacity=".8" filter="url(#glow)"/>
+<path d="M300 390v-58c0-53 67-94 150-94s150 41 150 94v58" stroke="url(#neon)" stroke-width="3"/>
+<path d="M330 390v-55c0-37 54-68 120-68s120 31 120 68v55" stroke="#b9caff" stroke-opacity=".55" stroke-width="2"/>
+<text x="450" y="345" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="800" letter-spacing="4">PEGADOS</text>
+<!-- holographic poster panels -->
+<g stroke="url(#neon)" stroke-width="3" fill="#141a38">
+ <rect x="35" y="240" width="118" height="150" rx="12" transform="rotate(-8 35 240)"/><rect x="747" y="225" width="118" height="150" rx="12" transform="rotate(8 747 225)"/>
+</g>
+<g fill="#a4eaff" opacity=".45"><circle cx="95" cy="300" r="34"/><path d="M55 368q40-65 80 0" /><circle cx="806" cy="290" r="34"/><path d="M766 358q40-65 80 0"/></g>
+<!-- family silhouettes on couch -->
+<path d="M160 490q0-52 62-52h456q62 0 62 52v55H160z" fill="#080b1c" stroke="#7f70bd" stroke-width="3"/>
+<path d="M220 485q-20-84 35-111 46-18 67 37l17 74M389 485q-18-74 31-96 45-13 62 41l10 55M535 485q-16-91 43-111 56-8 72 65l8 46" fill="#050914" stroke="#273c72" stroke-width="3"/>
+<circle cx="280" cy="373" r="35" fill="#090d1b"/><circle cx="438" cy="389" r="29" fill="#090d1b"/><circle cx="610" cy="371" r="37" fill="#090d1b"/>
+<path d="M115 585h670" stroke="url(#neon)" stroke-width="3" opacity=".75"/>
+<g fill="#fff" opacity=".7"><circle cx="145" cy="90" r="2"/><circle cx="730" cy="65" r="2"/><circle cx="815" cy="150" r="2"/><circle cx="220" cy="180" r="2"/><circle cx="680" cy="210" r="2"/></g>
+</svg>
