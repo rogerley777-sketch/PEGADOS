@@ -1,7 +1,8 @@
 (function(){
 const URL='https://yfmapfvwyiatxsknaliu.supabase.co',KEY='sb_publishable_-Ps1r1ZGiJ1r7LIqOPlj4g_UdjmgIcL';
-const sb=window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const sb=window.supabase.createClient(URL,KEY,{auth:{flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 window.PEGADOS_SUPABASE=sb;
+window.handleNativeOAuthCallback=async function(tokens){if(!tokens||!tokens.access_token||!tokens.refresh_token){error.textContent='Google no devolvió los tokens de acceso.';return}const {data,error:e}=await sb.auth.setSession({access_token:tokens.access_token,refresh_token:tokens.refresh_token});if(e){error.textContent='No se pudo completar el acceso: '+e.message;return}await check(data.session)};
 const gate=document.getElementById('auth-gate'),shell=document.getElementById('admin-shell'),error=document.getElementById('auth-error');
 async function check(session){
  if(!session){shell.hidden=true;gate.hidden=false;return}
