@@ -975,3 +975,49 @@ body{padding-bottom:92px;background:#07070d}
 .stream-nav small{font-size:9px}
 @media(min-width:700px){.stream-hero{max-width:1050px;min-height:500px;margin:18px auto 0}.stream-hero-art{inset:0 0 0 32%;height:100%}.stream-hero-art img{object-position:center}.stream-hero:before{background:linear-gradient(90deg,#08070ff5 0%,#08070fdd 38%,#08070f00 82%),linear-gradient(0deg,#08070fbb,transparent 55%)}.stream-hero-copy{left:38px;right:auto;bottom:45px;width:48%}.stream-hero h1{font-size:58px}.stream-section,.stream-partners{max-width:1050px;margin-left:auto;margin-right:auto}.poster-row{grid-auto-columns:15%}.stream-categories{grid-template-columns:repeat(5,1fr)}.stream-categories button{min-height:125px}.stream-catalog{max-width:1050px;margin:auto}.stream-catalog-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.stream-catalog-grid .stream-poster{min-height:245px}.stream-detail{max-width:850px;margin:auto}.stream-detail-art{min-height:420px}}
 @media(max-width:390px){.topbar{padding:0 11px}.brand{gap:7px}.brand-icon{width:39px;height:39px}.brand-text b{font-size:18px}.brand-text small{font-size:7px;letter-spacing:1.8px}.search-head,.bell-head{width:34px;height:34px}.signin{font-size:11px;padding:9px 10px}.stream-hero{min-height:430px;margin:9px 9px 0}.stream-hero-copy{left:15px;right:14px;bottom:36px}.stream-hero h1{font-size:37px}.stream-section{padding-left:12px;padding-right:12px}.poster-row{grid-auto-columns:34%}.stream-categories{gap:5px}.stream-categories button{min-height:82px}.stream-categories b{font-size:8px}.stream-catalog-grid{gap:7px}.stream-catalog-grid .stream-poster{min-height:145px;padding:7px}.stream-catalog-grid .stream-poster>b{font-size:10px}}
+
+/* PEGADOS FUTURE CITY LOGIN — approved cityscape direction */
+body.auth-gate{padding-bottom:0!important;background:#050812}
+body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
+.welcome-screen.future-login{min-height:100svh;padding:0 12px max(22px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 12%,#152b55 0%,#090d1c 43%,#05070e 82%);overflow:hidden}
+.future-login-shell{position:relative;max-width:560px;min-height:100svh;margin:0 auto;padding:0 13px 26px;background:linear-gradient(180deg,#080d1bf2 0%,#090b18 62%,#080914 100%);border-inline:1px solid #6c70b94a}
+.future-login .welcome-brand{justify-content:flex-start;padding:20px 4px 12px;gap:12px}
+.future-login .welcome-logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(140deg,#bb42ff,#334ee7 58%,#27dafa);box-shadow:0 0 25px #a23dff77}
+.future-login .welcome-logo img{width:84%;height:84%;object-fit:contain}
+.future-login .welcome-brand b{font-size:clamp(27px,7vw,36px);letter-spacing:1.2px}
+.future-login .welcome-brand small{font-size:8px;letter-spacing:2px}
+.future-city-scene{position:relative;height:clamp(300px,83vw,430px);margin:0 -13px;overflow:hidden;background:#09142c}
+.future-city-scene>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 50%;filter:saturate(1.08)}
+.future-scene-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#07102000 35%,#080b17a8 78%,#080b18 100%),linear-gradient(90deg,#080b1840,transparent 50%,#080b1840)}
+.future-city-caption{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;text-shadow:0 3px 18px #000}
+.future-city-caption span{display:inline-block;margin-bottom:8px;color:#9deaff;font-size:8px;font-weight:900;letter-spacing:2.4px}
+.future-city-caption b{display:block;font-size:clamp(27px,7.4vw,39px);line-height:.98;letter-spacing:-1.1px}
+.future-city-caption i{display:block;margin-top:10px;color:#d9c7ff;font-size:8px;font-style:normal;letter-spacing:1.5px}
+.future-genres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:5px 0 20px}
+.future-genres span{min-width:0;min-height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #5966a866;border-radius:11px;background:linear-gradient(145deg,#171a39,#0d1021);color:#c78aff;font-size:19px;box-shadow:inset 0 0 18px #6e54ff13}
+.future-genres b{color:#f5f1ff;font-size:8px;white-space:nowrap}
+.future-auth{max-width:none;margin:0;padding:0 1px 10px}
+.future-divider{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:#d7c5f5}
+.future-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,#8f70ca)}
+.future-divider span:last-child{background:linear-gradient(90deg,#8f70ca,transparent)}
+.future-divider b{font-size:9px;letter-spacing:1.7px;white-space:nowrap}
+.future-login .welcome-google,.future-login .welcome-email{min-height:58px;margin-bottom:11px;border-radius:16px;gap:12px}
+.future-login .welcome-google{border:1px solid #8e8bff;background:linear-gradient(105deg,#fff,#edf2ff);box-shadow:0 5px 22px #3989ff24}
+.future-login .welcome-email{border:1px solid #a05bff;background:linear-gradient(105deg,#1a1730,#101a30);color:#fff;box-shadow:0 0 20px #773cff25}
+.future-login .welcome-google b,.future-login .welcome-email b{font-size:15px}
+.future-login .future-google>span,.future-login .future-email>span{font-size:20px;color:#a35bff;margin-left:auto;padding-right:15px}
+.future-login .provider-logo{width:30px;height:30px;flex:none}
+.future-login .welcome-google .provider-logo{margin-left:12px}
+.future-login .welcome-email .provider-logo{margin-left:12px}
+.future-login .welcome-create{border:0;background:none;color:#c78aff;font-size:10px;font-weight:900;letter-spacing:1.7px;padding:8px}
+.future-login .welcome-forgot{font-size:13px;color:#d2a1ff;padding:9px}
+.future-login .welcome-session{margin:14px 0 13px;font-size:10px;color:#c8c6d9}
+.future-login .welcome-footer{font-size:8px;letter-spacing:1.7px;color:#777f9d}
+.future-login .email-auth-form{margin:8px 0 12px}
+.future-signed{padding:65px 15px;text-align:center}
+.future-signed h1{font-size:44px;line-height:1}
+.future-signed h1 span{color:#bb7cff}
+.future-signed .future-google{margin:28px auto 8px}
+.future-kicker{color:#8bdfff;letter-spacing:2px;font-size:10px;font-weight:900}
+@media(min-width:700px){.future-login-shell{max-width:650px;padding-inline:26px;border:1px solid #5266aa55;border-radius:24px;box-shadow:0 25px 100px #0009}.future-city-scene{height:420px;margin-inline:-26px}.future-genres{gap:10px}.future-genres span{min-height:74px}.future-login .welcome-google,.future-login .welcome-email{min-height:64px}}
+@media(max-width:390px){.welcome-screen.future-login{padding-inline:7px}.future-login-shell{padding-inline:10px}.future-login .welcome-brand{padding-top:15px}.future-login .welcome-logo{width:46px;height:46px}.future-city-scene{height:clamp(260px,78vw,315px);margin-inline:-10px}.future-city-caption{bottom:12px}.future-city-caption b{font-size:25px}.future-genres{margin-bottom:14px}.future-genres span{min-height:57px}.future-genres b{font-size:7px}.future-login .welcome-google,.future-login .welcome-email{min-height:54px}.future-login .welcome-session{margin:10px 0}}
