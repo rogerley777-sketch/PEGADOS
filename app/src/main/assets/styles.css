@@ -1144,3 +1144,18 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .stream-title-categories{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
 .stream-title-categories span{padding:6px 10px;border:1px solid #9b71c955;border-radius:30px;background:#9b71c91a;color:#e4caff;font-size:10px;font-weight:750}
 @media(max-width:380px){.partner-category-grid{grid-template-columns:1fr}}
+
+
+/* PEGADOS: expanded category browser */
+.stream-categories-expanded{display:block!important}
+.stream-categories-expanded .category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stream-categories-expanded .category-browse{min-height:128px;padding:13px;border-radius:14px;background:#111326;border-color:#ffffff25}
+.stream-categories-expanded .category-browse .category-icon{font-size:23px;line-height:1;margin-bottom:12px;color:#a9eaff;text-shadow:0 0 16px currentColor}
+.stream-categories-expanded .category-browse small{font-size:8px;letter-spacing:1.2px;color:#a9a0bd;margin-bottom:auto}
+.stream-categories-expanded .category-browse b{font-size:15px;line-height:1.15;margin:10px 0 4px;overflow-wrap:anywhere}
+.stream-categories-expanded .category-browse>span:not(.category-icon){font-size:10px;color:#bdb5cb}
+.stream-categories-expanded .category-tone-0{background:linear-gradient(145deg,#102c4b,#151127)}
+.stream-categories-expanded .category-tone-1{background:linear-gradient(145deg,#3a173f,#151127)}
+.stream-categories-expanded .category-tone-2{background:linear-gradient(145deg,#123a48,#151127)}
+.stream-categories-expanded .category-tone-3{background:linear-gradient(145deg,#153c32,#151127)}
+.stream-categories-expanded .category-tone-4{background:linear-gradient(145deg,#49351b,#151127)}
