@@ -1110,20 +1110,27 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .future-login:before,.future-login:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
 .future-login:before{width:340px;height:340px;top:155px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,#6b3ad833 0%,#3a2b6a22 42%,transparent 70%)}
 .future-login:after{width:180%;height:1px;top:390px;left:-40%;background:linear-gradient(90deg,transparent,#8d65ff88,#45d9ee88,transparent);box-shadow:0 0 30px #a45dff66}
-.portal-stage{height:265px;max-width:420px;margin:10px auto 12px;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
-.portal-stage:before{content:"";position:absolute;z-index:-1;width:310px;height:175px;left:50%;top:48%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#4a5fff35 0%,#8b45ff22 38%,transparent 72%);filter:blur(15px)}
-.portal-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 24%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 84% 17%,#8ceaff 45%,transparent 60%),radial-gradient(1px 1px at 76% 73%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 22% 76%,#b78cff 45%,transparent 60%),radial-gradient(1px 1px at 92% 51%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 34% 12%,#9defff 45%,transparent 60%);opacity:.75;pointer-events:none}
-.portal-halo{position:absolute;left:50%;top:45%;border:1px solid #9a7aff55;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 25px #824cff22,inset 0 0 18px #5ad9ef12}
-.portal-halo-a{width:310px;height:160px;rotate:-19deg}.portal-halo-b{width:265px;height:125px;rotate:29deg;border-color:#54d9ed66}
-.portal-gateway{position:relative;width:190px;height:190px;display:grid;place-items:center;filter:drop-shadow(0 0 22px #775cff55)}
-.gateway-rim{position:absolute;inset:4px;border-radius:50%;border:2px solid #9c82ff;box-shadow:0 0 10px #9c82ff,0 0 30px #8a5aff88,inset 0 0 18px #54d9ed55;background:linear-gradient(135deg,#a978ff18,#4edcf018 55%,#a978ff18)}
-.gateway-rim:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid #8beaff99;box-shadow:inset 0 0 28px #53d9ef22}
-.gateway-inner{position:absolute;inset:19px;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#256c9c 0%,#172a56 38%,#101128 72%,#080b18 100%);box-shadow:inset 0 0 32px #55dff055}
-.gateway-horizon{position:absolute;left:-12%;right:-12%;bottom:26%;height:2px;background:#9cf5ff;box-shadow:0 0 8px 3px #54dcff,0 0 28px 9px #5c7bff99;transform:perspective(80px) rotateX(20deg)}
-.gateway-glow{position:absolute;left:15%;right:15%;bottom:0;height:52%;background:radial-gradient(ellipse at 50% 100%,#58d9ff66,transparent 68%);filter:blur(8px)}
-.gateway-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54px;height:54px;border:1px solid #d8d4ff;border-radius:50%;display:grid;place-items:center;background:#0b102b99;box-shadow:0 0 18px #8b78ff66}
-.gateway-play span{width:0;height:0;margin-left:4px;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:15px solid #fff;filter:drop-shadow(0 0 5px #9aefff)}
-.gateway-base{position:absolute;bottom:-1px;width:220px;height:18px;border-radius:50%;background:radial-gradient(ellipse,#54dfff77 0%,#805bff44 38%,transparent 72%);filter:blur(7px)}
-.portal-caption{position:absolute;bottom:4px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:9px;letter-spacing:3px;color:#bdb3d6}.portal-caption b{color:#fff}.portal-caption i{font-size:17px;color:#68e7f5;font-style:normal;margin-left:3px}
+.login-showcase{height:330px;max-width:480px;margin:6px auto 12px;position:relative;overflow:hidden;isolation:isolate;padding-top:8px}
+.showcase-backdrop{position:absolute;inset:35px 0 18px;background:radial-gradient(ellipse at 50% 50%,#7932a855 0%,#321c5944 40%,transparent 73%);filter:blur(13px);z-index:-1}
+.showcase-kicker{display:flex;justify-content:center;align-items:center;gap:8px;color:#c6b5df;font-size:8px;letter-spacing:2px;font-weight:900;height:20px}
+.showcase-kicker i{width:6px;height:6px;border-radius:50%;background:#62e7ed;box-shadow:0 0 10px #62e7ed}
+.showcase-posters{height:258px;position:relative;display:flex;justify-content:center;align-items:center;margin-top:8px}
+.showcase-poster{position:absolute;overflow:hidden;border-radius:9px;border:1px solid #ffffff40;background:#171126;box-shadow:0 16px 40px #0009}
+.showcase-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-left,.poster-right{width:132px;height:205px;top:28px;opacity:.72;filter:saturate(.82);box-shadow:0 12px 28px #0009}
+.poster-left{left:calc(50% - 145px);transform:rotate(-9deg) scale(.94)}
+.poster-right{right:calc(50% - 145px);transform:rotate(9deg) scale(.94)}
+.poster-left span,.poster-right span{position:absolute;left:10px;bottom:12px;font-size:9px;font-weight:950;letter-spacing:2px;text-shadow:0 2px 8px #000}
+.poster-main{width:178px;height:246px;top:5px;z-index:2;border-color:#c5a0ff88;box-shadow:0 16px 45px #000b,0 0 30px #9355ff44}
+.showcase-poster-shade{position:absolute;inset:0;background:linear-gradient(180deg,#08071000 5%,#08071022 35%,#080710ed 100%)}
+.showcase-copy{position:absolute;left:13px;right:10px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start}
+.showcase-copy small{font-size:6px;letter-spacing:1.2px;color:#d8c9ef;margin-bottom:8px}
+.showcase-copy b{font-size:25px;line-height:.91;letter-spacing:-1.1px;font-weight:950;text-shadow:0 3px 12px #000}
+.showcase-copy em{font-style:normal;color:#c28aff}
+.showcase-copy span{font-size:6px;letter-spacing:1.1px;color:#d5cbe2;margin-top:10px}
+.showcase-pagination{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px}
+.showcase-pagination i{width:5px;height:5px;border-radius:50%;background:#6f607f}
+.showcase-pagination i:first-child{width:17px;border-radius:8px;background:#c18aff}
+.showcase-pagination span{margin-left:8px;color:#a9a0b9;font-size:7px;letter-spacing:1.8px}
 .future-auth{position:relative;z-index:2}.future-divider{margin-bottom:17px}.future-google,.future-email{min-height:57px;border-radius:12px}.future-login .welcome-create{margin-top:16px}.future-login .welcome-footer{letter-spacing:2px}
 @media(min-width:700px){.portal-stage{height:300px}.portal-core{transform:perspective(500px) rotateY(-8deg) scale(1.08)}}
