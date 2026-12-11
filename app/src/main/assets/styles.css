@@ -1211,3 +1211,9 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .stream-detail-actions button{min-height:46px;flex:1 1 130px;justify-content:center}
 .stream-detail-actions button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55);box-shadow:none}
 .stream-detail-actions button[data-save-title]{opacity:1;filter:none;cursor:pointer}
+
+/* Corrección visual de las tarjetas de categorías en Buscar y Catálogo */
+.stream-categories-expanded .category-browse:before{display:none}
+.stream-categories-expanded .category-browse:after{background:linear-gradient(180deg,rgba(8,7,15,.04) 0%,rgba(8,7,15,.24) 100%)}
+.stream-categories-expanded .category-browse i{position:absolute;right:14px;bottom:13px;z-index:2;font-size:19px;line-height:1}
+.stream-categories-expanded .category-browse>span:not(.category-icon){padding-right:18px}
