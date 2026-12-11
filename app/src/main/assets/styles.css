@@ -1070,3 +1070,10 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .future-genres{margin-top:8px}
 .future-login .welcome-google,.future-login .welcome-email,.future-login .welcome-create,.future-login .welcome-forgot{position:relative;z-index:2}
 @media(max-width:390px){.future-city-scene{height:clamp(355px,108vw,430px);margin-inline:-10px}.future-city-caption{bottom:10px}}
+
+/* PEGADOS login: full-bleed artwork, no phone frame or poster mockup */
+.future-city-scene{height:clamp(370px,112vw,470px);margin:0 -13px;border:0;border-radius:0;background:#050817;overflow:hidden}
+.future-city-scene>img{width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.18) contrast(1.06)}
+.future-scene-vignette{background:linear-gradient(180deg,#05081700 45%,#070a17a8 84%,#080b18 100%)}
+.future-city-lightline{position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#b14cff,#39dcff,#b14cff,transparent);box-shadow:0 0 18px #8c4dff}
+@media(max-width:390px){.future-city-scene{height:clamp(350px,108vw,420px);margin-inline:-10px}}
