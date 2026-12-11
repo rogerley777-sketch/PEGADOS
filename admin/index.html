@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="shell">
+<div class="shell" id="admin-shell" hidden>
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="#"><span class="brand-mark">P</span><span>PEGADOS<small>CONTROL CENTRAL</small></span></a>
   <div class="workspace"><span class="dot"></span> ENTORNO DE PRUEBA <b>LOCAL</b></div>
@@ -30,5 +30,5 @@
 </main>
 </div>
 <dialog id="modal"><form method="dialog" id="record-form"><div class="modal-head"><div><span class="eyebrow">GESTIÓN DE PEGADOS</span><h2 id="modal-title">Nuevo registro</h2></div><button class="close" value="cancel">×</button></div><div id="fields"></div><div class="modal-actions"><button class="outline" value="cancel">Cancelar</button><button class="primary" id="save-record" value="default">Guardar registro</button></div></form></dialog>
-<script src="app.js"></script>
+<section class="auth-gate" id="auth-gate"><div class="auth-card"><div class="brand-mark">P</div><span class="eyebrow">ÁREA PRIVADA · PEGADOS</span><h1>Acceso del fundador</h1><p>Inicia sesión con la cuenta autorizada para abrir el panel administrativo.</p><button class="primary auth-google" id="google-login">Continuar con Google</button><div class="auth-separator">o con correo y contraseña</div><form id="login-form"><label class="field">Correo electrónico<input type="email" id="login-email" autocomplete="username" required></label><label class="field">Contraseña<input type="password" id="login-password" autocomplete="current-password" required></label><button class="primary" type="submit">Ingresar</button></form><p class="auth-error" id="auth-error" role="alert"></p><small>Acceso validado en Supabase y por rol de fundador. No basta con conocer el enlace.</small></div></section><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script src="auth.js"></script><script src="app.js"></script>
 </body></html>
