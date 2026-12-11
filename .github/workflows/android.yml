@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if gradle --no-daemon clean assembleRelease; then
+            if gradle --no-daemon clean assembleRelease :founderapp:assembleRelease; then
               exit 0
             fi
             if [[ "$attempt" -lt 3 ]]; then
@@ -61,13 +61,25 @@ jobs:
         run: |
           set -euo pipefail
           APK=app/build/outputs/apk/release/app-release.apk
+          FOUNDER_APK=founderapp/build/outputs/apk/release/founderapp-release.apk
           test -s "$APK"
+          test -s "$FOUNDER_APK"
           unzip -t "$APK"
-          "$ANDROID_HOME"/build-tools/"$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"/apksigner verify --verbose "$APK"
+          unzip -t "$FOUNDER_APK"
+          APKSIGNER="$ANDROID_HOME"/build-tools/"$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"/apksigner
+          "$APKSIGNER" verify --verbose "$APK"
+          "$APKSIGNER" verify --verbose "$FOUNDER_APK"
       - name: Publish official signed APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: PEGADOS-OFICIAL-FIRMADA
           path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish PEGADOS FOUNDER signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEGADOS-FOUNDER-OFICIAL-FIRMADA
+          path: founderapp/build/outputs/apk/release/founderapp-release.apk
           if-no-files-found: error
           retention-days: 30
