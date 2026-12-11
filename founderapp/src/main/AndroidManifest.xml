@@ -1,19 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application
-        android:theme="@style/FounderTheme"
-        android:label="PEGADOS FOUNDER"
-        android:usesCleartextTraffic="false"
-        android:allowBackup="false"
-        android:supportsRtl="true">
-        <activity
-            android:name=".FounderActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
+    <application android:theme="@style/FounderTheme" android:label="PEGADOS FOUNDER" android:usesCleartextTraffic="false" android:allowBackup="false" android:supportsRtl="true">
+        <activity android:name=".FounderActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="pegadosfounder" android:host="auth-callback"/></intent-filter>
         </activity>
     </application>
 </manifest>
