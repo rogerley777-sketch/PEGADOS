@@ -103,7 +103,7 @@ async function loadMySubmissions(){const el=document.getElementById('my-submissi
 
 function render(name,value){
  page=name;document.body.classList.toggle('auth-gate',name==='login');setNav(name);
- if(name==='home'){app.innerHTML=homeMarkup;const categoryHost=app.querySelector('.stream-categories');if(categoryHost){categoryHost.classList.add('stream-categories-expanded');categoryHost.innerHTML=categoryCards(categories);}refreshHomeShelves();loadPublishedTitles();pageTop();return;}
+ if(name==='home'){app.innerHTML=homeMarkup;refreshHomeShelves();loadPublishedTitles();pageTop();return;}
  if(name==='login'){app.innerHTML=loginMarkup();window.scrollTo(0,0);return;}
  if(name==='email-access'){app.innerHTML=emailAccessMarkup(value||'signin');window.scrollTo(0,0);return;}
  if(name==='account'){app.innerHTML=accountMarkup();window.scrollTo(0,0);return;}
