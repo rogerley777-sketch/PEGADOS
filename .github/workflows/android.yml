@@ -1,7 +1,7 @@
 name: PEGADOS Official Signed Android Build
 on:
   push:
-    branches: [reinicio-desde-cero]
+    branches: [reinicio-desde-cero, pegados-founder-separado]
   workflow_dispatch:
 permissions:
   contents: read
