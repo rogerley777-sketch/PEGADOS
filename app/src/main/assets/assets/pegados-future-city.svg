@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" fill="none">
 <defs>
  <linearGradient id="sky" x1="450" y1="0" x2="450" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#07152e"/><stop offset=".48" stop-color="#11163a"/><stop offset="1" stop-color="#080914"/></linearGradient>
  <radialGradient id="planet"><stop stop-color="#58cfff" stop-opacity=".2"/><stop offset=".78" stop-color="#1573b9" stop-opacity=".08"/><stop offset="1" stop-color="#38c9ff" stop-opacity=".65"/></radialGradient>
@@ -24,11 +24,16 @@
 <g stroke="url(#neon)" stroke-width="3" fill="#141a38">
  <rect x="35" y="240" width="118" height="150" rx="12" transform="rotate(-8 35 240)"/><rect x="747" y="225" width="118" height="150" rx="12" transform="rotate(8 747 225)"/>
 </g>
-<image href="poster-cinema.svg" x="42" y="252" width="105" height="125" preserveAspectRatio="xMidYMid slice"/><image href="poster-kids.svg" x="753" y="237" width="105" height="125" preserveAspectRatio="xMidYMid slice"/><g fill="#a4eaff" opacity=".45"><circle cx="95" cy="300" r="34"/><path d="M55 368q40-65 80 0" /><circle cx="806" cy="290" r="34"/><path d="M766 358q40-65 80 0"/></g>
+<image href="poster-cinema.svg" x="42" y="252" width="105" height="125" preserveAspectRatio="xMidYMid slice"/><image href="poster-kids.svg" x="753" y="237" width="105" height="125" preserveAspectRatio="xMidYMid slice"/><g fill="#a4eaff" opacity=".2"><path d="M55 285h78v88H55zM767 270h78v88h-78z"/></g>
+<!-- flying transport and layered holographic play rings -->
+<path d="M355 205l48-18 44 10-36 12-18 14-9-10-29 2z" fill="#101a39" stroke="url(#neon)" stroke-width="3"/><path d="M360 207l-85 35M397 218l-62 37" stroke="#35dfff" stroke-width="5" opacity=".7"/>
+<ellipse cx="450" cy="285" rx="102" ry="24" stroke="url(#neon)" stroke-width="4" opacity=".85"/><ellipse cx="450" cy="285" rx="75" ry="15" stroke="#77eaff" stroke-width="2" opacity=".7"/>
 <!-- family silhouettes on couch -->
 <path d="M160 490q0-52 62-52h456q62 0 62 52v55H160z" fill="#080b1c" stroke="#7f70bd" stroke-width="3"/>
 <path d="M220 485q-20-84 35-111 46-18 67 37l17 74M389 485q-18-74 31-96 45-13 62 41l10 55M535 485q-16-91 43-111 56-8 72 65l8 46" fill="#050914" stroke="#273c72" stroke-width="3"/>
 <circle cx="280" cy="373" r="35" fill="#090d1b"/><circle cx="438" cy="389" r="29" fill="#090d1b"/><circle cx="610" cy="371" r="37" fill="#090d1b"/>
 <path d="M115 585h670" stroke="url(#neon)" stroke-width="3" opacity=".75"/>
+<!-- foreground sofa continues as a deep cinematic frame, not a phone/device frame -->
+<path d="M70 545q0-26 34-26h692q34 0 34 26v185q0 55-55 55H125q-55 0-55-55z" fill="#080b1c" stroke="#6e59a9" stroke-width="4"/><path d="M95 560h710M95 715q355 45 710 0" stroke="url(#neon)" stroke-width="3" opacity=".55"/><path d="M150 785h600" stroke="#39dfff" stroke-width="2" opacity=".35"/>
 <g fill="#fff" opacity=".7"><circle cx="145" cy="90" r="2"/><circle cx="730" cy="65" r="2"/><circle cx="815" cy="150" r="2"/><circle cx="220" cy="180" r="2"/><circle cx="680" cy="210" r="2"/></g>
 </svg>
