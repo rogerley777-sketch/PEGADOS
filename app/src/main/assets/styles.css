@@ -1199,3 +1199,27 @@ body.auth-gate .topbar,body.auth-gate .bottom-nav{display:none!important}
 .admin-actions .admin-publish{background:linear-gradient(110deg,#8c4be6,#326fc4);border-color:#b58cff;color:white}
 .admin-footnote{margin:20px 0;padding:13px;border-left:3px solid #bb8bff;background:#a36aff12;color:#c4b9d3;font-size:11px;line-height:1.6}
 @media(max-width:380px){.admin-stats{gap:6px}.admin-stats>div{padding:12px 7px}.admin-stats b{font-size:21px}.admin-record{padding:12px}.admin-record-head{flex-direction:column;gap:5px}}
+
+
+/* PEGADOS cinematic demo artwork: richer theatrical poster treatment */
+.stream-poster{border-color:#ffffff42;box-shadow:0 13px 30px #0009,0 0 0 1px #ffffff0a inset;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.stream-poster:active{transform:translateY(-3px) scale(.985);border-color:#8cecff;box-shadow:0 16px 34px #000b,0 0 22px #8b54ff35}
+.stream-poster .poster-artwork{opacity:.56;filter:saturate(1.28) contrast(1.12);transform:scale(1.02)}
+.stream-poster:before{z-index:0;opacity:.9;background:radial-gradient(ellipse at 72% 23%,#ffffff66,transparent 22%),linear-gradient(155deg,#8d4cff88 0%,#15152c22 45%,#05060de8 100%)}
+.stream-poster:after{z-index:1;background:linear-gradient(180deg,#07071222 0%,#08071108 34%,#08070ff5 100%),linear-gradient(115deg,#0b0a1855,transparent 55%)}
+.stream-poster .poster-top,.stream-poster>b,.stream-poster .poster-bottom{z-index:2}
+.stream-poster .poster-top{font-size:7px;letter-spacing:1.15px;padding:5px 7px;border-color:#ffffff45;background:#080914b8;backdrop-filter:blur(8px)}
+.stream-poster>b{font-size:clamp(13px,3.5vw,16px);line-height:1.02;letter-spacing:-.45px;text-shadow:0 3px 14px #000,0 1px 2px #000}
+.stream-poster .poster-bottom{font-size:8px;letter-spacing:.8px;color:#c7f7ff;border-color:#ffffff40}
+.stream-poster .poster-bottom i{background:#090b18d9;border-color:#ffffff45;color:#fff}
+.stream-poster.poster-red:before{background:radial-gradient(ellipse at 65% 22%,#ffb08b88,transparent 24%),linear-gradient(145deg,#c52f42 0%,#4a132b 48%,#090811 100%)}
+.stream-poster.poster-blue:before{background:radial-gradient(ellipse at 60% 20%,#8ceaff99,transparent 24%),linear-gradient(145deg,#167da8 0%,#172c59 48%,#070914 100%)}
+.stream-poster.poster-cyan:before{background:radial-gradient(ellipse at 70% 20%,#b0ffff99,transparent 24%),linear-gradient(145deg,#087d91 0%,#182a59 50%,#070914 100%)}
+.stream-poster.poster-green:before{background:radial-gradient(ellipse at 65% 20%,#d6ff9b88,transparent 24%),linear-gradient(145deg,#467c45 0%,#203b39 48%,#080c10 100%)}
+.stream-poster.poster-gold:before,.stream-poster.poster-orange:before{background:radial-gradient(ellipse at 65% 20%,#fff0a688,transparent 24%),linear-gradient(145deg,#b8752e 0%,#63351e 48%,#0b0910 100%)}
+.stream-poster.poster-pink:before{background:radial-gradient(ellipse at 65% 20%,#ffc0f688,transparent 24%),linear-gradient(145deg,#a52e83 0%,#452052 48%,#090811 100%)}
+.stream-poster.poster-violet:before{background:radial-gradient(ellipse at 65% 20%,#e5b0ff99,transparent 24%),linear-gradient(145deg,#7444bd 0%,#30204f 48%,#090811 100%)}
+.stream-poster.poster-red .poster-top,.stream-poster.poster-blue .poster-top,.stream-poster.poster-cyan .poster-top,.stream-poster.poster-green .poster-top,.stream-poster.poster-gold .poster-top,.stream-poster.poster-orange .poster-top,.stream-poster.poster-pink .poster-top,.stream-poster.poster-violet .poster-top{box-shadow:0 4px 18px #0005}
+.stream-hero{overflow:hidden}
+.stream-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff08 50%,transparent 70%);mix-blend-mode:screen}
+@media(min-width:700px){.poster-row{grid-auto-columns:17%;gap:14px}.stream-poster{border-radius:15px}.stream-poster>b{font-size:16px}}
