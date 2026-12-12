@@ -18,12 +18,18 @@ public class AdminActivity extends Activity {
         @JavascriptInterface public void startOAuth(String url) {
             if (url == null || !url.startsWith("https://yfmapfvwyiatxsknaliu.supabase.co/auth/v1/authorize")) return;
             Uri original=Uri.parse(url);
-            Uri.Builder builder=original.buildUpon().clearQuery();
+            Uri.Builder builder=new Uri.Builder()
+                .scheme(original.getScheme())
+                .authority(original.getAuthority())
+                .appendPath("auth")
+                .appendPath("v1")
+                .appendPath("authorize");
             for(String name:original.getQueryParameterNames()){
                 if("redirect_to".equals(name)) continue;
                 for(String value:original.getQueryParameters(name)) builder.appendQueryParameter(name,value);
             }
-            Uri fixed=builder.appendQueryParameter("redirect_to","pegadosadmin://auth-callback").build();
+            builder.appendQueryParameter("redirect_to","pegadosadmin://auth-callback");
+            Uri fixed=builder.build();
             runOnUiThread(() -> { try { new CustomTabsIntent.Builder().build().launchUrl(AdminActivity.this, fixed); } catch(Exception e) { startActivity(new Intent(Intent.ACTION_VIEW, fixed)); } });
         }
     }
