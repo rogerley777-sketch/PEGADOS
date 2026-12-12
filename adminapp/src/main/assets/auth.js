@@ -19,10 +19,9 @@ async function check(session){
 document.getElementById('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 document.getElementById('google-login').onclick=async()=>{
  error.textContent='';
- const {data,error:e}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'pegadosadmin://auth-callback',skipBrowserRedirect:true}});
- if(e){error.textContent=e.message;return}
- if(data&&data.url&&window.PegadosAdmin){window.PegadosAdmin.startOAuth(data.url);}
- else {error.textContent='No se pudo abrir el acceso seguro de Android. Cierra y vuelve a abrir PEGADOS CONTROL.';}
+ if(!window.PegadosAdmin){error.textContent='El puente seguro de Android no está disponible. Reinicia PEGADOS CONTROL.';return}
+ const authorize=URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent('pegadosadmin://auth-callback');
+ window.PegadosAdmin.startOAuth(authorize);
 };
 document.getElementById('login-form').onsubmit=async e=>{
  e.preventDefault();error.textContent='';
