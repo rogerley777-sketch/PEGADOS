@@ -49,7 +49,7 @@ public class AdminActivity extends Activity {
         if(oauthError!=null){web.evaluateJavascript("document.getElementById('auth-error').textContent="+JSONObject.quote(oauthError),null);setIntent(new Intent());pendingCallback=null;return;}
         try {
             JSONObject tokens=new JSONObject();
-            for(String key:new String[]{"code","access_token","refresh_token","expires_in","token_type","provider_token","error","error_description"}){String value=params.getQueryParameter(key);if(value!=null)tokens.put(key,key.equals("error_description")?"error":key,value);}
+            for(String key:new String[]{"code","access_token","refresh_token","expires_in","token_type","provider_token","error","error_description"}){String value=params.getQueryParameter(key);if(value!=null)tokens.put(key.equals("error_description")?"error":key,value);}
             web.evaluateJavascript("window.handleNativeOAuthCallback && window.handleNativeOAuthCallback("+tokens.toString()+")",null);
             setIntent(new Intent());pendingCallback=null;
         }catch(Exception ignored){}
