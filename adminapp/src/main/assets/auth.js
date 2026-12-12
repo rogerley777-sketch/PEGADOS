@@ -1,8 +1,8 @@
 (function(){
 const URL='https://yfmapfvwyiatxsknaliu.supabase.co',KEY='sb_publishable_-Ps1r1ZGiJ1r7LIqOPlj4g_UdjmgIcL';
-const sb=window.supabase.createClient(URL,KEY,{auth:{flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const sb=window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 window.PEGADOS_SUPABASE=sb;
-window.handleNativeOAuthCallback=async function(tokens){if(!tokens||!tokens.access_token||!tokens.refresh_token){error.textContent='Google no devolvió los tokens de acceso.';return}const {data,error:e}=await sb.auth.setSession({access_token:tokens.access_token,refresh_token:tokens.refresh_token});if(e){error.textContent='No se pudo completar el acceso: '+e.message;return}await check(data.session)};
+window.handleNativeOAuthCallback=async function(payload){if(payload&&payload.error){error.textContent=payload.error;return}if(payload&&payload.code){const {data,error:e}=await sb.auth.exchangeCodeForSession(payload.code);if(e){error.textContent='No se pudo completar el acceso: '+e.message;return}await check(data.session);return}if(payload&&payload.access_token&&payload.refresh_token){const {data,error:e}=await sb.auth.setSession({access_token:payload.access_token,refresh_token:payload.refresh_token});if(e){error.textContent='No se pudo completar el acceso: '+e.message;return}await check(data.session);return}error.textContent='Google no devolvió el código de autorización.';};
 const gate=document.getElementById('auth-gate'),shell=document.getElementById('admin-shell'),error=document.getElementById('auth-error');
 async function check(session){
  if(!session){shell.hidden=true;gate.hidden=false;return}
@@ -20,8 +20,10 @@ document.getElementById('logout').onclick=async()=>{await sb.auth.signOut();loca
 document.getElementById('google-login').onclick=async()=>{
  error.textContent='';
  if(!window.PegadosAdmin){error.textContent='El puente seguro de Android no está disponible. Reinicia PEGADOS CONTROL.';return}
- const authorize=URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent('pegadosadmin://auth-callback');
- window.PegadosAdmin.startOAuth(authorize);
+ const {data,error:e}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'pegadosadmin://auth-callback',skipBrowserRedirect:true}});
+ if(e){error.textContent=e.message;return}
+ if(!data||!data.url){error.textContent='No se pudo crear la autorización de Google.';return}
+ window.PegadosAdmin.startOAuth(data.url);
 };
 document.getElementById('login-form').onsubmit=async e=>{
  e.preventDefault();error.textContent='';
