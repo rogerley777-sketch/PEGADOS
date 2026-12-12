@@ -12,7 +12,11 @@ const editorial=[
  {title:"Planeta salvaje",type:"Documentales",tag:"DOCUMENTAL",desc:"Un viaje por los paisajes y criaturas más sorprendentes del planeta.",tone:"green",rating:"9.1",quality:"4K",categories:["Naturaleza y animales","Documentales","Historia y cultura"]},
  {title:"Guardianes del mañana",type:"Anime",tag:"ANIME",desc:"Una nueva generación descubre el poder que lleva dentro.",tone:"cyan",rating:"8.7",quality:"HD",categories:["Anime","Ciencia ficción","Fantasía","Acción y aventura"]},
  {title:"Pequeños exploradores",type:"Infantil",tag:"FAMILIAR",desc:"Una aventura para descubrir que el mundo está lleno de sorpresas.",tone:"orange",rating:"8.5",quality:"HD",categories:["Infantil","Familia","Preescolar","Educación"]},
- {title:"Ciudad de neón",type:"Películas",tag:"ESTRENO",desc:"En una metrópolis futurista, cada decisión tiene un precio.",tone:"pink",rating:"8.3",quality:"4K",categories:["Ciencia ficción","Thriller y misterio","Acción y aventura"]}
+ {title:"Ciudad de neón",type:"Películas",tag:"ESTRENO",desc:"En una metrópolis futurista, cada decisión tiene un precio.",tone:"pink",rating:"8.3",quality:"4K",categories:["Ciencia ficción","Thriller y misterio","Acción y aventura"]},
+ {title:"Código: Operación Eclipse",type:"Películas",tag:"ACCIÓN · DEMO",desc:"Una misión imposible pone a prueba a un equipo que no puede fallar.",tone:"red",rating:"DEMO",quality:"VISTA",categories:["Acción y aventura","Crimen","Thriller y misterio"]},
+ {title:"El reino sumergido",type:"Películas",tag:"AVENTURA · DEMO",desc:"Bajo un océano desconocido duerme un mundo que nadie imaginó.",tone:"blue",rating:"DEMO",quality:"VISTA",categories:["Aventura","Fantasía","Ciencia ficción"]},
+ {title:"Órbita 9",type:"Series",tag:"SERIE · DEMO",desc:"A millones de kilómetros de casa, una señal cambia el destino de la tripulación.",tone:"cyan",rating:"DEMO",quality:"VISTA",categories:["Series","Ciencia ficción","Thriller y misterio"]},
+ {title:"La casa del bosque",type:"Películas",tag:"SUSPENSO · DEMO",desc:"Una familia descubre que el silencio del bosque esconde un secreto.",tone:"green",rating:"DEMO",quality:"VISTA",categories:["Terror y suspenso","Thriller y misterio","Drama"]}
 ];
 const art={"Películas":"assets/poster-cinema.svg","Series":"assets/poster-series.svg","Anime":"assets/poster-anime.svg","Documentales":"assets/poster-docs.svg","Infantil":"assets/poster-kids.svg"};
 const publishedIds=new Set();
