@@ -21,8 +21,8 @@ document.getElementById('google-login').onclick=async()=>{
  error.textContent='';
  const {data,error:e}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'pegadosadmin://auth-callback',skipBrowserRedirect:true}});
  if(e){error.textContent=e.message;return}
- if(data&&data.url&&window.PegadosAdmin)window.PegadosAdmin.startOAuth(data.url);
- else if(data&&data.url)location.href=data.url;
+ if(data&&data.url&&window.PegadosAdmin){window.PegadosAdmin.startOAuth(data.url);}
+ else {error.textContent='No se pudo abrir el acceso seguro de Android. Cierra y vuelve a abrir PEGADOS CONTROL.';}
 };
 document.getElementById('login-form').onsubmit=async e=>{
  e.preventDefault();error.textContent='';
