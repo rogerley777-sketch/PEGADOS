@@ -1,4 +1,4 @@
-name: SYSTEM CORE CONTROL - isolated signed APK
+name: SYSTEM CORE CONTROL - isolated APK validation and signed release
 
 on:
   push:
@@ -15,25 +15,51 @@ permissions:
   contents: read
 
 jobs:
+  compile_check:
+    name: Compile and validate app source (no signing)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Compile debug variant for source validation only
+        run: gradle --no-daemon :systemcorecontrol:assembleDebug
+      - name: Verify debug APK package identity (not a release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="systemcorecontrol/build/outputs/apk/debug/systemcorecontrol-debug.apk"
+          test -s "$APK"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
+
   build_signed_apk:
-    name: Build and verify dedicated signed APK
+    name: Build and verify dedicated signed release APK
     runs-on: ubuntu-latest
     env:
       SYSTEM_CORE_KEYSTORE_BASE64: ${{ secrets.SYSTEM_CORE_KEYSTORE_BASE64 }}
       SYSTEM_CORE_STORE_PASSWORD: ${{ secrets.SYSTEM_CORE_STORE_PASSWORD }}
       SYSTEM_CORE_KEY_ALIAS: ${{ secrets.SYSTEM_CORE_KEY_ALIAS }}
       SYSTEM_CORE_KEY_PASSWORD: ${{ secrets.SYSTEM_CORE_KEY_PASSWORD }}
-
     steps:
       - name: Checkout isolated branch
         uses: actions/checkout@v4
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-
       - name: Verify owner-managed signing secrets exist
         shell: bash
         run: |
@@ -44,7 +70,6 @@ jobs:
               exit 1
             fi
           done
-
       - name: Install Gradle
         shell: bash
         run: |
@@ -52,7 +77,6 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
-
       - name: Prepare private keystore on runner
         shell: bash
         run: |
@@ -60,14 +84,12 @@ jobs:
           printf '%s' "$SYSTEM_CORE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/system-core-control.jks"
           test -s "$RUNNER_TEMP/system-core-control.jks"
           chmod 600 "$RUNNER_TEMP/system-core-control.jks"
-
       - name: Compile release APK
         shell: bash
         run: |
           set -euo pipefail
           export SYSTEM_CORE_KEYSTORE_FILE="$RUNNER_TEMP/system-core-control.jks"
           gradle --no-daemon clean :systemcorecontrol:assembleRelease
-
       - name: Verify APK package and cryptographic signature
         shell: bash
         run: |
@@ -76,10 +98,8 @@ jobs:
           test -s "$APK"
           unzip -t "$APK"
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          test -x "$BUILD_TOOLS/apksigner"
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
-
       - name: Publish verified signed APK artifact
         uses: actions/upload-artifact@v4
         with:
