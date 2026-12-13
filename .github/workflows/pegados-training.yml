@@ -33,6 +33,8 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Ejecutar pruebas unitarias del catálogo
+        run: gradle --no-daemon :training:testDebugUnitTest
       - name: Compilar solo el módulo ENTRENAMIENTO
         run: gradle --no-daemon :training:assembleDebug
       - name: Verificar identidad del paquete
