@@ -33,6 +33,23 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Preparar firma persistente si el propietario la configuró
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.PEGADOS_CORE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PEGADOS_CORE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PEGADOS_CORE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PEGADOS_CORE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$KEYSTORE_B64" && -n "$STORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/pegados-core-persistent.jks"
+            chmod 600 "$RUNNER_TEMP/pegados-core-persistent.jks"
+            echo "PEGADOS_CORE_KEYSTORE_PATH=$RUNNER_TEMP/pegados-core-persistent.jks" >> "$GITHUB_ENV"
+            echo "Firma persistente del propietario configurada."
+          else
+            echo "::notice::Se usará firma debug temporal. Para actualizaciones encima, configura los secretos PEGADOS_CORE_* del propietario."
+          fi
       - name: Compilar módulo CORE independiente
         run: gradle --no-daemon :core:assembleDebug
       - name: Verificar identidad del paquete
