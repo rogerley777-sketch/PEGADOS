@@ -44,6 +44,26 @@ jobs:
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
 
+  validate_pwa_shell:
+    name: Validate PC and mobile web install shell
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+      - name: Validate PWA manifest and local assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          ASSETS="systemcorecontrol/src/main/assets"
+          python3 -m json.tool "$ASSETS/manifest.webmanifest" >/dev/null
+          test -s "$ASSETS/index.html"
+          test -s "$ASSETS/sw.js"
+          test -s "$ASSETS/icon.svg"
+          grep -q 'rel="manifest"' "$ASSETS/index.html"
+          grep -q 'serviceWorker.register' "$ASSETS/index.html"
+          grep -q 'display' "$ASSETS/manifest.webmanifest"
+          echo "PWA shell assets and manifest are valid."
+
   build_signed_apk:
     name: Build and verify dedicated signed release APK
     runs-on: ubuntu-latest
