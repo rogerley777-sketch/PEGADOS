@@ -43,6 +43,13 @@ jobs:
           test -s "$APK"
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
+      - name: Publish clearly labeled debug APK for internal testing only
+        uses: actions/upload-artifact@v4
+        with:
+          name: SYSTEM-CORE-CONTROL-DEBUG-SOLO-PRUEBAS
+          path: systemcorecontrol/build/outputs/apk/debug/systemcorecontrol-debug.apk
+          if-no-files-found: error
+          retention-days: 7
 
   validate_pwa_shell:
     name: Validate PC and mobile web install shell
@@ -63,6 +70,19 @@ jobs:
           grep -q 'serviceWorker.register' "$ASSETS/index.html"
           grep -q 'display' "$ASSETS/manifest.webmanifest"
           echo "PWA shell assets and manifest are valid."
+      - name: Package installable web shell
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd systemcorecontrol/src/main/assets
+          zip -r "$GITHUB_WORKSPACE/SYSTEM-CORE-CONTROL-PWA.zip" index.html manifest.webmanifest sw.js icon.svg
+      - name: Publish PC and mobile web shell
+        uses: actions/upload-artifact@v4
+        with:
+          name: SYSTEM-CORE-CONTROL-PWA-WEB
+          path: SYSTEM-CORE-CONTROL-PWA.zip
+          if-no-files-found: error
+          retention-days: 30
 
   build_signed_apk:
     name: Build and verify dedicated signed release APK
