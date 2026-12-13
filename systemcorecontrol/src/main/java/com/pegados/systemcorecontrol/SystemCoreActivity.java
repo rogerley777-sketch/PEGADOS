@@ -1,0 +1,3 @@
+package com.pegados.systemcorecontrol;
+import android.app.Activity;import android.os.Bundle;import android.webkit.WebView;import android.webkit.WebViewClient;import android.view.ViewGroup;import android.graphics.Color;
+public class SystemCoreActivity extends Activity { @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(Color.rgb(9,9,16));getWindow().setNavigationBarColor(Color.rgb(9,9,16));WebView w=new WebView(this);w.setBackgroundColor(Color.rgb(9,9,16));w.getSettings().setJavaScriptEnabled(true);w.getSettings().setDomStorageEnabled(false);w.setWebViewClient(new WebViewClient());w.loadUrl("file:///android_asset/index.html");setContentView(w,new ViewGroup.LayoutParams(-1,-1));} }
