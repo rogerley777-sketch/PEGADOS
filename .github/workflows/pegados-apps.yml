@@ -1,0 +1,63 @@
+name: PEGADOS - ENTRETENIMIENTO y CONTROL APKs de prueba
+
+on:
+  push:
+    branches:
+      - pegados-master-control-center
+    paths:
+      - "app/**"
+      - "control/**"
+      - "settings.gradle"
+      - "build.gradle"
+      - ".github/workflows/pegados-apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_apps:
+    name: Compilar ENTRETENIMIENTO y CONTROL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout rama aislada
+        uses: actions/checkout@v4
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Instalar Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Compilar ambas aplicaciones
+        run: gradle --no-daemon :app:assembleDebug :control:assembleDebug
+      - name: Verificar identidad de ambos APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          APP_APK="app/build/outputs/apk/debug/app-debug.apk"
+          CONTROL_APK="control/build/outputs/apk/debug/control-debug.apk"
+          test -s "$APP_APK"
+          test -s "$CONTROL_APK"
+          "$BUILD_TOOLS/aapt" dump badging "$APP_APK" | grep -F "com.pegados.app"
+          "$BUILD_TOOLS/aapt" dump badging "$CONTROL_APK" | grep -F "com.pegados.control"
+      - name: Publicar PEGADOS ENTRETENIMIENTO para pruebas internas
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEGADOS-ENTRETENIMIENTO-DEBUG-PRUEBAS
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publicar PEGADOS CONTROL para pruebas internas
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEGADOS-CONTROL-DEBUG-PRUEBAS
+          path: control/build/outputs/apk/debug/control-debug.apk
+          if-no-files-found: error
+          retention-days: 7
