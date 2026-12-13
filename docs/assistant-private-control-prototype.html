@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEGADOS · Asistente privado</title>
+<style>
+:root{color-scheme:dark;--bg:#090910;--panel:#141421;--line:#29283b;--muted:#a4a1b8;--violet:#8b5cf6;--pink:#e879f9;--green:#36d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24133e 0,transparent 40%),var(--bg);color:#f7f5ff;font:15px system-ui, sans-serif;min-height:100vh;padding:24px}
+main{max-width:760px;margin:0 auto}.brand{letter-spacing:.22em;color:#c4b5fd;font-size:12px;font-weight:800}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 28px}.head h1{font-size:clamp(25px,5vw,38px);margin:0}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#171625,#10101a);border:1px solid var(--line);border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 18px 55px #0005}.status{display:flex;align-items:center;gap:10px;font-weight:750;font-size:20px}.dot{width:11px;height:11px;border-radius:50%;background:#777}.dot.on{background:var(--green);box-shadow:0 0 15px #36d39999}.sub{color:var(--muted);line-height:1.55;margin:10px 0 18px}.actions{display:flex;flex-wrap:wrap;gap:10px}button{border:0;border-radius:13px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(100deg,var(--violet),#bd58db);color:white}.danger{background:#321b2a;color:#ffb4ce;border:1px solid #73344e}.secondary{background:#242337;color:#eee}.section{font-weight:800;margin-bottom:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.row small{color:var(--muted)}.lock{color:#c4b5fd}.notice{border:1px solid #57452b;background:#211c14;color:#f5d7a0;padding:13px;border-radius:13px;font-size:13px;line-height:1.5}.log{font:12px ui-monospace,monospace;color:#b8b4c9;white-space:pre-wrap;max-height:140px;overflow:auto}.foot{color:#77748a;font-size:12px;text-align:center;margin:22px 0}
+</style>
+</head>
+<body><main>
+<div class="brand">PEGADOS · SYSTEM CORE</div>
+<div class="head"><h1>Asistente privado</h1><div class="pill">CONTROL DEL PROPIETARIO</div></div>
+<section class="card">
+ <div class="status"><span id="dot" class="dot"></span><span id="status">DESCONECTADO</span></div>
+ <p class="sub" id="desc">El asistente no tiene acceso a PEGADOS. Tú decides cuándo abrir la sesión y qué permisos conceder.</p>
+ <div class="actions"><button id="connect" class="primary">Conectar asistente</button><button id="disconnect" class="danger" disabled>Desconectar ahora</button></div>
+</section>
+<section class="card">
+ <div class="section">Permisos y límites</div>
+ <div class="row"><span>Diagnósticos y estado</span><b class="lock">Solo con autorización</b></div>
+ <div class="row"><span>Logs saneados</span><b class="lock">Solo con autorización</b></div>
+ <div class="row"><span>Ramas de desarrollo</span><b class="lock">Permiso específico</b></div>
+ <div class="row"><span>Producción y datos</span><b class="lock">Aprobación adicional</b></div>
+ <div class="row"><span>Contraseñas, claves y secretos</span><b>PROHIBIDO</b></div>
+</section>
+<section class="card">
+ <div class="section">Privacidad blindada</div>
+ <p class="sub">Las credenciales maestras, claves privadas, códigos MFA y secretos permanecen en una bóveda privada. El asistente nunca recibe ni puede revelar esos valores.</p>
+ <div class="notice">PROTOTIPO VISUAL: estos botones solo simulan el estado en esta pantalla. No crean una sesión ni conectan ChatGPT. La conexión real requiere backend, autenticación del propietario, permisos revocables y pruebas de seguridad.</div>
+</section>
+<section class="card"><div class="section">Actividad de esta pantalla</div><div id="log" class="log">Sin actividad. Estado inicial seguro.</div></section>
+<div class="foot">PEGADOS · El propietario conserva siempre la autoridad final.</div>
+</main>
+<script>
+const status=document.getElementById('status'),dot=document.getElementById('dot'),desc=document.getElementById('desc'),connect=document.getElementById('connect'),disconnect=document.getElementById('disconnect'),log=document.getElementById('log');
+function setState(on){status.textContent=on?'CONECTADO · DEMOSTRACIÓN':'DESCONECTADO';dot.classList.toggle('on',on);desc.textContent=on?'Simulación local: no existe acceso real ni permisos activos.':'El asistente no tiene acceso a PEGADOS. Tú decides cuándo abrir la sesión y qué permisos conceder.';connect.disabled=on;disconnect.disabled=!on;log.textContent=(on?'Solicitud de conexión simulada. No se emitieron credenciales.':'Desconexión simulada. No había una sesión real.')+'\n'+new Date().toLocaleString('es-PE');}
+connect.addEventListener('click',()=>setState(true));disconnect.addEventListener('click',()=>setState(false));
+</script></body></html>
