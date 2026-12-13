@@ -1,52 +1,87 @@
-name: SYSTEM CORE CONTROL · APK independiente firmada
+name: SYSTEM CORE CONTROL - isolated signed APK
+
 on:
   push:
-    branches: [pegados-master-control-center]
-    paths: ['systemcorecontrol/**','settings.gradle','build.gradle','.github/workflows/system-core-control.yml']
+    branches:
+      - pegados-master-control-center
+    paths:
+      - "systemcorecontrol/**"
+      - "settings.gradle"
+      - "build.gradle"
+      - ".github/workflows/system-core-control.yml"
   workflow_dispatch:
-permissions: { contents: read }
+
+permissions:
+  contents: read
+
 jobs:
-  build:
+  build_signed_apk:
+    name: Build and verify dedicated signed APK
     runs-on: ubuntu-latest
     env:
       SYSTEM_CORE_KEYSTORE_BASE64: ${{ secrets.SYSTEM_CORE_KEYSTORE_BASE64 }}
       SYSTEM_CORE_STORE_PASSWORD: ${{ secrets.SYSTEM_CORE_STORE_PASSWORD }}
       SYSTEM_CORE_KEY_ALIAS: ${{ secrets.SYSTEM_CORE_KEY_ALIAS }}
       SYSTEM_CORE_KEY_PASSWORD: ${{ secrets.SYSTEM_CORE_KEY_PASSWORD }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: '17' }
-      - name: Exigir clave privada propia
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Verify owner-managed signing secrets exist
         shell: bash
         run: |
           set -euo pipefail
           for name in SYSTEM_CORE_KEYSTORE_BASE64 SYSTEM_CORE_STORE_PASSWORD SYSTEM_CORE_KEY_ALIAS SYSTEM_CORE_KEY_PASSWORD; do
-            if [[ -z "${!name}" ]]; then echo "::error::Falta configurar ${name}; no se genera APK sin firma oficial."; exit 1; fi
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing GitHub Actions secret: $name. No unsigned APK will be published as official."
+              exit 1
+            fi
           done
-      - name: Instalar Gradle
+
+      - name: Install Gradle
+        shell: bash
         run: |
+          set -euo pipefail
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
-      - name: Preparar keystore
-        env: { KEYSTORE_BASE64: ${{ env.SYSTEM_CORE_KEYSTORE_BASE64 }} }
+
+      - name: Prepare private keystore on runner
+        shell: bash
         run: |
           set -euo pipefail
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/system-core-control.jks"
+          printf '%s' "$SYSTEM_CORE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/system-core-control.jks"
           test -s "$RUNNER_TEMP/system-core-control.jks"
-      - name: Compilar
-        env: { SYSTEM_CORE_KEYSTORE_FILE: ${{ runner.temp }}/system-core-control.jks }
-        run: gradle --no-daemon clean :systemcorecontrol:assembleRelease
-      - name: Verificar firma
+          chmod 600 "$RUNNER_TEMP/system-core-control.jks"
+
+      - name: Compile release APK
+        shell: bash
         run: |
           set -euo pipefail
-          APK=systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk
+          export SYSTEM_CORE_KEYSTORE_FILE="$RUNNER_TEMP/system-core-control.jks"
+          gradle --no-daemon clean :systemcorecontrol:assembleRelease
+
+      - name: Verify APK package and cryptographic signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk"
           test -s "$APK"
           unzip -t "$APK"
-          APKSIGNER="$ANDROID_HOME"/build-tools/"$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"/apksigner
-          "$APKSIGNER" verify --verbose "$APK"
-      - uses: actions/upload-artifact@v4
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          test -x "$BUILD_TOOLS/apksigner"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
+
+      - name: Publish verified signed APK artifact
+        uses: actions/upload-artifact@v4
         with:
           name: SYSTEM-CORE-CONTROL-APK-FIRMADA
           path: systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk
