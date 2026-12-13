@@ -1,0 +1,52 @@
+name: PEGADOS ENTRENAMIENTO - APK independiente de pruebas
+
+on:
+  push:
+    branches:
+      - pegados-master-control-center
+    paths:
+      - "training/**"
+      - "settings.gradle"
+      - "build.gradle"
+      - ".github/workflows/pegados-training.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_training_debug:
+    name: Compilar y validar PEGADOS ENTRENAMIENTO (debug)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout rama aislada
+        uses: actions/checkout@v4
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Instalar Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Compilar solo el módulo ENTRENAMIENTO
+        run: gradle --no-daemon :training:assembleDebug
+      - name: Verificar identidad del paquete
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="training/build/outputs/apk/debug/training-debug.apk"
+          test -s "$APK"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.training"
+      - name: Publicar APK debug para pruebas internas (no es versión oficial)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEGADOS-ENTRENAMIENTO-DEBUG-PRUEBAS
+          path: training/build/outputs/apk/debug/training-debug.apk
+          if-no-files-found: error
+          retention-days: 7
