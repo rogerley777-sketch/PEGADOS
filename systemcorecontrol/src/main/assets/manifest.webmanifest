@@ -1,0 +1,14 @@
+{
+  "id":"./",
+  "name":"PEGADOS SYSTEM CORE CONTROL",
+  "short_name":"CORE CONTROL",
+  "description":"Centro privado del fundador para PEGADOS SYSTEM CORE",
+  "lang":"es",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "background_color":"#090910",
+  "theme_color":"#090910",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
