@@ -1,75 +1,66 @@
-# PEGADOS MASTER CONTROL — Aplicación independiente
+# PEGADOS SYSTEM CORE — Centro tecnológico total
 
-**Nombre de trabajo:** PEGADOS MASTER CONTROL  
-**Paquete Android previsto:** com.pegados.mastercontrol  
-**Estado:** especificación fundacional. No es todavía una aplicación compilada ni conectada a producción.
+**Nombre oficial del sistema:** PEGADOS SYSTEM CORE  
+**Aplicación de administración:** PEGADOS SYSTEM CORE CONTROL  
+**Paquete Android previsto:** com.pegados.systemcore  
+**Estado:** especificación fundacional; todavía no es una aplicación implementada ni conectada a producción.
 
 ## Propósito
-Aplicación privada e independiente para supervisar y administrar el ecosistema tecnológico completo de PEGADOS: CORE, clientes móviles y TV, reproductor, infraestructura, seguridad, inteligencia artificial, despliegues, versiones, incidentes y auditoría.
+PEGADOS SYSTEM CORE ES TODO EL SISTEMA TECNOLÓGICO DE PEGADOS. Es la tecnología propia que se diseña, construye, mantiene, renueva y expande con el tiempo. No es solamente un panel de administración ni una aplicación.
 
-No se incrusta en PEGADOS móvil, PEGADOS TV ni en el centro de fundador existente. Es un producto separado, con acceso y ciclo de publicación propios.
+## Responsabilidades del SYSTEM CORE
+- Diseñar y mantener la arquitectura tecnológica completa de PEGADOS.
+- Desarrollar y versionar componentes propios: núcleo, servicios, APIs, identidad, datos, reproductor, clientes y herramientas.
+- Evolucionar la tecnología por temporadas y generaciones, con compatibilidad y migraciones.
+- Planificar la expansión internacional, idiomas, regiones, capacidad y rendimiento.
+- Ser responsable de seguridad de toda la tecnología, desde el diseño hasta la operación.
+- Controlar estándares, contratos, documentación, propiedad intelectual y dependencias.
+- Mantener los sistemas resilientes, observables, recuperables y actualizados.
+- Investigar e incorporar nuevas capacidades mediante un laboratorio tecnológico.
 
-## Separación de centros
-- **PEGADOS MASTER CONTROL:** gobierno técnico del ecosistema, infraestructura, seguridad, versiones, despliegues, salud y configuración global.
-- **PEGADOS FOUNDER:** operaciones de la plataforma de entretenimiento (usuarios, productoras y contenido) según sus permisos actuales.
-- Ambos centros se mantienen separados; se comunican mediante APIs internas autenticadas y permisos explícitos. Ningún cliente público recibe credenciales administrativas.
+## Aplicación independiente: SYSTEM CORE CONTROL
+La aplicación SYSTEM CORE CONTROL será el centro privado de ingeniería y operaciones para administrar el propio SYSTEM CORE: arquitectura, módulos, servicios, infraestructura, seguridad, versiones, despliegues, pruebas, incidentes, respaldos, recuperación y evolución tecnológica. No es el panel de seguimiento de la aplicación de entretenimiento.
 
-## Módulos del centro de control
-1. **Vista global:** estado de sistemas, disponibilidad, errores, versiones y alertas.
-2. **CORE:** servicios, APIs, contratos, configuración y migraciones.
-3. **APPS & DEVICES:** versiones de Android, iOS, web y TV, compatibilidad y estado de pruebas.
-4. **PLAYER:** versiones, errores de reproducción, formatos y telemetría minimizada.
-5. **CLOUD & INFRA:** capacidad, almacenamiento, red, respaldos, regiones, costes y portabilidad.
-6. **SECURITY:** MFA, roles, sesiones, claves, hallazgos, alertas e incidentes.
-7. **AI LAB:** modelos, versiones, evaluaciones, datasets autorizados y políticas de datos.
-8. **RELEASE CENTER:** aprobaciones, artefactos firmados, hashes, historial y reversión.
-9. **AUDIT LOG:** quién hizo qué, cuándo, desde dónde y resultado, sin registrar secretos.
-10. **RECOVERY:** estado de respaldos, simulacros y procedimientos de recuperación.
+## Módulos tecnológicos
+1. **CORE ENGINE:** núcleo común, servicios internos y contratos API.
+2. **SECURITY:** identidad técnica, permisos, protección, auditoría y respuesta a incidentes.
+3. **INFRASTRUCTURE:** capacidad, redes, cómputo, almacenamiento, regiones y continuidad.
+4. **DATA SYSTEM:** almacenamiento, modelos de datos, portabilidad, retención y recuperación.
+5. **PLAYER TECHNOLOGY:** motor y componentes de reproducción multimedia.
+6. **AI LAB:** investigación, modelos, evaluación y gobierno de datos.
+7. **APP & DEVICE FRAMEWORK:** tecnología común para móvil, TV, web y futuros dispositivos.
+8. **RELEASE ENGINEERING:** compilaciones, firmas, versiones, despliegues y reversión.
+9. **GLOBAL EXPANSION:** localización, rendimiento regional, escalabilidad y requisitos territoriales.
+10. **INNOVATION & SEASONS:** investigación y renovación tecnológica planificada.
 
-## Reglas de seguridad
-- MFA obligatorio para toda cuenta privilegiada.
-- Acceso por roles: fundador, seguridad, infraestructura, release manager, auditor y solo lectura.
-- Operaciones críticas con reautenticación y doble aprobación cuando corresponda.
-- El control de autorización se ejecuta en servidor, nunca solo en la interfaz.
-- Credenciales de producción y claves de firma residen fuera del APK, web y repositorio.
-- Acceso de emergencia limitado, con expiración, justificación y auditoría.
-- Separación de entornos desarrollo, pruebas y producción.
-- Alertas y registro de actividad con protección contra alteración.
-- Acciones destructivas requieren confirmación, respaldo válido y plan de reversión.
+## Principios
+- La propiedad y los derechos sobre cada componente deben estar documentados.
+- Los componentes externos, estándares y bibliotecas permitidas se inventarían; nunca se presentan falsamente como código original.
+- Las dependencias críticas deben tener alternativas y un plan de salida.
+- Seguridad y privacidad se incorporan desde el diseño.
+- Las actualizaciones se prueban en desarrollo y staging antes de producción.
+- Las versiones oficiales no se reemplazan sin respaldo, validación y reversión.
+- El sistema debe continuar prestando servicio aunque falle su aplicación de control.
+- Las funciones administrativas se autorizan en backend; jamás basta ocultar botones en la interfaz.
 
-## Arquitectura de la aplicación
-- Cliente Android privado e independiente para administración móvil.
-- Panel web administrativo con diseño adaptable para operaciones de escritorio.
-- Backend administrativo propio con API versionada, autorización en servidor y auditoría.
-- Agentes/servicios de telemetría de solo lectura inicialmente.
-- Comandos de escritura habilitados por fases, con aprobaciones y rollback.
-- Interfaz no debe conectarse directamente a bases de datos con privilegios elevados.
+## Renovación por temporadas
+Cada temporada define objetivos tecnológicos, componentes que se actualizan, riesgos, compatibilidad, migraciones, pruebas, soporte y plan de reversión. La renovación no obliga a cambiar todo: se mejora lo que aporte seguridad, rendimiento, accesibilidad, eficiencia o nuevas capacidades.
 
-## Fases de implementación
-### Fase 1 — Base segura
-- Crear módulo Android y panel web separados.
-- Login privado con MFA y roles.
-- Dashboard de solo lectura con estado simulado hasta tener fuentes reales.
-- Registro de auditoría y sesiones.
-- Sin botones que aparenten ejecutar acciones no conectadas.
+## Fases de construcción
+### Fase 1 — Diseño verificable
+Inventario de activos, repositorios, dependencias, derechos, arquitectura, entornos y amenazas.
 
-### Fase 2 — Observabilidad real
-- Conectar métricas y estados de los sistemas reales.
-- Inventario de servicios, versiones y dependencias.
-- Alertas y panel de incidentes.
+### Fase 2 — Núcleo propio inicial
+Contratos API, identidad técnica, permisos, auditoría, servicios básicos, documentación y pruebas automatizadas.
 
-### Fase 3 — Operaciones controladas
-- Publicación de versiones, rotación de secretos y configuración.
-- Aprobaciones, firmas, trazabilidad y reversión.
-- Pruebas de restauración y continuidad.
+### Fase 3 — Seguridad y operación
+Gestión de claves, MFA, monitoreo, alertas, respaldos, restauración y respuesta a incidentes.
 
-### Fase 4 — Control integral
-- Administrar CORE, clientes, PLAYER, CLOUD y AI mediante APIs internas documentadas.
-- Automatización con permisos mínimos y límites de seguridad.
-- Operación multirregional según crecimiento.
+### Fase 4 — Aplicaciones y tecnología multimedia
+Framework de clientes, experiencia TV, reproductor y servicios de contenido autorizados.
 
-## Condiciones de lanzamiento
-No se conecta a producción ni se distribuye hasta completar: backend autenticado, MFA, autorización en servidor, pruebas de aislamiento de roles, auditoría, gestión de secretos, revisión de seguridad, pruebas en dispositivo y plan de recuperación.
+### Fase 5 — Expansión y evolución
+Operación regional, IA, laboratorio de innovación y ciclos de modernización.
 
-## Principio
-PEGADOS MASTER CONTROL será el centro de mando del propietario, no una puerta trasera. Su poder estará limitado, documentado, auditado y protegido.
+## Condiciones de operación
+No activar controles de producción sin autenticación fuerte, autorización de servidor, MFA, segregación de roles, auditoría, pruebas de seguridad, copias verificadas y recuperación ensayada.
