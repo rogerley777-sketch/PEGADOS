@@ -149,3 +149,8 @@ Cada actualización aceptada por CONTROL registra el estado anterior y el nuevo,
 ### Protección de reintentos en CONTROL
 
 Las escrituras administrativas admiten el encabezado opcional `Idempotency-Key` (16–128 caracteres: letras, números, punto, guion bajo, dos puntos o guion). Si un cliente reintenta la misma operación con la misma clave y el mismo contenido, la API devuelve la respuesta original sin duplicar el evento. Reutilizar la clave con contenido distinto devuelve HTTP 409. La comprobación y la escritura se serializan en una transacción SQLite `BEGIN IMMEDIATE`. Los clientes deben generar una clave nueva por operación lógica; la función es protección de reintentos del piloto SQLite, no un mecanismo distribuido entre bases independientes. El registro conserva como máximo 10.000 claves y elimina las más antiguas al superar ese límite; por tanto, la garantía de reintento solo cubre claves que sigan retenidas. No reutilizar claves para operaciones nuevas.
+
+
+### Métodos HTTP permitidos
+
+La API privada solo acepta los métodos documentados: GET para lectura y POST para las operaciones CONTROL autorizadas. HEAD, PUT, PATCH, DELETE y OPTIONS se rechazan con HTTP 405, encabezado `Allow: GET, POST` y sin ejecutar cambios. No se habilita CORS por defecto.
