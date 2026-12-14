@@ -144,3 +144,8 @@ El endpoint administrativo de actualización de dominios acepta únicamente un o
 ### Trazabilidad de cambios administrativos
 
 Cada actualización aceptada por CONTROL registra el estado anterior y el nuevo, el tipo de credencial que autorizó la operación (`control-admin-credential`), el origen y el detalle. La consulta autenticada del historial expone estos campos para auditoría. En esta etapa el servicio identifica la credencial administrativa compartida, no a una persona concreta; la atribución individual requiere incorporar autenticación de operadores y sesiones nominativas antes de producción. La migración de columnas es aditiva y conserva el historial existente.
+
+
+### Protección de reintentos en CONTROL
+
+Las escrituras administrativas admiten el encabezado opcional `Idempotency-Key` (16–128 caracteres: letras, números, punto, guion bajo, dos puntos o guion). Si un cliente reintenta la misma operación con la misma clave y el mismo contenido, la API devuelve la respuesta original sin duplicar el evento. Reutilizar la clave con contenido distinto devuelve HTTP 409. La comprobación y la escritura se serializan en una transacción SQLite `BEGIN IMMEDIATE`. Los clientes deben generar una clave nueva por operación lógica; la función es protección de reintentos del piloto SQLite, no un mecanismo distribuido entre bases independientes.
