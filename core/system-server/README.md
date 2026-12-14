@@ -56,6 +56,26 @@ curl -H "Authorization: Bearer $PEGADOS_CORE_TOKEN" http://127.0.0.1:8787/v1/cor
 
 Estados permitidos: `pending`, `online`, `degraded`, `offline`.
 
+## Instalación en infraestructura controlada por PEGADOS
+
+Ejemplo para un servidor Linux administrado por PEGADOS:
+
+```sh
+sudo useradd --system --home /opt/pegados --shell /usr/sbin/nologin pegados
+sudo install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server/data
+sudo install -d -o root -g pegados -m 0750 /etc/pegados
+sudo install -o pegados -g pegados -m 0750 core/system-server/server.py /opt/pegados/core-system/server/server.py
+sudo install -o root -g root -m 0644 core/system-server/pegados-core.service /etc/systemd/system/pegados-core.service
+sudo sh -c 'printf "PEGADOS_CORE_TOKEN=%s\\nPEGADOS_CORE_BIND=127.0.0.1\\nPEGADOS_CORE_PORT=8787\\nPEGADOS_CORE_DB=/opt/pegados/core-system/server/data/core.db\\n" "$(openssl rand -hex 32)" > /etc/pegados/core.env'
+sudo chown root:pegados /etc/pegados/core.env
+sudo chmod 0640 /etc/pegados/core.env
+sudo systemctl daemon-reload
+sudo systemctl enable --now pegados-core
+sudo systemctl status pegados-core
+```
+
+Este procedimiento crea una identidad de servicio restringida, una base SQLite persistente y un secreto aleatorio que no se guarda en el repositorio. El puerto queda enlazado a localhost. Para que un teléfono acceda de forma remota, falta configurar un dominio y un proxy HTTPS/TLS en infraestructura controlada por PEGADOS; no se debe abrir el puerto 8787 directamente a Internet.
+
 ## Estado actual
 
 El código del servidor queda incorporado al sistema fuente de PEGADOS CORE. Todavía requiere desplegarse en un servidor bajo control de PEGADOS, configurar el secreto, TLS, almacenamiento persistente y conectar los adaptadores reales de cada dominio. Hasta entonces, la consola debe mostrar telemetría pendiente, no disponibilidad ficticia.
