@@ -14,6 +14,8 @@ public final class PegadosIdentitySelfTest {
             "incorrect password rejected");
         require(!PegadosIdentity.verifyPassword(new char[1025], encoded),
             "oversized password rejected before expensive derivation");
+        require(!PegadosIdentity.verifyPassword(password, encoded + "x".repeat(300)),
+            "oversized encoded hash rejected before decoding");
         boolean invalidSubjectRejected = false;
         try { PegadosIdentity.issueAccessToken("owner\nADMIN", Set.of("OWNER"),
             Instant.now().getEpochSecond() + 60, new byte[32]); }
