@@ -49,5 +49,7 @@ jobs:
         run: gradle --no-daemon :platform-server:verifyAuditedSessions
       - name: Verify PEGADOS owner authorization
         run: gradle --no-daemon :platform-server:verifyOwnerAuthorization
+      - name: Verify PEGADOS HTTP API integration
+        run: gradle --no-daemon :platform-server:verifyHttpApi
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
