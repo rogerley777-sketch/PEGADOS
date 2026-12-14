@@ -1,38 +1,64 @@
-# PEGADOS — arquitectura de las tres aplicaciones
+# PEGADOS — arquitectura oficial de una plataforma central y dos clientes
 
-**Aclaración de producto confirmada por el fundador el 13-12-2026.**
-Esta arquitectura pertenece exclusivamente al repositorio PEGADOS.
+**Arquitectura corregida por decisión expresa del fundador.**
+Esta definición sustituye cualquier documento anterior que proponga aplicaciones adicionales para administrar el núcleo.
 
-PEGADOS se organiza en tres aplicaciones independientes y coordinadas:
+## Principio central
 
-## 1. PEGADOS SYSTEM CORE
-Es el núcleo y la tecnología completa de PEGADOS: arquitectura, servicios, APIs, identidad, datos, infraestructura, reproductor, clientes, seguridad, versiones y evolución tecnológica. Es la base tecnológica sobre la que funcionan los demás componentes.
+PEGADOS tendrá una sola plataforma tecnológica central: **PEGADOS SYSTEM CORE**. Toda la tecnología vive, se gobierna y se observa desde ese núcleo. No se crearán aplicaciones duplicadas de CORE, paneles paralelos del fundador ni centros de mando adicionales.
 
-## 2. PEGADOS CONTROL
-Es la aplicación independiente de control y supervisión de PEGADOS. Permite al responsable consultar el estado operativo de la aplicación PEGADOS, sus módulos, versiones, errores e incidentes, y dar seguimiento a su funcionamiento. No sustituye ni absorbe SYSTEM CORE.
+Alrededor del núcleo existirán únicamente dos aplicaciones conectadas:
 
-## 3. PEGADOS ENTRENAMIENTO
-Es la aplicación independiente encargada de verificar y poner a prueba **toda la tecnología de PEGADOS**, no solamente la interfaz de entretenimiento. Debe evaluar SYSTEM CORE, servicios, APIs, infraestructura, seguridad, datos, reproductor, clientes, integraciones, versiones y los flujos supervisados por PEGADOS CONTROL.
+1. **PEGADOS SYSTEM CORE** — plataforma principal.
+2. **PEGADOS CONTROL** — cliente de supervisión operativa de PEGADOS.
+3. **PEGADOS ENTRENAMIENTO+** — cliente de pruebas y validación de toda la tecnología.
 
-### Responsabilidades de PEGADOS ENTRENAMIENTO
-- Ejecutar pruebas funcionales, de integración, regresión, compatibilidad y rendimiento.
-- Verificar que los servicios y módulos del SYSTEM CORE funcionen correctamente.
-- Comprobar los flujos de PEGADOS en dispositivos y versiones compatibles.
-- Detectar, documentar y clasificar fallos, riesgos y degradaciones.
-- Validar cambios y actualizaciones antes de que se aprueben para producción.
-- Ejecutar pruebas de recuperación y continuidad cuando estén habilitadas.
-- Mantener resultados reproducibles, evidencias, historial y reportes de calidad.
-- Emitir resultados claros: aprobado, aprobado con observaciones, fallido o no probado.
+CONTROL y ENTRENAMIENTO+ consumen APIs autenticadas de SYSTEM CORE. No contienen copias independientes de la lógica central ni administran infraestructura por fuera del núcleo.
 
-### Separación obligatoria
-- SYSTEM CORE construye, mantiene y evoluciona la tecnología.
-- PEGADOS CONTROL supervisa el estado y la operación de PEGADOS.
-- PEGADOS ENTRENAMIENTO verifica y prueba la tecnología completa de PEGADOS.
+## 1. PEGADOS SYSTEM CORE — la plataforma completa
 
-Son tres aplicaciones separadas, con interfaces y responsabilidades propias. Pueden intercambiar resultados mediante APIs y permisos controlados, pero no se fusionan en una sola aplicación.
+SYSTEM CORE no es solamente un panel. Es la aplicación principal y el sistema tecnológico completo de PEGADOS, con sus servicios de backend y sus componentes de cliente.
 
-### Seguridad y límites
-Las pruebas destructivas, cambios de datos, pruebas de carga que puedan afectar producción y despliegues requieren un entorno aislado y autorización expresa. ENTRENAMIENTO debe preferir desarrollo/staging y pruebas no destructivas. Ninguna aplicación puede mostrar como verificado algo que no haya ejecutado realmente.
+Incluye y gobierna:
+- Arquitectura, módulos, contratos y APIs.
+- Motor de plataforma y servicios internos.
+- Identidad, autenticación, sesiones, roles y permisos.
+- Datos, persistencia, migraciones, auditoría y recuperación.
+- Infraestructura, redes, almacenamiento y continuidad.
+- Reproductor y tecnología multimedia.
+- Clientes y compatibilidad de dispositivos.
+- Seguridad, secretos, llaves y respuesta a incidentes.
+- Versiones, compilación, firma, despliegues y reversión.
+- Observabilidad: métricas, registros, trazas, alertas y diagnóstico.
+- Integración con CONTROL y ENTRENAMIENTO+.
+- Evolución tecnológica, investigación y laboratorio de IA.
 
-### Estado de implementación
-Este documento fija la arquitectura funcional. No afirma que las tres aplicaciones estén ya terminadas, conectadas entre sí ni desplegadas. Cada integración y capacidad se marcará como pendiente hasta que exista implementación y prueba verificable.
+La consola de supervisión del fundador forma parte de SYSTEM CORE. No se publicará como una cuarta aplicación separada. El acceso del fundador se valida en backend, con autenticación fuerte, permisos y auditoría.
+
+## 2. PEGADOS CONTROL — cliente conectado
+
+CONTROL se conecta a SYSTEM CORE mediante APIs autenticadas para consultar y supervisar la operación de la aplicación de entretenimiento PEGADOS: disponibilidad, módulos, versiones, errores e incidentes. Las acciones administrativas autorizadas se ejecutan en CORE, no mediante lógica privilegiada duplicada en CONTROL.
+
+## 3. PEGADOS ENTRENAMIENTO+ — cliente conectado
+
+ENTRENAMIENTO+ se conecta a SYSTEM CORE para probar toda la tecnología: servicios, APIs, infraestructura, seguridad, datos, reproductor, clientes, integraciones y versiones.
+
+Debe ejecutar pruebas funcionales, integración, regresión, compatibilidad y rendimiento; detectar, documentar y clasificar fallos; validar cambios antes de producción; y conservar evidencias e historial.
+
+Resultados: aprobado, aprobado con observaciones, fallido o no probado. Las pruebas destructivas y de carga se limitan a entornos aislados y requieren autorización.
+
+## Conexión y autoridad
+
+- SYSTEM CORE es la fuente única de verdad y autoridad tecnológica.
+- CONTROL y ENTRENAMIENTO+ usan identidades de servicio separadas, credenciales de alcance mínimo y APIs versionadas.
+- Ninguna aplicación cliente puede saltarse los permisos del backend.
+- El fundador puede usar el asistente de IA conectado a fuentes autorizadas de CORE para analizar registros, explicar alertas, detectar patrones y proponer correcciones. Las acciones de cambio requieren autorización explícita y auditoría.
+- Sin conexión y autenticación verificadas, la interfaz debe mostrar «no verificado»; nunca inventar telemetría.
+
+## Regla de producto
+
+**No crear más aplicaciones para dividir SYSTEM CORE.** Las capacidades nuevas se incorporan como módulos dentro de la plataforma central. Solo SYSTEM CORE, CONTROL y ENTRENAMIENTO+ son las aplicaciones del ecosistema tecnológico.
+
+## Estado real
+
+Esta arquitectura define el destino oficial, no declara terminadas las integraciones. Cada servicio, API, prueba, autenticación y conexión se marca como pendiente hasta implementarse y verificarse. Las ramas oficiales y APK firmadas existentes se preservan.
