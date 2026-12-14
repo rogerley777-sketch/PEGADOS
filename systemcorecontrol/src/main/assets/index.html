@@ -1,11 +1,58 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYSTEM CORE CONTROL</title><style>
-:root{color-scheme:dark;--bg:#090910;--line:#302b46;--muted:#aaa5bd}*{box-sizing:border-box}body{margin:0;padding:24px;background:radial-gradient(ellipse at 90% 0,#291548 0,transparent 42%),var(--bg);color:#f7f5ff;font:15px system-ui}main{max-width:760px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.23em;color:#c4b5fd;font-weight:800}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 25px}h1{font-size:clamp(24px,5vw,38px);margin:0}.tag{border:1px solid var(--line);padding:8px 11px;border-radius:30px;color:var(--muted);font-size:11px}.card{background:linear-gradient(145deg,#191727,#11111b);border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0}.status{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;background:#888;border-radius:50%}.muted{color:var(--muted);line-height:1.6}.line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:13px 0}.line b{font-size:12px;color:#c4b5fd}.warning{background:#211b12;border:1px solid #66502b;color:#f6d99e;padding:14px;border-radius:12px;line-height:1.55;font-size:13px}.rule{background:#171525;border:1px solid #493b68;padding:16px;border-radius:14px;margin-top:14px}.rule strong{color:#ddd0ff}.foot{text-align:center;color:#777187;font-size:12px;margin:25px 0}</style><link rel="manifest" href="manifest.webmanifest">
-</head><body><main>
-<div class="eyebrow">PEGADOS · PRIVATE TECHNOLOGY OPERATIONS</div><div class="top"><h1>SYSTEM CORE CONTROL</h1><span class="tag">APP PRIVADA · v1.0.0</span></div>
-<section class="card"><div class="status"><i class="dot"></i><span>ASISTENTE DESCONECTADO</span></div><p class="muted">No existe una sesión activa ni una conexión con ChatGPT. Esta pantalla es una base visual; no concede acceso ni ejecuta operaciones.</p><div class="warning">PROTOTIPO · SIN CONEXIÓN REAL. No se debe mostrar “CONECTADO” hasta que el backend seguro confirme la sesión y la autorización del propietario.</div></section>
-<section class="card"><strong>REGLA DE AUTORIZACIÓN DEL PROPIETARIO</strong><div class="rule"><strong>Cada paso necesita una orden tuya.</strong><p class="muted">Conectarme no me da permiso para actuar. Cada consulta, lectura, cambio, prueba o despliegue debe presentarse por separado, con recurso, acción, finalidad, impacto y riesgo. El sistema espera tu aprobación expresa antes de ejecutar.</p></div></section>
-<section class="card"><strong>CONTROL DE PERMISOS</strong><p class="muted">No existen permisos generales ni aprobaciones en cadena. Cada orden es individual, de un solo uso y vinculada a parámetros exactos.</p><div class="line"><span>Estado y diagnósticos</span><b>ORDEN INDIVIDUAL</b></div><div class="line"><span>Logs saneados</span><b>ORDEN INDIVIDUAL</b></div><div class="line"><span>Ramas de desarrollo</span><b>ORDEN INDIVIDUAL</b></div><div class="line"><span>Pruebas y cambios</span><b>ORDEN INDIVIDUAL</b></div><div class="line"><span>Producción y datos</span><b>CONFIRMACIÓN ESPECÍFICA</b></div><div class="line"><span>Claves, contraseñas y secretos</span><b>PROHIBIDO</b></div></section>
-<section class="card"><strong>BÓVEDA PRIVADA</strong><p class="muted">Las contraseñas, claves privadas, tokens maestros, códigos MFA y keystores permanecen bajo custodia exclusiva del propietario. No se muestran al asistente, no se guardan en este APK ni se suben al repositorio.</p></section>
-<section class="card"><strong>SECUENCIA OBLIGATORIA</strong><p class="muted">1. El asistente propone una acción concreta.<br>2. El propietario revisa los detalles.<br>3. El propietario ordena o rechaza esa acción.<br>4. El backend verifica la orden y ejecuta solo esa acción.<br>5. El resultado queda auditado sin secretos.<br>6. El siguiente paso vuelve a esperar otra orden.</p></section>
-<div class="foot">SYSTEM CORE CONTROL · Autoridad final: propietario de PEGADOS.</div></main><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
-</body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b14"><title>PEGADOS · SYSTEM CORE CONTROL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--panel2:#151d2d;--line:#25334a;--muted:#9aa9bd;--white:#f4f7fb;--violet:#a78bfa;--cyan:#67e8f9;--amber:#fbbf24;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#292052 0,transparent 60%),radial-gradient(700px 450px at -20% 20%,#123344 0,transparent 55%),var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8b5cf6,#22d3ee);display:grid;place-items:center;color:#07111d;font-weight:950;font-size:21px;box-shadow:0 8px 30px #8b5cf633}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}.version{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:#c4b5fd;font-size:10px;font-weight:800;white-space:nowrap}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.02;letter-spacing:-.045em;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}.hero{border:1px solid #3b3561;background:linear-gradient(125deg,#1b1a36dd,#101a2bdd);border-radius:24px;padding:20px;box-shadow:0 20px 60px #0005}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid #725c9e;border-radius:99px;padding:6px 10px;font-size:10px;color:#d8c8ff;font-weight:850}.status{display:flex;align-items:center;gap:9px;font-weight:850;font-size:19px;margin:18px 0 5px}.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px #fbbf2477}.muted{color:var(--muted)}.notice{margin-top:15px;padding:12px 14px;border-radius:14px;background:#30251688;border:1px solid #715329;color:#f8d999;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.card{background:linear-gradient(160deg,#151e2e,#101624);border:1px solid var(--line);border-radius:19px;padding:17px;min-width:0}.card h2{font-size:14px;margin:0 0 7px}.card p{font-size:12px;color:var(--muted);margin:0}.section{font-size:11px;letter-spacing:.13em;color:var(--violet);font-weight:900;margin:25px 2px 10px}.connect{display:flex;gap:8px;margin-top:13px}.connect input{min-width:0;flex:1;background:#090f1c;border:1px solid #33435d;border-radius:12px;color:var(--white);padding:13px;font-size:13px;outline:none}.connect input:focus{border-color:var(--cyan)}button{border:0;border-radius:12px;background:linear-gradient(120deg,#8b5cf6,#5b8cff);color:white;font-weight:850;padding:13px 15px;font-size:12px}button:disabled{opacity:.55}.readout{margin-top:12px;padding:12px;border-radius:12px;background:#0b1220;border:1px solid var(--line);font-size:12px;color:var(--amber);white-space:pre-wrap;overflow-wrap:anywhere}.domain{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.domain:last-child{border:0}.num{color:var(--cyan);font-size:11px;font-weight:900;padding-top:2px}.domain strong{display:block;font-size:13px}.domain span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.state{margin-left:auto;border:1px solid #6b542b;color:var(--amber);border-radius:99px;padding:4px 8px;font-size:9px;font-weight:900;white-space:nowrap}.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.role{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:12px}.role b{display:block;color:var(--cyan);font-size:11px}.role span{display:block;color:var(--muted);font-size:10px;margin-top:5px}.foot{text-align:center;color:#718096;font-size:10px;margin:25px 0 4px}
+@media(max-width:560px){main{padding-left:13px;padding-right:13px}.grid{grid-template-columns:1fr}.connect{flex-direction:column}.connect button{width:100%}.roles{grid-template-columns:1fr}.hero{padding:16px}.version{font-size:9px}}
+</style></head>
+<body><main>
+<header><div class="brand"><div class="logo">P</div><div><div class="eyebrow">PEGADOS TECHNOLOGY</div><small>PRIVATE FOUNDER CONSOLE</small></div></div><div class="version">OWNER ONLY · BUILD 1.1</div></header>
+<h1>SYSTEM CORE<br>CONTROL</h1><p class="sub">Centro privado de gobierno y supervisión de la tecnología PEGADOS.</p>
+<section class="hero"><div class="hero-top"><span class="eyebrow">ESTADO DE CONEXIÓN</span><span class="pill">SOLO LECTURA</span></div><div class="status"><i class="dot"></i><span id="headline">SIN SERVIDOR VINCULADO</span></div><p class="muted" id="summary">La consola está instalada. Aún no hay una fuente de telemetría configurada y autenticada.</p><div class="notice">No se muestran datos simulados. El estado cambiará únicamente después de recibir una respuesta válida del servidor PEGADOS.</div></section>
+<div class="section">01 / CONECTAR INFRAESTRUCTURA</div>
+<section class="card"><h2>Endpoint de supervisión HTTPS</h2><p>Introduce la dirección base del servidor PEGADOS. No pegues contraseñas, tokens ni claves en este campo.</p><div class="connect"><input id="endpoint" type="url" inputmode="url" placeholder="https://servidor-pegados.tudominio.com" autocomplete="url"><button id="check">CONSULTAR ESTADO</button></div><div id="result" class="readout" role="status">PENDIENTE · No se ha realizado ninguna consulta.</div></section>
+<div class="section">02 / MAPA DE TECNOLOGÍA</div>
+<section class="card">
+<div class="domain"><b class="num">01</b><div><strong>Arquitectura y servicios</strong><span>Módulos, contratos, dependencias y APIs.</span></div><i class="state">SIN FUENTE</i></div>
+<div class="domain"><b class="num">02</b><div><strong>Infraestructura y red</strong><span>Servidores, disponibilidad, latencia y respaldos.</span></div><i class="state">SIN FUENTE</i></div>
+<div class="domain"><b class="num">03</b><div><strong>Datos y persistencia</strong><span>Base de datos, integridad, migraciones y recuperación.</span></div><i class="state">SIN FUENTE</i></div>
+<div class="domain"><b class="num">04</b><div><strong>Seguridad e identidad</strong><span>Autenticación, sesiones, permisos y auditoría.</span></div><i class="state">SIN FUENTE</i></div>
+<div class="domain"><b class="num">05</b><div><strong>Motor y clientes</strong><span>Reproductor, Android, web, TV e integraciones.</span></div><i class="state">SIN FUENTE</i></div>
+<div class="domain"><b class="num">06</b><div><strong>Versiones y despliegues</strong><span>Builds, releases, compatibilidad y reversión.</span></div><i class="state">SIN FUENTE</i></div>
+<div class="domain"><b class="num">07</b><div><strong>Observabilidad</strong><span>Métricas, logs, trazas, alertas e incidentes.</span></div><i class="state">SIN FUENTE</i></div>
+</section>
+<div class="section">03 / APLICACIONES DEL ECOSISTEMA</div>
+<section class="roles">
+<div class="role"><b>SYSTEM CORE</b><span>Núcleo tecnológico y servicios de toda la plataforma.</span></div>
+<div class="role"><b>PEGADOS CONTROL</b><span>Supervisa la operación de la app de entretenimiento.</span></div>
+<div class="role"><b>ENTRENAMIENTO+</b><span>Prueba y valida toda la tecnología antes de publicar.</span></div>
+</section>
+<section class="card" style="margin-top:14px"><h2>Autoridad del propietario</h2><p>Esta consola no concede acceso por sí sola. La autenticación del fundador, las autorizaciones por acción, la auditoría y la protección de secretos deben implementarse y verificarse en el backend antes de habilitar operaciones administrativas.</p></section>
+<div class="foot">PEGADOS · SYSTEM CORE CONTROL · CONSOLA PRIVADA · NO EJECUTA CAMBIOS</div>
+</main>
+<script>
+const button=document.getElementById('check'), input=document.getElementById('endpoint'), result=document.getElementById('result');
+button.addEventListener('click',async()=>{
+ const base=input.value.trim().replace(/\/+$/,'');
+ if(!base.startsWith('https://')){result.textContent='BLOQUEADO · Se requiere una URL HTTPS válida.';return;}
+ button.disabled=true;result.textContent='CONSULTANDO · Esperando respuesta del servidor...';
+ try{
+  const response=await fetch(base+'/v1/system/supervision',{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  result.textContent='RESPUESTA RECIBIDA · '+JSON.stringify(data,null,2);
+  document.getElementById('headline').textContent='SERVIDOR RESPONDE';
+  document.getElementById('summary').textContent='Se recibió una respuesta HTTPS. Revisa los campos: cada dominio conserva su estado real.';
+ }catch(error){result.textContent='SIN VERIFICACIÓN · '+error.message+'\nComprueba endpoint, TLS, disponibilidad y política CORS.';}
+ finally{button.disabled=false;}
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
