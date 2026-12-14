@@ -39,5 +39,7 @@ jobs:
         run: gradle --no-daemon :platform-server:verifySessions
       - name: Verify PEGADOS encrypted vault
         run: gradle --no-daemon :platform-server:verifyEncryptedVault
+      - name: Verify PEGADOS key ring
+        run: gradle --no-daemon :platform-server:verifyKeyRing
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
