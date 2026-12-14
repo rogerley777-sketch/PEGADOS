@@ -29,7 +29,8 @@ def verificationTasks = [
     verifyKeyRing: 'com.pegados.platform.security.PegadosKeyRingSelfTest',
     verifyRotatingVault: 'com.pegados.platform.security.PegadosRotatingVaultSelfTest',
     verifyAuditJournal: 'com.pegados.platform.audit.PegadosAuditJournalSelfTest',
-    verifyAuditedSessions: 'com.pegados.platform.security.PegadosAuditedSessionServiceSelfTest'
+    verifyAuditedSessions: 'com.pegados.platform.security.PegadosAuditedSessionServiceSelfTest',
+    verifyOwnerAuthorization: 'com.pegados.platform.security.PegadosOwnerAuthorizationSelfTest'
 ]
 
 verificationTasks.each { taskName, mainClassName ->
