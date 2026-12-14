@@ -9,7 +9,6 @@ import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.Set;
-import java.util.UUID;
 
 /**
  * PEGADOS session lifecycle primitive. Revocations persist through PegadosLocalStore.
@@ -30,7 +29,7 @@ public final class PegadosSessionRegistry {
     }
 
     public String issue(String subject, Set<String> roles, long lifetimeSeconds) throws Exception {
-        if (subject == null || subject.isBlank() || subject.length() > 200)
+        if (subject == null || !subject.matches("[A-Za-z0-9@._:-]{1,120}"))
             throw new IllegalArgumentException("invalid subject");
         if (roles == null || roles.isEmpty() || roles.size() > 16)
             throw new IllegalArgumentException("invalid roles");
