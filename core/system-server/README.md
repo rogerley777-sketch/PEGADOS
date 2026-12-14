@@ -139,3 +139,8 @@ Las pruebas automatizadas verifican integridad, conservación del respaldo, perm
 ### Validación estricta de operaciones CONTROL
 
 El endpoint administrativo de actualización de dominios acepta únicamente un objeto JSON. El campo status debe ser uno de los estados permitidos; source debe ser texto no vacío de hasta 80 caracteres; detail debe ser texto de hasta 500 caracteres. Se rechazan tipos JSON inesperados y valores que excedan los límites; no se convierten objetos o listas en texto ni se truncan silenciosamente. La API devuelve un error de validación sin escribir el evento ni modificar el dominio.
+
+
+### Trazabilidad de cambios administrativos
+
+Cada actualización aceptada por CONTROL registra el estado anterior y el nuevo, el tipo de credencial que autorizó la operación (`control-admin-credential`), el origen y el detalle. La consulta autenticada del historial expone estos campos para auditoría. En esta etapa el servicio identifica la credencial administrativa compartida, no a una persona concreta; la atribución individual requiere incorporar autenticación de operadores y sesiones nominativas antes de producción. La migración de columnas es aditiva y conserva el historial existente.
