@@ -80,7 +80,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/health":
-            return self.send_json(200, {"system": "PEGADOS CORE", "status": "healthy"})
+            try:
+                with connect() as db:
+                    count = db.execute("SELECT COUNT(*) FROM domains").fetchone()[0]
+                return self.send_json(200, {
+                    "system": "PEGADOS CORE", "status": "healthy",
+                    "storage": "connected", "registered_domains": count
+                })
+            except sqlite3.Error:
+                return self.send_json(503, {
+                    "system": "PEGADOS CORE", "status": "degraded",
+                    "storage": "unavailable"
+                })
         if path != "/v1/core/overview":
             return self.send_json(404, {"error": "not_found"})
         if not self.authorized():
