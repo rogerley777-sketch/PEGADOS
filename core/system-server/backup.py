@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create and verify an atomic SQLite backup for PEGADOS CORE."""
 import os
+from contextlib import closing
 import sqlite3
 import tempfile
 from datetime import datetime, timezone
@@ -21,8 +22,9 @@ os.close(fd)
 temporary = Path(temporary_name)
 
 try:
-    with sqlite3.connect(str(source), timeout=30) as src:
-        with sqlite3.connect(str(temporary), timeout=30) as dst:
+    # sqlite3 connection context managers commit/rollback but do not close.
+    with closing(sqlite3.connect(str(source), timeout=30)) as src:
+        with closing(sqlite3.connect(str(temporary), timeout=30)) as dst:
             src.backup(dst)
             result = dst.execute("PRAGMA integrity_check").fetchone()[0]
             if result != "ok":
