@@ -268,6 +268,24 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(second[0], 409)
         self.assertEqual(second[1]["error"], "idempotency_key_reused")
 
+    def test_idempotency_registry_retention_is_bounded(self):
+        from unittest.mock import patch
+        with patch.object(server, "MAX_IDEMPOTENCY_ROWS", 2):
+            for index in range(3):
+                code, _ = self.request(
+                    "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+                    {"status": "online", "source": "bounded-key-%d" % index},
+                    {"Idempotency-Key": "bounded-request-key-%04d" % index}
+                )
+                self.assertEqual(code, 200)
+        with server.connect() as db:
+            count = db.execute("SELECT COUNT(*) FROM admin_requests").fetchone()[0]
+            oldest = db.execute(
+                "SELECT idempotency_key FROM admin_requests ORDER BY created_at ASC, rowid ASC LIMIT 1"
+            ).fetchone()[0]
+        self.assertEqual(count, 2)
+        self.assertEqual(oldest, "bounded-request-key-0001")
+
     def test_admin_rejects_malformed_idempotency_key(self):
         code, payload = self.request(
             "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
