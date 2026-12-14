@@ -164,15 +164,26 @@ public final class CoreActivity extends Activity {
         serverUrl.setBackground(shape(PANEL, Color.rgb(55, 62, 92), 12));
         serverUrl.setPadding(12, 8, 12, 8);
         live.addView(serverUrl);
-        TextView liveStatus = label("SIN CONEXIÓN VERIFICADA · Configura el endpoint HTTPS.", 11, AMBER, true);
+        EditText bearerToken = new EditText(this);
+        bearerToken.setSingleLine(true);
+        bearerToken.setTextSize(12);
+        bearerToken.setTextColor(WHITE);
+        bearerToken.setHintTextColor(MUTED);
+        bearerToken.setHint("Token de supervisión (Bearer)");
+        bearerToken.setInputType(129);
+        bearerToken.setBackground(shape(PANEL, Color.rgb(55, 62, 92), 12));
+        bearerToken.setPadding(12, 8, 12, 8);
+        live.addView(bearerToken);
+        TextView liveStatus = label("SIN CONEXIÓN VERIFICADA · Configura HTTPS y token de solo lectura.", 11, AMBER, true);
         live.addView(liveStatus);
         Button refresh = new Button(this);
         refresh.setText("CONSULTAR ESTADO REAL");
         live.addView(refresh);
         refresh.setOnClickListener(v -> {
             String base = serverUrl.getText().toString().trim().replaceAll("/+$", "");
-            if (!base.startsWith("https://")) {
-                liveStatus.setText("ENDPOINT HTTPS OBLIGATORIO");
+            String token = bearerToken.getText().toString().trim();
+            if (!base.startsWith("https://") || token.length() < 32) {
+                liveStatus.setText("SE REQUIERE HTTPS Y TOKEN VÁLIDO (32+ CARACTERES)");
                 liveStatus.setTextColor(AMBER);
                 return;
             }
@@ -186,6 +197,7 @@ public final class CoreActivity extends Activity {
                     conn.setConnectTimeout(8000);
                     conn.setReadTimeout(10000);
                     conn.setRequestProperty("Accept", "application/json");
+                    conn.setRequestProperty("Authorization", "Bearer " + token);
                     int code = conn.getResponseCode();
                     if (code < 200 || code >= 300) throw new IllegalStateException("HTTP " + code);
                     InputStream in = conn.getInputStream();
