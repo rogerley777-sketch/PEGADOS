@@ -72,6 +72,25 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(payload, {"status": "healthy"})
 
 
+    def test_authenticated_api_responses_include_security_headers(self):
+        connection = http.client.HTTPConnection(
+            "127.0.0.1", self.httpd.server_address[1], timeout=3
+        )
+        connection.request(
+            "GET", "/v1/core/events?limit=1",
+            headers={"Authorization": "Bearer " + server.READ_TOKEN}
+        )
+        response = connection.getresponse()
+        response.read()
+        try:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.getheader("Cache-Control"), "no-store")
+            self.assertEqual(response.getheader("X-Content-Type-Options"), "nosniff")
+            self.assertEqual(response.getheader("Referrer-Policy"), "no-referrer")
+            self.assertIn("application/json", response.getheader("Content-Type"))
+        finally:
+            connection.close()
+
     def test_health_failure_does_not_disclose_internal_details(self):
         from unittest.mock import patch
         with patch.object(server, "connect", side_effect=server.sqlite3.Error("private database path")):
