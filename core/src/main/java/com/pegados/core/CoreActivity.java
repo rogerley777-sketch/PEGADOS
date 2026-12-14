@@ -244,6 +244,9 @@ public final class CoreActivity extends Activity {
                 mainHandler.post(() -> {
                     status.setText(line);
                     status.setTextColor(activeCount == totalDomains ? CYAN : AMBER);
+                    if (platformHeadline != null) platformHeadline.setText("PEGADOS SERVER conectado · " + activeCount + " de " + totalDomains + " dominios activos");
+                    if (liveServerMetric != null) liveServerMetric.setText("01");
+                    if (alertMetric != null) alertMetric.setText(String.valueOf(degraded + offline));
                     domains.setText(detail);
                 });
             } catch (Exception error) {
@@ -251,6 +254,9 @@ public final class CoreActivity extends Activity {
                 mainHandler.post(() -> {
                     status.setText("SIN CONEXIÓN VERIFICADA · " + message);
                     status.setTextColor(AMBER);
+                    if (platformHeadline != null) platformHeadline.setText("Consola local · servidor propio sin conexión verificada");
+                    if (liveServerMetric != null) liveServerMetric.setText("00");
+                    if (alertMetric != null) alertMetric.setText("--");
                     domains.setText("Los estados no se inventan. Se mostrarán cuando el servidor propio responda.");
                 });
             } finally {
@@ -397,8 +403,8 @@ public final class CoreActivity extends Activity {
         space(root, 14);
         LinearLayout metrics = new LinearLayout(this);
         metric(metrics, "07", "DOMINIOS", CYAN);
-        metric(metrics, "00", "SERVIDORES LIVE", AMBER);
-        metric(metrics, "00", "ALERTAS", VIOLET);
+        liveServerMetric = metric(metrics, "00", "SERVIDORES LIVE", AMBER);
+        alertMetric = metric(metrics, "--", "ALERTAS", VIOLET);
         root.addView(metrics);
 
         space(root, 24);
