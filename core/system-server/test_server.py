@@ -218,6 +218,37 @@ class CoreApiTests(unittest.TestCase):
                 self.assertEqual(code, 400)
                 self.assertEqual(result["error"], "invalid_status_or_metadata")
 
+    def test_admin_post_rejects_duplicate_json_keys(self):
+        raw = b'{"status":"online","status":"offline","source":"duplicate-key-test"}'
+        req = urllib.request.Request(
+            self.base + "/v1/core/domains/01/status",
+            data=raw,
+            headers={
+                "Authorization": "Bearer " + server.ADMIN_TOKEN,
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            urllib.request.urlopen(req, timeout=3)
+            self.fail("Expected HTTP 400")
+        except urllib.error.HTTPError as error:
+            self.assertEqual(error.code, 400)
+            self.assertEqual(json.loads(error.read().decode("utf-8"))["error"], "invalid_json")
+        with server.connect() as db:
+            count = db.execute(
+                "SELECT COUNT(*) FROM events WHERE source='duplicate-key-test'"
+            ).fetchone()[0]
+        self.assertEqual(count, 0)
+
+    def test_admin_post_rejects_unexpected_json_fields(self):
+        code, payload = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+            {"status": "online", "source": "strict-fields", "operator": "forged"}
+        )
+        self.assertEqual(code, 400)
+        self.assertEqual(payload["error"], "unexpected_json_field")
+
     def test_admin_post_rejects_non_object_json(self):
         data = json.dumps(["not", "an", "object"]).encode("utf-8")
         req = urllib.request.Request(
