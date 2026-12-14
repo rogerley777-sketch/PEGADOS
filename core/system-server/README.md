@@ -81,3 +81,27 @@ Este procedimiento crea una identidad de servicio restringida, una base SQLite p
 ## Estado actual
 
 El código del servidor queda incorporado al sistema fuente de PEGADOS CORE. Todavía requiere desplegarse en un servidor bajo control de PEGADOS, configurar el secreto, TLS y almacenamiento persistente. Los chequeos locales de CORE ya están implementados; los adaptadores específicos de arquitectura completa, motor/clientes y despliegues siguen pendientes. Hasta entonces, la consola debe mostrar telemetría pendiente, no disponibilidad ficticia.
+
+## Protección de concurrencia del proceso
+
+- El servidor limita los hilos de atención por proceso mediante `PEGADOS_CORE_MAX_CONCURRENT_REQUESTS`.
+- Valor predeterminado: `64`; rango permitido: `1` a `512`. Si el valor está fuera del rango, el proceso no inicia.
+- Cuando todos los espacios están ocupados, las nuevas conexiones reciben `503 Service Unavailable` y `Retry-After: 1`; no se crean hilos ilimitados.
+- Esta cifra es un límite local por instancia, no una estimación de usuarios concurrentes de PEGADOS. La capacidad internacional exige múltiples instancias detrás de balanceador, base de datos de producción, colas, caché, CDN y pruebas de carga y recuperación.
+
+Configurar el límite en el entorno del servicio, por ejemplo:
+
+```sh
+PEGADOS_CORE_MAX_CONCURRENT_REQUESTS=64
+```
+
+## Pruebas automatizadas
+
+Desde este directorio:
+
+```sh
+python3 -m compileall -q .
+python3 -m unittest -v test_server
+```
+
+GitHub Actions ejecuta estas comprobaciones al cambiar el servidor o sus pruebas en la rama de desarrollo.
