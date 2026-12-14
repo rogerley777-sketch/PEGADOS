@@ -180,7 +180,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def authorized(self, admin_only=False):
-        supplied = self.headers.get("Authorization", "").encode()
+        authorization_values = self.headers.get_all("Authorization", [])
+        if len(authorization_values) != 1:
+            return False
+        supplied = authorization_values[0].encode()
         read_expected = ("Bearer " + READ_TOKEN).encode()
         admin_expected = ("Bearer " + ADMIN_TOKEN).encode()
         is_admin = hmac.compare_digest(supplied, admin_expected)
@@ -260,7 +263,15 @@ class Handler(BaseHTTPRequestHandler):
             content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
             if content_type != "application/json":
                 return self.send_json(415, {"error": "application_json_required"})
-            raw_length = self.headers.get("Content-Length")
+            # Reject ambiguous framing before reading any request body.
+            if self.headers.get_all("Transfer-Encoding", []):
+                self.close_connection = True
+                return self.send_json(400, {"error": "transfer_encoding_not_supported"})
+            content_lengths = self.headers.get_all("Content-Length", [])
+            if len(content_lengths) > 1:
+                self.close_connection = True
+                return self.send_json(400, {"error": "duplicate_content_length"})
+            raw_length = content_lengths[0] if content_lengths else None
             if raw_length is None:
                 return self.send_json(411, {"error": "content_length_required"})
             if not raw_length.isdigit():
