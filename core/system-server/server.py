@@ -121,10 +121,12 @@ class Handler(BaseHTTPRequestHandler):
             if length < 2 or length > 4096:
                 return self.send_json(413, {"error": "invalid_body_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(payload, dict):
+                return self.send_json(400, {"error": "json_object_required"})
             state = payload.get("status")
             source = str(payload.get("source", "")).strip()[:80]
             detail = str(payload.get("detail", "")).strip()[:500]
-            if state not in VALID_STATES or not source:
+            if not isinstance(state, str) or state not in VALID_STATES or not source:
                 return self.send_json(400, {"error": "invalid_status_or_source"})
             domain_id = match.group(1)
             with connect() as db:
