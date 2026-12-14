@@ -31,6 +31,10 @@ public final class PegadosIdentitySelfTest {
         require(claims.hasRole("OWNER") && claims.hasRole("CORE_READ"), "roles preserved");
         require(PegadosIdentity.verifyAccessToken(token + "x", signingKey) == null,
             "tampered token rejected");
+        String expiredToken = PegadosIdentity.issueAccessToken("owner", Set.of("OWNER"),
+            Instant.now().getEpochSecond() + 3601, signingKey);
+        require(PegadosIdentity.verifyAccessToken(expiredToken, signingKey) == null,
+            "token exceeding one-hour maximum rejected");
         byte[] wrongKey = new byte[32];
         require(PegadosIdentity.verifyAccessToken(token, wrongKey) == null,
             "wrong signing key rejected");
