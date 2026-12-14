@@ -32,6 +32,16 @@ MAX_EVENT_ROWS = 10000
 MAX_IDEMPOTENCY_ROWS = 10000
 REQUEST_SOCKET_TIMEOUT_SECONDS = 15
 
+def reject_duplicate_json_keys(pairs):
+    """Reject ambiguous JSON objects instead of silently accepting the last value."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate_json_key")
+        result[key] = value
+    return result
+
+
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=10)
@@ -237,9 +247,11 @@ class Handler(BaseHTTPRequestHandler):
             if length > 4096:
                 self.close_connection = True
                 return self.send_json(413, {"error": "body_too_large"})
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            payload = json.loads(self.rfile.read(length).decode("utf-8"), object_pairs_hook=reject_duplicate_json_keys)
             if not isinstance(payload, dict):
                 return self.send_json(400, {"error": "json_object_required"})
+            if set(payload) - {"status", "source", "detail"}:
+                return self.send_json(400, {"error": "unexpected_json_field"})
             state = payload.get("status")
             source_value = payload.get("source")
             detail_value = payload.get("detail", "")
