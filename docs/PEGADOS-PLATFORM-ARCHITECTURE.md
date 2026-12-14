@@ -93,7 +93,35 @@ Definir y probar:
 - Alertas de disco, memoria, CPU, errores, latencia y expiración de certificados.
 - Procedimiento de rollback de API y aplicaciones.
 
-## 7. Fases de ejecución y puertas de aceptación
+## 7. Escalabilidad internacional y concurrencia (requisito rector)
+
+PEGADOS se diseña desde el inicio para crecimiento internacional: miles de usuarios concurrentes como objetivo inicial de operación y capacidad de evolucionar hacia cientos de miles o millones de sesiones concurrentes mediante escalamiento horizontal. Esto es un objetivo de arquitectura, no una capacidad actualmente demostrada.
+
+### Reglas de arquitectura para escalar
+- **No depender de un único VPS:** los servidores de API deben poder replicarse detrás de un balanceador; los nodos deben ser reemplazables y no guardar estado de sesión local.
+- **Separar planos de carga:** API de producto, identidad, catálogo, reproducción/entrega multimedia, tareas asíncronas, datos y plano privado CORE/CONTROL deben tener límites de recursos y permisos independientes.
+- **No transportar vídeo por la API ni por CORE:** los medios se sirven desde almacenamiento de origen y CDN con distribución por regiones, formatos adaptativos y URLs/tokens de acceso de duración limitada.
+- **Datos con estrategia explícita:** base de datos administrada por PEGADOS, pool de conexiones, índices, caché, réplicas de lectura y particionamiento cuando las métricas lo justifiquen. No usar SQLite como base de datos de producción para millones de usuarios.
+- **Trabajo asíncrono:** colas para notificaciones, procesamiento multimedia, analítica y tareas que no requieran respuesta inmediata; reintentos idempotentes y cola de fallos.
+- **Resiliencia:** timeouts, límites de concurrencia, circuit breakers, backpressure, rate limits por usuario/IP/cliente y protección contra abuso.
+- **Distribución global:** CDN y puntos de presencia regionales; APIs desplegables en más de una región cuando haya demanda y diseño de consistencia/replicación definido.
+- **Observabilidad obligatoria:** métricas RED (tasa, errores, duración), uso de recursos, saturación, trazas distribuidas, logs estructurados y alertas accionables.
+- **CORE y CONTROL privados:** no deben competir con el tráfico público ni compartir credenciales, cuotas o rutas públicas de administración.
+
+### Capacidad: medir, no prometer
+Antes de declarar una cifra de concurrencia se debe definir el perfil de carga: sesiones activas, solicitudes por segundo por usuario, mezcla de lectura/escritura, bitrate medio y máximo, regiones, picos de inicio simultáneo, duración de sesiones y objetivos de latencia. La capacidad se valida con pruebas de carga y estrés, pruebas de larga duración, fallos parciales y medición de costos.
+
+Puertas mínimas antes de cada aumento de escala:
+1. Pruebas reproducibles de carga con datos representativos y límites documentados.
+2. Sin pérdida ni corrupción de datos; autorización y aislamiento entre usuarios verificados.
+3. Latencia p95/p99, tasa de error, throughput y saturación dentro de objetivos acordados.
+4. Escalamiento horizontal probado y recuperación ante caída de un nodo.
+5. Pruebas de CDN y entrega de vídeo separadas de la carga de API.
+6. Costos por mil usuarios concurrentes y por hora de reproducción medidos antes de ampliar regiones.
+
+**Estado actual:** el código disponible es una base inicial privada; no existe evidencia de pruebas de miles o millones de usuarios, clúster, balanceador, CDN global ni despliegue multirregional. El VPS piloto solo sirve para validar la primera etapa y nunca debe anunciarse como infraestructura capaz de soportar escala internacional.
+
+## 8. Fases de ejecución y puertas de aceptación
 
 ### Fase A — Base verificable
 Inventario del repositorio, contratos API, modelo de amenazas, configuración por entorno, pruebas automáticas y documentación de despliegue. No comprar infraestructura todavía.
@@ -116,7 +144,7 @@ Pruebas en dispositivos reales, accesibilidad, rendimiento, seguridad, firma ofi
 ### Fase G — Operación y crecimiento
 SLO/alertas, respuesta a incidentes, capacidad, costos y escalamiento basado en métricas reales.
 
-## 8. Estado comprobado en el repositorio al redactar
+## 9. Estado comprobado en el repositorio al redactar
 
 **Implementado en código:** API inicial de CORE, almacenamiento SQLite local, separación de token de lectura y token administrativo, endpoints de salud/resumen/eventos/actualización de dominios, pruebas automatizadas, utilidad de backup y archivos de contenedor.
 
@@ -124,6 +152,6 @@ SLO/alertas, respuesta a incidentes, capacidad, costos y escalamiento basado en 
 
 La consola solo debe mostrar como `online` los chequeos realmente ejecutados. El éxito de una compilación no equivale a un servicio desplegado ni a una plataforma lista para usuarios.
 
-## 9. Regla de cambios
+## 10. Regla de cambios
 
 Todo cambio debe identificar alcance, archivos afectados, migraciones, riesgos, pruebas, impacto en versiones y método de reversión. Proteger builds y recursos oficiales. No modificar producción ni contratar servicios sin aprobación expresa del propietario.
