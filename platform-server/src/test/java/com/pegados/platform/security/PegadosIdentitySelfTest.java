@@ -15,7 +15,7 @@ public final class PegadosIdentitySelfTest {
         require(!PegadosIdentity.verifyPassword(new char[1025], encoded),
             "oversized password rejected before expensive derivation");
         boolean invalidSubjectRejected = false;
-        try { PegadosIdentity.issueAccessToken("owner\\nADMIN", Set.of("OWNER"),
+        try { PegadosIdentity.issueAccessToken("owner\nADMIN", Set.of("OWNER"),
             Instant.now().getEpochSecond() + 60, new byte[32]); }
         catch (IllegalArgumentException expected) { invalidSubjectRejected = true; }
         require(invalidSubjectRejected, "subject cannot inject token payload fields");
@@ -31,10 +31,14 @@ public final class PegadosIdentitySelfTest {
         require(claims.hasRole("OWNER") && claims.hasRole("CORE_READ"), "roles preserved");
         require(PegadosIdentity.verifyAccessToken(token + "x", signingKey) == null,
             "tampered token rejected");
-        String expiredToken = PegadosIdentity.issueAccessToken("owner", Set.of("OWNER"),
-            Instant.now().getEpochSecond() + 3601, signingKey);
-        require(PegadosIdentity.verifyAccessToken(expiredToken, signingKey) == null,
-            "token exceeding one-hour maximum rejected");
+        boolean excessiveLifetimeRejected = false;
+        try {
+            PegadosIdentity.issueAccessToken("owner", Set.of("OWNER"),
+                Instant.now().getEpochSecond() + 3601, signingKey);
+        } catch (IllegalArgumentException expected) {
+            excessiveLifetimeRejected = true;
+        }
+        require(excessiveLifetimeRejected, "token issuance beyond one-hour maximum rejected");
         byte[] wrongKey = new byte[32];
         require(PegadosIdentity.verifyAccessToken(token, wrongKey) == null,
             "wrong signing key rejected");
