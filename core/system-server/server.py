@@ -55,6 +55,12 @@ def initialize():
             state TEXT NOT NULL, source TEXT NOT NULL, detail TEXT NOT NULL,
             created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
         )""")
+        # Additive migration: preserve existing event history on pilot databases.
+        event_columns = {row["name"] for row in db.execute("PRAGMA table_info(events)")}
+        if "previous_state" not in event_columns:
+            db.execute("ALTER TABLE events ADD COLUMN previous_state TEXT")
+        if "actor_type" not in event_columns:
+            db.execute("ALTER TABLE events ADD COLUMN actor_type TEXT")
         db.execute("CREATE INDEX IF NOT EXISTS idx_events_id_desc ON events(id DESC)")
         for item in DOMAINS:
             db.execute("INSERT OR IGNORE INTO domains(id,name,description) VALUES(?,?,?)", item)
@@ -187,7 +193,7 @@ class Handler(BaseHTTPRequestHandler):
                 except ValueError:
                     return self.send_json(400, {"error": "invalid_limit"})
                 events = db.execute(
-                    "SELECT id,domain_id,state,source,detail,created_at FROM events ORDER BY id DESC LIMIT ?",
+                    "SELECT id,domain_id,previous_state,state,actor_type,source,detail,created_at FROM events ORDER BY id DESC LIMIT ?",
                     (limit,)
                 ).fetchall()
                 return self.send_json(200, {"events": [dict(row) for row in events]})
@@ -244,13 +250,18 @@ class Handler(BaseHTTPRequestHandler):
             detail = detail_value.strip()
             domain_id = match.group(1)
             with connect() as db:
-                exists = db.execute("SELECT 1 FROM domains WHERE id=?", (domain_id,)).fetchone()
-                if not exists:
+                current = db.execute("SELECT status FROM domains WHERE id=?", (domain_id,)).fetchone()
+                if not current:
                     return self.send_json(404, {"error": "unknown_domain"})
+                previous_state = current["status"]
                 db.execute("UPDATE domains SET status=?,source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?",
                            (state, source, detail, domain_id))
-                db.execute("INSERT INTO events(domain_id,state,source,detail) VALUES(?,?,?,?)",
-                           (domain_id, state, source, detail))
+                # The current shared admin credential identifies the CONTROL
+                # service, not an individual human operator.
+                db.execute(
+                    "INSERT INTO events(domain_id,previous_state,state,actor_type,source,detail) VALUES(?,?,?,?,?,?)",
+                    (domain_id, previous_state, state, "control-admin-credential", source, detail)
+                )
                 # Bound local pilot storage; keep the newest audit events.
                 db.execute(
                     "DELETE FROM events WHERE id NOT IN (SELECT id FROM events ORDER BY id DESC LIMIT ?)",
