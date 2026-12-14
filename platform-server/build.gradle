@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.pegados'
-version = '0.1.1'
+version = '0.1.2'
 
 java {
     toolchain {
@@ -23,8 +23,14 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.register('verifyLocalStore', JavaExec) {
     group = 'verification'
-    description = 'Runs PEGADOS local persistence checks without external test libraries.'
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.pegados.platform.store.PegadosLocalStoreSelfTest'
+}
+
+tasks.register('verifyIdentity', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.pegados.platform.security.PegadosIdentitySelfTest'
 }
