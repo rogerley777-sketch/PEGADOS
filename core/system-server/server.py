@@ -159,9 +159,20 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized(admin_only=True):
             return self.send_json(401, {"error": "unauthorized"})
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if length < 2 or length > 4096:
-                return self.send_json(413, {"error": "invalid_body_size"})
+            content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            if content_type != "application/json":
+                return self.send_json(415, {"error": "application_json_required"})
+            raw_length = self.headers.get("Content-Length")
+            if raw_length is None:
+                return self.send_json(411, {"error": "content_length_required"})
+            if not raw_length.isdigit():
+                return self.send_json(400, {"error": "invalid_content_length"})
+            length = int(raw_length)
+            if length < 2:
+                return self.send_json(400, {"error": "empty_body"})
+            if length > 4096:
+                self.close_connection = True
+                return self.send_json(413, {"error": "body_too_large"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(payload, dict):
                 return self.send_json(400, {"error": "json_object_required"})
