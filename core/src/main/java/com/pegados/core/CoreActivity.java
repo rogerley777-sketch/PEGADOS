@@ -380,7 +380,6 @@ public final class CoreActivity extends Activity {
         endpointInput.setTextColor(WHITE);
         endpointInput.setHintTextColor(MUTED);
         endpointInput.setHint("https://core.tu-dominio-pegados");
-        endpointInput.setHint("https://servidor-propio-pegados");
         endpointInput.setInputType( android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         endpointInput.setPadding(12, 9, 12, 9);
         endpointInput.setBackground(shape(PANEL_ALT, Color.rgb(57, 67, 94), 12));
@@ -487,8 +486,8 @@ public final class CoreActivity extends Activity {
         footer.addView(label("ROLES DEL ECOSISTEMA", 10, CYAN, true));
         space(footer, 7);
         footer.addView(label("CORE  ·  supervisión tecnológica global", 12, WHITE, true));
-        footer.addView(label("CONTROL  ·  operación de ENTRETENIMIENTO", 12, MUTED, false));
-        footer.addView(label("ENTRENAMIENTO  ·  pruebas y validación", 12, MUTED, false));
+        footer.addView(label("CONTROL  ·  administración privada del fundador", 12, MUTED, false));
+        footer.addView(label("ENTERTAINMENT  ·  experiencia pública", 12, MUTED, false));
         space(footer, 10);
         footer.addView(label("BUILD 0.2.5  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
         root.addView(footer);
