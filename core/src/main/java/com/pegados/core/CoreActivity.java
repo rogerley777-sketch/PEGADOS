@@ -15,6 +15,7 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.net.URL;
+import java.net.URI;
 import java.net.HttpURLConnection;
 import javax.net.ssl.HttpsURLConnection;
 import java.io.ByteArrayOutputStream;
@@ -144,6 +145,25 @@ public final class CoreActivity extends Activity {
         return valueView;
     }
 
+    private boolean isValidServerEndpoint(String endpoint) {
+        if (endpoint == null || endpoint.length() > 2048 || !endpoint.equals(endpoint.trim())) return false;
+        try {
+            URI uri = new URI(endpoint);
+            String scheme = uri.getScheme();
+            int port = uri.getPort();
+            return scheme != null
+                && "https".equalsIgnoreCase(scheme)
+                && uri.getHost() != null
+                && !uri.getHost().isEmpty()
+                && uri.getUserInfo() == null
+                && uri.getQuery() == null
+                && uri.getFragment() == null
+                && (port == -1 || (port >= 1 && port <= 65535));
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
     private SecretKey privateConfigKey() throws Exception {
         KeyStore store = KeyStore.getInstance("AndroidKeyStore");
         store.load(null);
@@ -231,7 +251,7 @@ public final class CoreActivity extends Activity {
                 String[] config = loadPrivateConfig();
                 if (config == null) throw new IllegalStateException("Configura primero el servidor privado PEGADOS.");
                 String endpoint = config[0].replaceAll("/+$", "");
-                if (!endpoint.startsWith("https://")) throw new IllegalStateException("El servidor debe usar HTTPS.");
+                if (!isValidServerEndpoint(endpoint)) throw new IllegalStateException("La URL del servidor no es válida. Usa HTTPS y un dominio válido, sin usuario, contraseña, consulta ni fragmento.");
                 URL url = new URL(endpoint + "/v1/core/overview");
                 connection = (HttpsURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
@@ -444,8 +464,8 @@ public final class CoreActivity extends Activity {
         saveServer.setOnClickListener(view -> {
             String endpoint = endpointInput.getText().toString().trim();
             String token = tokenInput.getText().toString().trim();
-            if (!endpoint.startsWith("https://") || token.length() < 40) {
-                Toast.makeText(this, "Ingresa la URL HTTPS y el token privado del servidor PEGADOS.", Toast.LENGTH_LONG).show();
+            if (!isValidServerEndpoint(endpoint) || token.length() < 40) {
+                Toast.makeText(this, "Ingresa una URL HTTPS válida y el token privado del servidor PEGADOS.", Toast.LENGTH_LONG).show();
                 return;
             }
             try {
