@@ -253,6 +253,28 @@ class CoreApiTests(unittest.TestCase):
             ).fetchone()[0]
         self.assertEqual(count, 1)
 
+    def test_concurrent_admin_retries_create_only_one_audit_event(self):
+        from concurrent.futures import ThreadPoolExecutor
+        key = "concurrent-retry-request-0001"
+        payload = {"status": "online", "source": "concurrent-idempotency-test", "detail": "same logical action"}
+        headers = {"Idempotency-Key": key}
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [
+                pool.submit(
+                    self.request, "/v1/core/domains/01/status",
+                    server.ADMIN_TOKEN, "POST", payload, headers
+                )
+                for _ in range(2)
+            ]
+            results = [future.result(timeout=5) for future in futures]
+        self.assertEqual(results[0], (200, {"updated": True, "domain": "01", "status": "online"}))
+        self.assertEqual(results[1], results[0])
+        with server.connect() as db:
+            count = db.execute(
+                "SELECT COUNT(*) FROM events WHERE source='concurrent-idempotency-test'"
+            ).fetchone()[0]
+        self.assertEqual(count, 1)
+
     def test_admin_idempotency_key_cannot_be_reused_for_different_payload(self):
         key = "retry-safe-request-0002"
         headers = {"Idempotency-Key": key}
