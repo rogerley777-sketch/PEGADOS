@@ -50,6 +50,7 @@ public final class CoreActivity extends Activity {
     private TextView platformHeadline;
     private TextView liveServerMetric;
     private TextView alertMetric;
+    private TextView eventHistoryView;
     private static final int BG = Color.rgb(7, 9, 18);
     private static final int PANEL = Color.rgb(18, 22, 38);
     private static final int PANEL_ALT = Color.rgb(23, 28, 47);
@@ -183,6 +184,42 @@ public final class CoreActivity extends Activity {
         return values;
     }
 
+    private void refreshEventHistory(String endpoint, String token, TextView target) {
+        networkExecutor.execute(() -> {
+            HttpsURLConnection connection = null;
+            try {
+                URL url = new URL(endpoint.replaceAll("/+$", "") + "/v1/core/events?limit=5");
+                connection = (HttpsURLConnection) url.openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(8000);
+                connection.setReadTimeout(10000);
+                connection.setRequestProperty("Authorization", "Bearer " + token);
+                int code = connection.getResponseCode();
+                if (code != 200) throw new IllegalStateException("HTTP " + code);
+                ByteArrayOutputStream output = new ByteArrayOutputStream();
+                try (InputStream input = connection.getInputStream()) {
+                    byte[] buffer = new byte[2048];
+                    int read;
+                    while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
+                }
+                JSONArray events = new JSONObject(output.toString("UTF-8")).getJSONArray("events");
+                StringBuilder lines = new StringBuilder();
+                for (int i = 0; i < events.length(); i++) {
+                    JSONObject event = events.getJSONObject(i);
+                    lines.append("DOMINIO ").append(event.optString("domain_id"))
+                        .append(" · ").append(event.optString("state").toUpperCase(java.util.Locale.ROOT))
+                        .append("\n").append(event.optString("detail")).append("\n");
+                }
+                final String result = events.length() == 0 ? "Sin alertas registradas todavía." : lines.toString();
+                mainHandler.post(() -> target.setText(result));
+            } catch (Exception error) {
+                mainHandler.post(() -> target.setText("Historial de eventos pendiente de consulta."));
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        });
+    }
+
     private void refreshOwnServer(final TextView status, final TextView domains) {
         networkExecutor.execute(() -> {
             HttpsURLConnection connection = null;
@@ -242,6 +279,7 @@ public final class CoreActivity extends Activity {
                 final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
                 final String detail = summary.toString();
+                refreshEventHistory(endpoint, config[1], eventHistoryView);
                 mainHandler.post(() -> {
                     status.setText(line);
                     status.setTextColor(activeCount == totalDomains ? CYAN : AMBER);
@@ -363,6 +401,11 @@ public final class CoreActivity extends Activity {
         space(ownServer, 6);
         TextView domainStatus = label("Los siete dominios aparecerán aquí cuando PEGADOS SERVER esté desplegado y autenticado.", 11, MUTED, false);
         ownServer.addView(domainStatus);
+        space(ownServer, 8);
+        ownServer.addView(label("ÚLTIMOS EVENTOS REGISTRADOS", 10, CYAN, true));
+        space(ownServer, 4);
+        eventHistoryView = label("Historial de eventos pendiente de consulta.", 11, MUTED, false);
+        ownServer.addView(eventHistoryView);
         space(ownServer, 9);
         Button saveServer = new Button(this);
         saveServer.setText("GUARDAR Y CONSULTAR SERVIDOR PROPIO");
