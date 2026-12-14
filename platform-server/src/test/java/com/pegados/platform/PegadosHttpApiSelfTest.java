@@ -32,6 +32,8 @@ public final class PegadosHttpApiSelfTest {
 
             HttpResponse<String> deniedSupervision = send(client, port, "GET", "/v1/system/supervision");
             require(deniedSupervision.statusCode() == 401, "supervision rejects requests without bearer token");
+            HttpResponse<String> wrongToken = send(client, port, "GET", "/v1/system/supervision", "wrong-token");
+            require(wrongToken.statusCode() == 401, "supervision rejects an incorrect bearer token");
             HttpResponse<String> supervision = send(client, port, "GET", "/v1/system/supervision", readToken);
             require(supervision.statusCode() == 200, "supervision accepts configured read token");
             require(supervision.body().contains("\"process_local_evidence\""), "supervision declares evidence scope");
