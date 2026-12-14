@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout rama aislada
         uses: actions/checkout@v4
+      - name: Verificar servidor propio PEGADOS CORE
+        run: |
+          python3 -m py_compile core/system-server/server.py
+          python3 -m unittest discover -s core/system-server -p 'test_*.py' -v
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
