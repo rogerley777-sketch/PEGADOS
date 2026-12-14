@@ -56,13 +56,11 @@ jobs:
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.control"
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
-      - name: Publicar artefacto privado de prueba firmado
-        uses: actions/upload-artifact@v4
-        with:
-          name: PEGADOS-CONTROL-0.1.0-RELEASE-FIRMADA
-          path: control/build/outputs/apk/release/control-release.apk
-          if-no-files-found: error
-          retention-days: 3
+      # El repositorio es público: no publicar el APK CONTROL como artefacto descargable.
+      # La salida solo se verifica en el runner y se elimina al terminar.
+      - name: Eliminar APK de CONTROL del runner
+        if: always()
+        run: rm -f control/build/outputs/apk/release/control-release.apk
       - name: Eliminar keystore temporal
         if: always()
         run: rm -f "$RUNNER_TEMP/pegados-control-release.jks"
