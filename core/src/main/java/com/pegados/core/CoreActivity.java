@@ -8,6 +8,13 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.EditText;
+import android.widget.Button;
+import org.json.JSONObject;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -142,6 +149,67 @@ public final class CoreActivity extends Activity {
         space(hero, 5);
         hero.addView(label("No se inventan métricas. CORE mostrará salud real cuando los servicios de lectura estén conectados y autenticados.", 12, MUTED, false));
         root.addView(hero);
+
+        space(root, 12);
+        LinearLayout live = column();
+        live.setPadding(15, 14, 15, 14);
+        live.setBackground(shape(PANEL_ALT, Color.rgb(55, 62, 92), 18));
+        live.addView(label("FUENTE DE SUPERVISIÓN HTTPS", 10, CYAN, true));
+        EditText serverUrl = new EditText(this);
+        serverUrl.setSingleLine(true);
+        serverUrl.setTextSize(12);
+        serverUrl.setTextColor(WHITE);
+        serverUrl.setHintTextColor(MUTED);
+        serverUrl.setHint("https://tu-servidor-pegados");
+        serverUrl.setBackground(shape(PANEL, Color.rgb(55, 62, 92), 12));
+        serverUrl.setPadding(12, 8, 12, 8);
+        live.addView(serverUrl);
+        TextView liveStatus = label("SIN CONEXIÓN VERIFICADA · Configura el endpoint HTTPS.", 11, AMBER, true);
+        live.addView(liveStatus);
+        Button refresh = new Button(this);
+        refresh.setText("CONSULTAR ESTADO REAL");
+        live.addView(refresh);
+        refresh.setOnClickListener(v -> {
+            String base = serverUrl.getText().toString().trim().replaceAll("/+$", "");
+            if (!base.startsWith("https://")) {
+                liveStatus.setText("ENDPOINT HTTPS OBLIGATORIO");
+                liveStatus.setTextColor(AMBER);
+                return;
+            }
+            refresh.setEnabled(false);
+            liveStatus.setText("CONSULTANDO SERVIDOR...");
+            new Thread(() -> {
+                HttpURLConnection conn = null;
+                try {
+                    conn = (HttpURLConnection) new URL(base + "/v1/system/supervision").openConnection();
+                    conn.setRequestMethod("GET");
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(10000);
+                    conn.setRequestProperty("Accept", "application/json");
+                    int code = conn.getResponseCode();
+                    if (code < 200 || code >= 300) throw new IllegalStateException("HTTP " + code);
+                    InputStream in = conn.getInputStream();
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    byte[] buffer = new byte[2048];
+                    int count;
+                    while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+                    in.close();
+                    JSONObject data = new JSONObject(out.toString("UTF-8"));
+                    JSONObject process = data.optJSONObject("process");
+                    String result = "SERVIDOR RESPONDE · " + data.optString("platform", "PEGADOS")
+                        + "\\nModo: " + data.optString("supervisionMode", "no indicado")
+                        + "\\nProceso: " + (process == null ? "sin evidencia" : process.optString("status", "unknown"))
+                        + "\\nDominios informados: " + (data.optJSONArray("domains") == null ? 0 : data.optJSONArray("domains").length());
+                    runOnUiThread(() -> { liveStatus.setText(result); liveStatus.setTextColor(CYAN); });
+                } catch (Exception ex) {
+                    runOnUiThread(() -> { liveStatus.setText("NO VERIFICADO · " + ex.getClass().getSimpleName()); liveStatus.setTextColor(AMBER); });
+                } finally {
+                    if (conn != null) conn.disconnect();
+                    runOnUiThread(() -> refresh.setEnabled(true));
+                }
+            }).start();
+        });
+        root.addView(live);
 
         space(root, 14);
         LinearLayout metrics = new LinearLayout(this);
