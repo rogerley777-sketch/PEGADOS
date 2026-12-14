@@ -58,3 +58,7 @@ core/
 ```
 
 GitHub se conserva como repositorio de código y herramienta temporal de compilación. No es una dependencia de ejecución de PEGADOS.
+
+## Documento rector
+
+La arquitectura objetivo, límites entre módulos, requisitos de seguridad, fases de ejecución y estado real de implementación están definidos en [docs/PEGADOS-PLATFORM-ARCHITECTURE.md](docs/PEGADOS-PLATFORM-ARCHITECTURE.md). Ese documento distingue expresamente código implementado de infraestructura y funciones todavía pendientes; una compilación correcta no significa que producción esté desplegada.
