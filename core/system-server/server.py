@@ -166,10 +166,8 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute("SELECT 1").fetchone()
                 return self.send_json(200, {"status": "healthy"})
             except sqlite3.Error:
-                return self.send_json(503, {
-                    "system": "PEGADOS CORE", "status": "degraded",
-                    "storage": "unavailable"
-                })
+                # Keep the public probe intentionally non-descriptive.
+                return self.send_json(503, {"status": "unhealthy"})
         if path not in ("/v1/core/overview", "/v1/core/events"):
             return self.send_json(404, {"error": "not_found"})
         if not self.authorized():
