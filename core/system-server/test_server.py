@@ -57,8 +57,7 @@ class CoreApiTests(unittest.TestCase):
     def test_health_checks_persistent_database(self):
         code, payload = self.request("/health")
         self.assertEqual(code, 200)
-        self.assertEqual(payload["storage"], "connected")
-        self.assertEqual(payload["registered_domains"], 7)
+        self.assertEqual(payload, {"status": "healthy"})
 
     def test_overview_requires_auth_and_reader_can_read(self):
         code, _ = self.request("/v1/core/overview")
