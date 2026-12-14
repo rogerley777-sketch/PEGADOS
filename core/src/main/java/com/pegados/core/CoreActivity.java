@@ -141,7 +141,7 @@ public final class CoreActivity extends Activity {
     private void savePrivateConfig(String endpoint, String token) throws Exception {
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE, privateConfigKey());
-        byte[] encrypted = cipher.doFinal((endpoint + "\\n" + token).getBytes(StandardCharsets.UTF_8));
+        byte[] encrypted = cipher.doFinal((endpoint + "\n" + token).getBytes(StandardCharsets.UTF_8));
         byte[] iv = cipher.getIV();
         byte[] packed = new byte[iv.length + encrypted.length];
         System.arraycopy(iv, 0, packed, 0, iv.length);
@@ -161,7 +161,7 @@ public final class CoreActivity extends Activity {
         System.arraycopy(packed, 12, encrypted, 0, encrypted.length);
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.DECRYPT_MODE, privateConfigKey(), new GCMParameterSpec(128, iv));
-        String[] values = new String(cipher.doFinal(encrypted), StandardCharsets.UTF_8).split("\\n", 2);
+        String[] values = new String(cipher.doFinal(encrypted), StandardCharsets.UTF_8).split("\n", 2);
         if (values.length != 2) throw new IllegalStateException("Configuración privada inválida");
         return values;
     }
@@ -202,9 +202,11 @@ public final class CoreActivity extends Activity {
                     else pending++;
                     summary.append(item.optString("id")).append("  ")
                         .append(item.optString("name")).append("  ·  ")
-                        .append(state.toUpperCase(java.util.Locale.ROOT)).append("\\n");
+                        .append(state.toUpperCase(java.util.Locale.ROOT)).append("\n");
                 }
-                final int activeCount = online;\n                final int totalDomains = list.length();\n                final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
+                final int activeCount = online;
+                final int totalDomains = list.length();
+                final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
                 final String detail = summary.toString();
                 mainHandler.post(() -> {
