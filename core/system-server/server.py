@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""PEGADOS CORE private control API. Python standard library only."""
+import hmac
+import json
+import os
+import re
+import sqlite3
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+DB_PATH = Path(os.environ.get("PEGADOS_CORE_DB", str(ROOT / "data" / "core.db")))
+TOKEN = os.environ.get("PEGADOS_CORE_TOKEN", "")
+BIND = os.environ.get("PEGADOS_CORE_BIND", "127.0.0.1")
+PORT = int(os.environ.get("PEGADOS_CORE_PORT", "8787"))
+DOMAINS = [
+    ("01", "Arquitectura y servicios", "Módulos, dependencias, contratos, servicios y APIs internas."),
+    ("02", "Infraestructura y red", "Servidores, disponibilidad, latencia, almacenamiento y respaldos."),
+    ("03", "Datos y persistencia", "Bases de datos, integridad, migraciones y continuidad de datos."),
+    ("04", "Seguridad e identidad", "Autenticación, permisos, sesiones, auditoría y protección de secretos."),
+    ("05", "Motor y clientes", "Reproductor, aplicaciones Android, web, TV e integraciones."),
+    ("06", "Versiones y despliegues", "Compilaciones, releases, compatibilidad, cambios y reversión."),
+    ("07", "Observabilidad", "Métricas, registros, trazas, alertas e incidentes tecnológicos."),
+]
+VALID_STATES = {"pending", "online", "degraded", "offline"}
+
+def connect():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=10)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def initialize():
+    if len(TOKEN) < 40:
+        raise SystemExit("PEGADOS_CORE_TOKEN must be set to a random secret of at least 40 characters.")
+    with connect() as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS domains (
+            id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending', source TEXT NOT NULL DEFAULT 'not-configured',
+            detail TEXT NOT NULL DEFAULT 'Fuente propia pendiente de conectar', checked_at TEXT
+        )""")
+        db.execute("""CREATE TABLE IF NOT EXISTS events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, domain_id TEXT NOT NULL,
+            state TEXT NOT NULL, source TEXT NOT NULL, detail TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+        )""")
+        for item in DOMAINS:
+            db.execute("INSERT OR IGNORE INTO domains(id,name,description) VALUES(?,?,?)", item)
+        db.commit()
+    try:
+        os.chmod(DB_PATH, 0o600)
+    except OSError:
+        pass
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "PEGADOS-CORE"
+    sys_version = ""
+
+    def log_message(self, fmt, *args):
+        # Never log request headers or authorization tokens.
+        return
+
+    def send_json(self, code, payload):
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def authorized(self):
+        supplied = self.headers.get("Authorization", "")
+        expected = "Bearer " + TOKEN
+        return hmac.compare_digest(supplied.encode(), expected.encode())
+
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path == "/health":
+            return self.send_json(200, {"system": "PEGADOS CORE", "status": "healthy"})
+        if path != "/v1/core/overview":
+            return self.send_json(404, {"error": "not_found"})
+        if not self.authorized():
+            return self.send_json(401, {"error": "unauthorized"})
+        with connect() as db:
+            rows = db.execute("SELECT id,name,description,status,source,detail,checked_at FROM domains ORDER BY id").fetchall()
+        domains = [dict(row) for row in rows]
+        counts = {state: sum(1 for item in domains if item["status"] == state) for state in VALID_STATES}
+        return self.send_json(200, {
+            "system": "PEGADOS CORE", "mode": "read-only-overview",
+            "domains": domains, "summary": counts
+        })
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        match = re.fullmatch(r"/v1/core/domains/(0[1-7])/status", path)
+        if not match:
+            return self.send_json(404, {"error": "not_found"})
+        if not self.authorized():
+            return self.send_json(401, {"error": "unauthorized"})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 2 or length > 4096:
+                return self.send_json(413, {"error": "invalid_body_size"})
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            state = payload.get("status")
+            source = str(payload.get("source", "")).strip()[:80]
+            detail = str(payload.get("detail", "")).strip()[:500]
+            if state not in VALID_STATES or not source:
+                return self.send_json(400, {"error": "invalid_status_or_source"})
+            domain_id = match.group(1)
+            with connect() as db:
+                exists = db.execute("SELECT 1 FROM domains WHERE id=?", (domain_id,)).fetchone()
+                if not exists:
+                    return self.send_json(404, {"error": "unknown_domain"})
+                db.execute("UPDATE domains SET status=?,source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?",
+                           (state, source, detail, domain_id))
+                db.execute("INSERT INTO events(domain_id,state,source,detail) VALUES(?,?,?,?)",
+                           (domain_id, state, source, detail))
+                db.commit()
+            return self.send_json(200, {"updated": True, "domain": domain_id, "status": state})
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+            return self.send_json(400, {"error": "invalid_json"})
+
+def main():
+    initialize()
+    httpd = ThreadingHTTPServer((BIND, PORT), Handler)
+    httpd.daemon_threads = True
+    print("PEGADOS CORE private API listening on %s:%s" % (BIND, PORT), flush=True)
+    httpd.serve_forever()
+
+if __name__ == "__main__":
+    main()
