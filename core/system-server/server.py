@@ -7,7 +7,8 @@ import re
 import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
+import shutil
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("PEGADOS_CORE_DB", str(ROOT / "data" / "core.db")))
@@ -54,6 +55,35 @@ def initialize():
     except OSError:
         pass
 
+def refresh_core_checks(db):
+    """Refresh only checks the CORE host can prove locally; leave other domains pending."""
+    disk = shutil.disk_usage(DB_PATH.parent)
+    free_gb = disk.free / (1024 ** 3)
+    db.execute(
+        "UPDATE domains SET status='degraded',source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id='02'",
+        ("PEGADOS CORE host", "Almacenamiento local verificado: %.2f GB libres. Red externa, nodos adicionales y backups remotos aún no instrumentados." % free_gb)
+    )
+
+    integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
+    db_state = "online" if integrity == "ok" else "degraded"
+    db.execute(
+        "UPDATE domains SET status=?,source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id='03'",
+        (db_state, "SQLite integrity_check", "Integridad de la base local: " + str(integrity))
+    )
+
+    auth_ok = len(READ_TOKEN) >= 40 and len(ADMIN_TOKEN) >= 40 and not hmac.compare_digest(READ_TOKEN, ADMIN_TOKEN)
+    auth_state = "online" if auth_ok else "degraded"
+    db.execute(
+        "UPDATE domains SET status=?,source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id='04'",
+        (auth_state, "PEGADOS CORE authentication", "Credenciales CORE de solo lectura y CONTROL administrativo separadas." if auth_ok else "Separación de credenciales no verificada.")
+    )
+
+    event_count = db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+    db.execute(
+        "UPDATE domains SET status='online',source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id='07'",
+        ("PEGADOS CORE event store", "Registro persistente de eventos disponible; %d eventos almacenados." % event_count)
+    )
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "PEGADOS-CORE"
     sys_version = ""
@@ -96,11 +126,24 @@ class Handler(BaseHTTPRequestHandler):
                     "system": "PEGADOS CORE", "status": "degraded",
                     "storage": "unavailable"
                 })
-        if path != "/v1/core/overview":
+        if path not in ("/v1/core/overview", "/v1/core/events"):
             return self.send_json(404, {"error": "not_found"})
         if not self.authorized():
             return self.send_json(401, {"error": "unauthorized"})
         with connect() as db:
+            if path == "/v1/core/events":
+                query = parse_qs(urlparse(self.path).query)
+                try:
+                    limit = min(100, max(1, int(query.get("limit", ["50"])[0])))
+                except ValueError:
+                    return self.send_json(400, {"error": "invalid_limit"})
+                events = db.execute(
+                    "SELECT id,domain_id,state,source,detail,created_at FROM events ORDER BY id DESC LIMIT ?",
+                    (limit,)
+                ).fetchall()
+                return self.send_json(200, {"events": [dict(row) for row in events]})
+            refresh_core_checks(db)
+            db.commit()
             rows = db.execute("SELECT id,name,description,status,source,detail,checked_at FROM domains ORDER BY id").fetchall()
         domains = [dict(row) for row in rows]
         counts = {state: sum(1 for item in domains if item["status"] == state) for state in VALID_STATES}
