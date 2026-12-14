@@ -11,6 +11,7 @@ services:
       PEGADOS_CORE_BIND: 0.0.0.0
       PEGADOS_CORE_PORT: 8787
       PEGADOS_CORE_DB: /data/core.db
+      PEGADOS_CORE_BACKUP_DIR: /data/backups
     ports:
       - "127.0.0.1:8787:8787"
     volumes:
