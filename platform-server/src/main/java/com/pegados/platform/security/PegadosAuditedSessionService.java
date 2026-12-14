@@ -5,10 +5,9 @@ import java.util.Set;
 
 /**
  * Routes session lifecycle operations through the PEGADOS audit journal.
- * Tokens and secrets are never written to audit records.
+ * Every event is attributed to the authenticated actor; tokens and secrets are never logged.
  */
 public final class PegadosAuditedSessionService {
-    private static final String ACTOR = "system";
     private final PegadosSessionRegistry sessions;
     private final PegadosAuditJournal audit;
 
@@ -18,37 +17,47 @@ public final class PegadosAuditedSessionService {
         this.audit = audit;
     }
 
-    public String issue(String subject, Set<String> roles, long lifetimeSeconds) throws Exception {
+    public String issue(String actorSubject, String subject, Set<String> roles, long lifetimeSeconds) throws Exception {
+        String actor = requireActor(actorSubject);
         try {
             String token = sessions.issue(subject, roles, lifetimeSeconds);
-            audit.record(ACTOR, "session.issue", "success");
+            audit.record(actor, "session.issue", "success");
             return token;
         } catch (Exception failure) {
-            audit.record(ACTOR, "session.issue", "failure");
+            audit.record(actor, "session.issue", "failure");
             throw failure;
         }
     }
 
-    public PegadosIdentity.Claims validate(String token) throws Exception {
+    public PegadosIdentity.Claims validate(String actorSubject, String token) throws Exception {
+        String actor = requireActor(actorSubject);
         PegadosIdentity.Claims claims;
         try {
             claims = sessions.validate(token);
         } catch (Exception failure) {
-            audit.record(ACTOR, "session.validate", "failure");
+            audit.record(actor, "session.validate", "failure");
             throw failure;
         }
-        audit.record(ACTOR, "session.validate", claims == null ? "denied" : "success");
+        audit.record(actor, "session.validate", claims == null ? "denied" : "success");
         return claims;
     }
 
-    public boolean revoke(String token) throws Exception {
+    public boolean revoke(String actorSubject, String token) throws Exception {
+        String actor = requireActor(actorSubject);
         try {
             boolean revoked = sessions.revoke(token);
-            audit.record(ACTOR, "session.revoke", revoked ? "success" : "denied");
+            audit.record(actor, "session.revoke", revoked ? "success" : "denied");
             return revoked;
         } catch (Exception failure) {
-            audit.record(ACTOR, "session.revoke", "failure");
+            audit.record(actor, "session.revoke", "failure");
             throw failure;
         }
+    }
+
+    private static String requireActor(String actorSubject) {
+        if (actorSubject == null || !actorSubject.matches("[A-Za-z0-9@._:-]{1,120}")) {
+            throw new SecurityException("authenticated actor subject is required");
+        }
+        return actorSubject;
     }
 }
