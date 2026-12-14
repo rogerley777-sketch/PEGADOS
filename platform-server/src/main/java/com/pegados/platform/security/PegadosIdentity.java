@@ -90,11 +90,12 @@ public final class PegadosIdentity {
         try {
             String decoded = new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8);
             String[] fields = decoded.split("\\n", -1);
-            if (fields.length != 3 || fields[0].isBlank()) return null;
+            if (fields.length != 3 || !fields[0].matches("[A-Za-z0-9@._:-]{1,120}")) return null;
+            long now = Instant.now().getEpochSecond();
             long expires = Long.parseLong(fields[2]);
-            if (expires <= Instant.now().getEpochSecond()) return null;
+            if (expires <= now || expires > now + 3600) return null;
             Set<String> roles = Set.of(fields[1].split(","));
-            if (roles.isEmpty()) return null;
+            if (roles.isEmpty() || roles.size() > 16) return null;
             for (String role : roles) if (!role.matches("[A-Z_]{2,40}")) return null;
             return new Claims(fields[0], roles, expires);
         } catch (RuntimeException malformed) {
