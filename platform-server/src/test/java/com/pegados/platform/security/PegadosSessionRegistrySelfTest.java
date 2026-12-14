@@ -19,6 +19,10 @@ public final class PegadosSessionRegistrySelfTest {
             PegadosIdentity.Claims claims = sessions.validate(token);
             require(claims != null && "owner".equals(claims.subject()), "valid session accepted");
             require(claims.hasRole("OWNER"), "owner role retained");
+            boolean invalidSubjectRejected = false;
+            try { sessions.issue("owner\\nADMIN", Set.of("OWNER"), 300); }
+            catch (IllegalArgumentException expected) { invalidSubjectRejected = true; }
+            require(invalidSubjectRejected, "session subject cannot inject payload fields");
             require(sessions.validate(token + "x") == null, "tampered session rejected");
             require(sessions.revoke(token), "valid session revoked");
             require(sessions.validate(token) == null, "revoked session rejected");
