@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = 'PEGADOS'
-include ':app', ':founderapp', ':systemcorecontrol', ':control', ':core', ':training'
+include ':app', ':founderapp', ':systemcorecontrol', ':control', ':core', ':training', ':platform-server'
