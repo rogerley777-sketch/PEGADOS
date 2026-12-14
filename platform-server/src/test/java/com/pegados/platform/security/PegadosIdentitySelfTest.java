@@ -12,6 +12,13 @@ public final class PegadosIdentitySelfTest {
         require(PegadosIdentity.verifyPassword(password, encoded), "correct password accepted");
         require(!PegadosIdentity.verifyPassword("wrong-password-2026!".toCharArray(), encoded),
             "incorrect password rejected");
+        require(!PegadosIdentity.verifyPassword(new char[1025], encoded),
+            "oversized password rejected before expensive derivation");
+        boolean invalidSubjectRejected = false;
+        try { PegadosIdentity.issueAccessToken("owner\\nADMIN", Set.of("OWNER"),
+            Instant.now().getEpochSecond() + 60, new byte[32]); }
+        catch (IllegalArgumentException expected) { invalidSubjectRejected = true; }
+        require(invalidSubjectRejected, "subject cannot inject token payload fields");
         require(encoded.startsWith("pbkdf2-sha256$310000$"), "PBKDF2 parameters recorded");
 
         byte[] signingKey = new byte[32];
