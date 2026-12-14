@@ -47,7 +47,7 @@ public final class CoreActivity extends Activity {
     private final TextView[] domainStateLabels = new TextView[7];
     private final TextView[] domainDetailLabels = new TextView[7];
     private final TextView[] domainSourceLabels = new TextView[7];
-    private TextView platformHeadline;
+    private TextView platformHeadline;\n    private TextView liveServerMetric;\n    private TextView alertMetric;
     private static final int BG = Color.rgb(7, 9, 18);
     private static final int PANEL = Color.rgb(18, 22, 38);
     private static final int PANEL_ALT = Color.rgb(23, 28, 47);
@@ -124,11 +124,11 @@ public final class CoreActivity extends Activity {
         root.addView(card, p);
     }
 
-    private void metric(LinearLayout row, String value, String caption, int accent) {
+    private TextView metric(LinearLayout row, String value, String caption, int accent) {
         LinearLayout cell = column();
         cell.setPadding(13, 12, 8, 12);
         cell.setBackground(shape(PANEL_ALT, 0, 18));
-        cell.addView(label(value, 22, accent, true));
+        TextView valueView = label(value, 22, accent, true);\n        cell.addView(valueView);
         cell.addView(label(caption, 10, MUTED, true));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
         p.setMargins(0, 0, 8, 0);
@@ -225,7 +225,7 @@ public final class CoreActivity extends Activity {
                         mainHandler.post(() -> {
                             if (domainStateLabels[index] != null) {
                                 domainStateLabels[index].setText(stateLabel);
-                                domainStateLabels[index].setTextColor(stateColor);
+                                domainStateLabels[index].setTextColor(stateColor);\n                                domainStateLabels[index].setBackground(shape(Color.rgb(28, 32, 53), stateColor, 28));
                             }
                             if (domainDetailLabels[index] != null) domainDetailLabels[index].setText(item.optString("description", ""));
                             if (domainSourceLabels[index] != null) domainSourceLabels[index].setText(sourceText);
