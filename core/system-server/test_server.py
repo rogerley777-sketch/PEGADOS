@@ -159,6 +159,20 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(payload["error"], "content_length_required")
 
 
+
+    def test_accepted_sockets_have_a_finite_timeout(self):
+        limited = server.BoundedThreadingHTTPServer(
+            ("127.0.0.1", 0), server.Handler, max_concurrent_requests=1
+        )
+        client = socket.create_connection(limited.server_address, timeout=3)
+        accepted, _ = limited.get_request()
+        try:
+            self.assertEqual(accepted.gettimeout(), server.REQUEST_SOCKET_TIMEOUT_SECONDS)
+        finally:
+            accepted.close()
+            client.close()
+            limited.server_close()
+
     def test_overload_is_rejected_without_spawning_unbounded_threads(self):
         limited = server.BoundedThreadingHTTPServer(
             ("127.0.0.1", 0), server.Handler, max_concurrent_requests=1
