@@ -51,10 +51,10 @@ El puerto se publica solamente en localhost. No abras el puerto 8787 directament
 Ejecuta periódicamente en el servidor:
 
 \`\`\`sh
-PEGADOS_CORE_DB=./data/core.db PEGADOS_CORE_BACKUP_DIR=./backups python3 ../backup.py
+docker compose -f compose.yaml exec -T pegados-core python /app/backup.py
 \`\`\`
 
-El respaldo usa SQLite Backup API para crear una copia consistente y conserva las 14 copias más recientes. Guarda una copia adicional cifrada fuera del servidor para recuperación ante pérdida física.
+El respaldo usa SQLite Backup API para crear una copia consistente y conserva las 14 copias más recientes en el volumen persistente. Programa este comando a diario con cron o un temporizador systemd del servidor. Guarda además una copia cifrada fuera del servidor para recuperación ante pérdida física. Ejemplo de cron diario a las 03:00 (ajusta la ruta real de instalación):\n\n```cron\n0 3 * * * cd /ruta/pegados/core/system-server/deploy && docker compose -f compose.yaml exec -T pegados-core python /app/backup.py\n```
 
 ## Estado real
 
