@@ -32,12 +32,17 @@ def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=10000")
     return conn
 
 def initialize():
     if len(READ_TOKEN) < 40 or len(ADMIN_TOKEN) < 40 or hmac.compare_digest(READ_TOKEN, ADMIN_TOKEN):
         raise SystemExit("Set two different random secrets: PEGADOS_CORE_READ_TOKEN and PEGADOS_CONTROL_ADMIN_TOKEN (40+ characters each).")
     with connect() as db:
+        # WAL improves local read/write coexistence for the single-host pilot.
+        # Keep this database on local persistent storage, never a shared network filesystem.
+        db.execute("PRAGMA journal_mode=WAL")
+        db.execute("PRAGMA synchronous=FULL")
         db.execute("""CREATE TABLE IF NOT EXISTS domains (
             id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL,
             status TEXT NOT NULL DEFAULT 'pending', source TEXT NOT NULL DEFAULT 'not-configured',
@@ -48,6 +53,7 @@ def initialize():
             state TEXT NOT NULL, source TEXT NOT NULL, detail TEXT NOT NULL,
             created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
         )""")
+        db.execute("CREATE INDEX IF NOT EXISTS idx_events_id_desc ON events(id DESC)")
         for item in DOMAINS:
             db.execute("INSERT OR IGNORE INTO domains(id,name,description) VALUES(?,?,?)", item)
         db.commit()
