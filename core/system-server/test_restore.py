@@ -70,6 +70,19 @@ class RestoreTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
 
+    def test_restore_supports_source_paths_with_spaces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            backup = root / "backup with spaces.sqlite3"
+            destination = root / "restored core.db"
+            with sqlite3.connect(backup) as db:
+                db.execute("CREATE TABLE sample (value TEXT)")
+                db.execute("INSERT INTO sample VALUES ('space-safe')")
+            result = self.run_restore(backup, destination)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with sqlite3.connect(destination) as db:
+                self.assertEqual(db.execute("SELECT value FROM sample").fetchone()[0], "space-safe")
+
     def test_source_and_destination_must_differ(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "same.db"
