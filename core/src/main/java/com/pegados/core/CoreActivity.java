@@ -435,7 +435,7 @@ public final class CoreActivity extends Activity {
         footer.addView(label("CONTROL  ·  operación de ENTRETENIMIENTO", 12, MUTED, false));
         footer.addView(label("ENTRENAMIENTO  ·  pruebas y validación", 12, MUTED, false));
         space(footer, 10);
-        footer.addView(label("BUILD 0.2.4  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
+        footer.addView(label("BUILD 0.2.5  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
         root.addView(footer);
 
         setContentView(scroll);
