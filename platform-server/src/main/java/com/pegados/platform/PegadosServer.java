@@ -76,9 +76,18 @@ public final class PegadosServer {
             respond(exchange, 503, "{\"error\":\"supervision_auth_not_configured\"}");
             return;
         }
-        String authorization = exchange.getRequestHeaders().getFirst("Authorization");
-        String supplied = authorization != null && authorization.startsWith("Bearer ")
-            ? authorization.substring(7) : "";
+        var authorizationHeaders = exchange.getRequestHeaders().get("Authorization");
+        if (authorizationHeaders == null || authorizationHeaders.size() != 1) {
+            respond(exchange, 401, "{\"error\":\"unauthorized\"}");
+            return;
+        }
+        String authorization = authorizationHeaders.get(0);
+        if (authorization == null || !authorization.startsWith("Bearer ")
+                || authorization.length() <= 7 || authorization.length() > 4103) {
+            respond(exchange, 401, "{\"error\":\"unauthorized\"}");
+            return;
+        }
+        String supplied = authorization.substring(7);
         if (!constantTimeEquals(configuredToken, supplied)) {
             respond(exchange, 401, "{\"error\":\"unauthorized\"}");
             return;
