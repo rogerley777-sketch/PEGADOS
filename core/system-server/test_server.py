@@ -68,6 +68,14 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(payload, {"status": "healthy"})
 
+
+    def test_health_failure_does_not_disclose_internal_details(self):
+        from unittest.mock import patch
+        with patch.object(server, "connect", side_effect=server.sqlite3.Error("private database path")):
+            code, payload = self.request("/health")
+        self.assertEqual(code, 503)
+        self.assertEqual(payload, {"status": "unhealthy"})
+
     def test_overview_requires_auth_and_reader_can_read(self):
         code, _ = self.request("/v1/core/overview")
         self.assertEqual(code, 401)
