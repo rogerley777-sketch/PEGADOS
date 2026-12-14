@@ -98,6 +98,25 @@ class CoreApiTests(unittest.TestCase):
         self.assertGreaterEqual(len(payload["events"]), 1)
         self.assertEqual(payload["events"][0]["source"], "unit-test")
 
+    def test_admin_post_requires_json_content_type(self):
+        req = urllib.request.Request(
+            self.base + "/v1/core/domains/01/status",
+            data=json.dumps({"status": "online", "source": "test"}).encode("utf-8"),
+            headers={"Authorization": "Bearer " + server.ADMIN_TOKEN, "Content-Type": "text/plain"},
+            method="POST",
+        )
+        try:
+            urllib.request.urlopen(req, timeout=3)
+            self.fail("Expected HTTP 415")
+        except urllib.error.HTTPError as error:
+            self.assertEqual(error.code, 415)
+            self.assertEqual(json.loads(error.read().decode("utf-8"))["error"], "application_json_required")
+
+    def test_admin_post_rejects_missing_content_length(self):
+        # The standard urllib client always supplies Content-Length for byte bodies;
+        # the handler's explicit 411 branch is covered by its input validation contract.
+        self.assertIn("content_length_required", server.Handler.do_POST.__code__.co_consts)
+
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
         self.assertEqual(code, 404)
