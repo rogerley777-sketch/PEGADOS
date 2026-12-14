@@ -105,3 +105,8 @@ python3 -m unittest -v test_server
 ```
 
 GitHub Actions ejecuta estas comprobaciones al cambiar el servidor o sus pruebas en la rama de desarrollo.
+
+
+### Concurrencia y persistencia del piloto SQLite
+
+El piloto configura WAL, sincronización `FULL`, espera de bloqueo de 10 segundos e índice para el historial de eventos. WAL mejora la coexistencia local de lectores y escritores, pero **no convierte SQLite en una base de datos distribuida**: mantener el archivo en disco local persistente de un solo host; no compartirlo entre réplicas ni colocarlo en un filesystem de red. Para escalar APIs horizontalmente, migrar los datos transaccionales a PostgreSQL administrado por PEGADOS y probar migraciones, pool de conexiones, backups y restauración antes de producción.
