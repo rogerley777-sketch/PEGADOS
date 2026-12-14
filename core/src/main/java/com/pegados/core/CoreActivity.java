@@ -8,8 +8,6 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.EditText;
-import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -207,7 +205,5 @@ public final class CoreActivity extends Activity {
         root.addView(footer);
 
         setContentView(scroll);
-        // Consultar GitHub Actions automáticamente al abrir CORE; el botón permite repetir la consulta.
-        refresh.performClick();
     }
 }
