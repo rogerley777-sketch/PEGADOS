@@ -476,6 +476,33 @@ public final class CoreActivity extends Activity {
         }
 
         space(root, 14);
+        LinearLayout assistantAccess = column();
+        assistantAccess.setPadding(16, 15, 16, 15);
+        assistantAccess.setBackground(shape(Color.rgb(20, 25, 43), Color.rgb(92, 74, 145), 20));
+        LinearLayout assistantHeader = new LinearLayout(this);
+        assistantHeader.setGravity(Gravity.CENTER_VERTICAL);
+        assistantHeader.addView(label("ASISTENTE PRIVADO PEGADOS", 10, VIOLET, true),
+            new LinearLayout.LayoutParams(0, -2, 1));
+        chip(assistantHeader, "DESCONECTADO", AMBER);
+        assistantAccess.addView(assistantHeader);
+        space(assistantAccess, 9);
+        assistantAccess.addView(label("Supervisión técnica bajo autorización del propietario.", 15, WHITE, true));
+        space(assistantAccess, 6);
+        assistantAccess.addView(label("Permiso previsto: CORE de solo lectura. Sin acceso a contraseñas, tokens maestros, claves de firma, secretos, archivos privados ni consola del servidor.", 12, MUTED, false));
+        space(assistantAccess, 8);
+        assistantAccess.addView(label("CONTROL permanece separado. Cada operación sensible necesitará tu aprobación expresa y verificable.", 12, MUTED, false));
+        space(assistantAccess, 10);
+        Button assistantConnect = new Button(this);
+        assistantConnect.setText("CONEXIÓN NO HABILITADA · FALTA AUTENTICACIÓN PRIVADA");
+        assistantConnect.setAllCaps(false);
+        assistantConnect.setEnabled(false);
+        assistantConnect.setAlpha(0.72f);
+        assistantAccess.addView(assistantConnect);
+        space(assistantAccess, 5);
+        assistantAccess.addView(label("Este control se habilitará cuando exista identidad del propietario, MFA, puente privado del servidor, permisos de solo lectura y revocación de sesión probados. No se simula una conexión.", 10, AMBER, false));
+        root.addView(assistantAccess);
+
+        space(root, 14);
         LinearLayout metrics = new LinearLayout(this);
         metric(metrics, "07", "DOMINIOS", CYAN);
         liveServerMetric = metric(metrics, "00", "SERVIDORES LIVE", AMBER);
