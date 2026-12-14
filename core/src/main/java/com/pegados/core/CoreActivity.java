@@ -206,7 +206,8 @@ public final class CoreActivity extends Activity {
                         + "\nEstado: " + latestStatus + " / " + latestConclusion
                         + "\nÚltimas " + runs.length() + " ejecuciones: " + successful + " correctas · " + failed + " fallidas · " + running + " en curso"
                         + "\nActualizado: " + latest.optString("updated_at", "sin fecha");
-                    runOnUiThread(() -> { liveStatus.setText(result); liveStatus.setTextColor(failed > 0 ? AMBER : CYAN); });
+                    final boolean hasFailures = failed > 0;
+                    runOnUiThread(() -> { liveStatus.setText(result); liveStatus.setTextColor(hasFailures ? AMBER : CYAN); });
                 } catch (Exception ex) {
                     runOnUiThread(() -> { liveStatus.setText("GITHUB ACTIONS NO VERIFICADO · " + ex.getMessage()); liveStatus.setTextColor(AMBER); });
                 } finally {
