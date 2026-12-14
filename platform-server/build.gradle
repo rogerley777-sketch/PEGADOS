@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.pegados'
-version = '0.1.0'
+version = '0.1.1'
 
 java {
     toolchain {
@@ -19,4 +19,12 @@ application {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 17
+}
+
+tasks.register('verifyLocalStore', JavaExec) {
+    group = 'verification'
+    description = 'Runs PEGADOS local persistence checks without external test libraries.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.pegados.platform.store.PegadosLocalStoreSelfTest'
 }
