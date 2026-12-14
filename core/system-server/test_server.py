@@ -417,6 +417,56 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(status, "pending")
         self.assertEqual(count, 0)
 
+
+    def test_admin_rejects_transfer_encoding_request_framing(self):
+        connection = http.client.HTTPConnection("127.0.0.1", self.httpd.server_address[1], timeout=3)
+        try:
+            connection.putrequest("POST", "/v1/core/domains/01/status")
+            connection.putheader("Authorization", "Bearer " + server.ADMIN_TOKEN)
+            connection.putheader("Content-Type", "application/json")
+            connection.putheader("Transfer-Encoding", "chunked")
+            connection.endheaders()
+            response = connection.getresponse()
+            payload = json.loads(response.read().decode("utf-8"))
+            self.assertEqual(response.status, 400)
+            self.assertEqual(payload["error"], "transfer_encoding_not_supported")
+        finally:
+            connection.close()
+        with server.connect() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM events").fetchone()[0], 0)
+
+    def test_admin_rejects_duplicate_content_length_headers(self):
+        connection = http.client.HTTPConnection("127.0.0.1", self.httpd.server_address[1], timeout=3)
+        try:
+            connection.putrequest("POST", "/v1/core/domains/01/status")
+            connection.putheader("Authorization", "Bearer " + server.ADMIN_TOKEN)
+            connection.putheader("Content-Type", "application/json")
+            connection.putheader("Content-Length", "2")
+            connection.putheader("Content-Length", "2")
+            connection.endheaders()
+            response = connection.getresponse()
+            payload = json.loads(response.read().decode("utf-8"))
+            self.assertEqual(response.status, 400)
+            self.assertEqual(payload["error"], "duplicate_content_length")
+        finally:
+            connection.close()
+        with server.connect() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM events").fetchone()[0], 0)
+
+    def test_admin_rejects_duplicate_authorization_headers(self):
+        connection = http.client.HTTPConnection("127.0.0.1", self.httpd.server_address[1], timeout=3)
+        try:
+            connection.putrequest("GET", "/v1/core/events")
+            connection.putheader("Authorization", "Bearer " + server.ADMIN_TOKEN)
+            connection.putheader("Authorization", "Bearer " + server.READ_TOKEN)
+            connection.endheaders()
+            response = connection.getresponse()
+            payload = json.loads(response.read().decode("utf-8"))
+            self.assertEqual(response.status, 401)
+            self.assertEqual(payload["error"], "unauthorized")
+        finally:
+            connection.close()
+
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
         self.assertEqual(code, 404)
