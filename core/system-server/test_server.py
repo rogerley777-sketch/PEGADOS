@@ -397,6 +397,26 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(code, 400)
         self.assertEqual(payload["error"], "invalid_idempotency_key")
 
+    def test_unsupported_http_methods_are_rejected_without_mutation(self):
+        connection = http.client.HTTPConnection(
+            "127.0.0.1", self.httpd.server_address[1], timeout=3
+        )
+        try:
+            connection.request("PUT", "/v1/core/domains/01/status")
+            response = connection.getresponse()
+            response.read()
+            self.assertEqual(response.status, 405)
+            self.assertEqual(response.getheader("Allow"), "GET, POST")
+            self.assertEqual(response.getheader("Cache-Control"), "no-store")
+            self.assertEqual(response.getheader("Content-Length"), "0")
+        finally:
+            connection.close()
+        with server.connect() as db:
+            status = db.execute("SELECT status FROM domains WHERE id='01'").fetchone()[0]
+            count = db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+        self.assertEqual(status, "pending")
+        self.assertEqual(count, 0)
+
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
         self.assertEqual(code, 404)
