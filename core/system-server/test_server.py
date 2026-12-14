@@ -42,13 +42,15 @@ class CoreApiTests(unittest.TestCase):
             db.execute("DELETE FROM events")
             db.commit()
 
-    def request(self, path, token=None, method="GET", payload=None):
+    def request(self, path, token=None, method="GET", payload=None, extra_headers=None):
         data = None if payload is None else json.dumps(payload).encode("utf-8")
         headers = {}
         if token:
             headers["Authorization"] = "Bearer " + token
         if data is not None:
             headers["Content-Type"] = "application/json"
+        if extra_headers:
+            headers.update(extra_headers)
         req = urllib.request.Request(self.base + path, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=3) as response:
@@ -233,6 +235,47 @@ class CoreApiTests(unittest.TestCase):
         except urllib.error.HTTPError as error:
             self.assertEqual(error.code, 400)
             self.assertEqual(json.loads(error.read().decode("utf-8"))["error"], "json_object_required")
+
+    def test_admin_idempotency_key_prevents_duplicate_audit_events(self):
+        key = "retry-safe-request-0001"
+        payload = {"status": "online", "source": "idempotency-test", "detail": "single action"}
+        headers = {"Idempotency-Key": key}
+        first = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST", payload, headers
+        )
+        second = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST", payload, headers
+        )
+        self.assertEqual(first, second)
+        with server.connect() as db:
+            count = db.execute(
+                "SELECT COUNT(*) FROM events WHERE source='idempotency-test'"
+            ).fetchone()[0]
+        self.assertEqual(count, 1)
+
+    def test_admin_idempotency_key_cannot_be_reused_for_different_payload(self):
+        key = "retry-safe-request-0002"
+        headers = {"Idempotency-Key": key}
+        first = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+            {"status": "online", "source": "first-request"}, headers
+        )
+        second = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+            {"status": "offline", "source": "different-request"}, headers
+        )
+        self.assertEqual(first[0], 200)
+        self.assertEqual(second[0], 409)
+        self.assertEqual(second[1]["error"], "idempotency_key_reused")
+
+    def test_admin_rejects_malformed_idempotency_key(self):
+        code, payload = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+            {"status": "online", "source": "test"},
+            {"Idempotency-Key": "bad"}
+        )
+        self.assertEqual(code, 400)
+        self.assertEqual(payload["error"], "invalid_idempotency_key")
 
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
