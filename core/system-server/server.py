@@ -115,12 +115,11 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/health":
             try:
+                # Public probe for the reverse proxy only: disclose no internal
+                # product name, storage details, or domain inventory.
                 with connect() as db:
-                    count = db.execute("SELECT COUNT(*) FROM domains").fetchone()[0]
-                return self.send_json(200, {
-                    "system": "PEGADOS CORE", "status": "healthy",
-                    "storage": "connected", "registered_domains": count
-                })
+                    db.execute("SELECT 1").fetchone()
+                return self.send_json(200, {"status": "healthy"})
             except sqlite3.Error:
                 return self.send_json(503, {
                     "system": "PEGADOS CORE", "status": "degraded",
