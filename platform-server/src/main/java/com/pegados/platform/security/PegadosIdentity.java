@@ -36,7 +36,7 @@ public final class PegadosIdentity {
     }
 
     public static boolean verifyPassword(char[] password, String encoded) throws Exception {
-        if (password == null || password.length < 12 || password.length > 1024 || encoded == null) return false;
+        if (password == null || password.length < 12 || password.length > 1024 || encoded == null || encoded.length() > 256) return false;
         String[] parts = encoded.split("\\$", -1);
         if (parts.length != 4 || !"pbkdf2-sha256".equals(parts[0])) return false;
         int iterations;
@@ -66,6 +66,10 @@ public final class PegadosIdentity {
         if (signingKey == null || signingKey.length < 32)
             throw new IllegalArgumentException("signing key must contain at least 256 bits");
 
+        for (String role : roles) {
+            if (role == null || !role.matches("[A-Z_]{2,40}"))
+                throw new IllegalArgumentException("invalid role");
+        }
         String roleText = roles.stream().sorted().peek(role -> {
             if (!role.matches("[A-Z_]{2,40}")) throw new IllegalArgumentException("invalid role");
         }).reduce((a, b) -> a + "," + b).orElseThrow();
