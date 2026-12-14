@@ -197,6 +197,39 @@ class CoreApiTests(unittest.TestCase):
             limited.server_close()
             thread.join(timeout=2)
 
+    def test_admin_post_rejects_non_string_metadata(self):
+        invalid_payloads = [
+            {"status": "online", "source": {"forged": "object"}},
+            {"status": "online", "source": "unit-test", "detail": ["not", "text"]},
+            {"status": "online", "source": "x" * 81},
+            {"status": "online", "source": "unit-test", "detail": "x" * 501},
+        ]
+        for payload in invalid_payloads:
+            with self.subTest(payload=payload):
+                code, result = self.request(
+                    "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST", payload
+                )
+                self.assertEqual(code, 400)
+                self.assertEqual(result["error"], "invalid_status_or_metadata")
+
+    def test_admin_post_rejects_non_object_json(self):
+        data = json.dumps(["not", "an", "object"]).encode("utf-8")
+        req = urllib.request.Request(
+            self.base + "/v1/core/domains/01/status",
+            data=data,
+            headers={
+                "Authorization": "Bearer " + server.ADMIN_TOKEN,
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            urllib.request.urlopen(req, timeout=3)
+            self.fail("Expected HTTP 400")
+        except urllib.error.HTTPError as error:
+            self.assertEqual(error.code, 400)
+            self.assertEqual(json.loads(error.read().decode("utf-8"))["error"], "json_object_required")
+
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
         self.assertEqual(code, 404)
