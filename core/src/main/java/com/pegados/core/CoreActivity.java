@@ -10,11 +10,6 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.EditText;
 import android.widget.Button;
-import org.json.JSONObject;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -79,7 +74,7 @@ public final class CoreActivity extends Activity {
         top.addView(index, new LinearLayout.LayoutParams(48, -2));
         TextView title = label(name, 15, WHITE, true);
         top.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        chip(top, "06".equals(code) ? "CI/CD" : "OFFLINE", "06".equals(code) ? CYAN : AMBER);
+        chip(top, "06".equals(code) ? "PENDIENTE" : "OFFLINE", AMBER);
         card.addView(top);
         space(card, 7);
         card.addView(label(detail, 12, MUTED, false));
@@ -154,75 +149,20 @@ public final class CoreActivity extends Activity {
         LinearLayout live = column();
         live.setPadding(15, 14, 15, 14);
         live.setBackground(shape(PANEL_ALT, Color.rgb(55, 62, 92), 18));
-        live.addView(label("SUPERVISIÓN REAL · GITHUB ACTIONS", 10, CYAN, true));
-        TextView liveStatus = label("PENDIENTE DE CONSULTA · Se consultará el historial real de compilaciones y despliegues PEGADOS.", 12, AMBER, true);
-        live.addView(liveStatus);
-        Button refresh = new Button(this);
-        refresh.setText("ACTUALIZAR ESTADO DE DESPLIEGUES");
-        live.addView(refresh);
-        refresh.setOnClickListener(v -> {
-            refresh.setEnabled(false);
-            liveStatus.setText("CONSULTANDO GITHUB ACTIONS...");
-            liveStatus.setTextColor(CYAN);
-            new Thread(() -> {
-                HttpURLConnection conn = null;
-                try {
-                    URL endpoint = new URL("https://api.github.com/repos/rogerley777-sketch/PEGADOS/actions/runs?per_page=20");
-                    conn = (HttpURLConnection) endpoint.openConnection();
-                    conn.setRequestMethod("GET");
-                    conn.setConnectTimeout(10000);
-                    conn.setReadTimeout(12000);
-                    conn.setRequestProperty("Accept", "application/vnd.github+json");
-                    conn.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
-                    conn.setRequestProperty("User-Agent", "PEGADOS-SYSTEM-CORE");
-                    int code = conn.getResponseCode();
-                    if (code != 200) throw new IllegalStateException("GitHub HTTP " + code);
-                    InputStream in = conn.getInputStream();
-                    ByteArrayOutputStream out = new ByteArrayOutputStream();
-                    byte[] buffer = new byte[4096];
-                    int count;
-                    while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
-                    in.close();
-                    JSONObject data = new JSONObject(out.toString("UTF-8"));
-                    org.json.JSONArray runs = data.optJSONArray("workflow_runs");
-                    if (runs == null || runs.length() == 0) throw new IllegalStateException("Sin ejecuciones disponibles");
-                    int successful = 0, failed = 0, running = 0;
-                    JSONObject latest = runs.getJSONObject(0);
-                    for (int i = 0; i < runs.length(); i++) {
-                        JSONObject run = runs.getJSONObject(i);
-                        String status = run.optString("status", "");
-                        String conclusion = run.optString("conclusion", "");
-                        if ("in_progress".equals(status) || "queued".equals(status)) running++;
-                        else if ("success".equals(conclusion)) successful++;
-                        else if ("failure".equals(conclusion) || "cancelled".equals(conclusion) || "timed_out".equals(conclusion)) failed++;
-                    }
-                    String latestStatus = latest.optString("status", "desconocido");
-                    String latestConclusion = latest.optString("conclusion", "pendiente");
-                    String latestName = latest.optString("name", "Workflow PEGADOS");
-                    String branchName = latest.optString("head_branch", "rama no indicada");
-                    String result = "GITHUB ACTIONS · CONEXIÓN VERIFICADA"
-                        + "\nÚltimo workflow: " + latestName
-                        + "\nRama: " + branchName
-                        + "\nEstado: " + latestStatus + " / " + latestConclusion
-                        + "\nÚltimas " + runs.length() + " ejecuciones: " + successful + " correctas · " + failed + " fallidas · " + running + " en curso"
-                        + "\nActualizado: " + latest.optString("updated_at", "sin fecha");
-                    final boolean hasFailures = failed > 0;
-                    runOnUiThread(() -> { liveStatus.setText(result); liveStatus.setTextColor(hasFailures ? AMBER : CYAN); });
-                } catch (Exception ex) {
-                    runOnUiThread(() -> { liveStatus.setText("GITHUB ACTIONS NO VERIFICADO · " + ex.getMessage()); liveStatus.setTextColor(AMBER); });
-                } finally {
-                    if (conn != null) conn.disconnect();
-                    runOnUiThread(() -> refresh.setEnabled(true));
-                }
-            }).start();
-        });
+        live.addView(label("PEGADOS SERVER · INFRAESTRUCTURA PROPIA", 10, CYAN, true));
+        space(live, 7);
+        live.addView(label("NÚCLEO PROPIO · DESPLIEGUE PENDIENTE", 14, AMBER, true));
+        space(live, 5);
+        live.addView(label("CORE ya no consulta GitHub ni depende de servicios externos para mostrar esta consola. El servidor central PEGADOS debe desplegarse y autenticarse antes de habilitar telemetría real.", 12, MUTED, false));
+        space(live, 10);
+        live.addView(label("MODO LOCAL · SIN CONEXIÓN EXTERNA", 10, CYAN, true));
         root.addView(live);
 
         space(root, 14);
         LinearLayout metrics = new LinearLayout(this);
         metric(metrics, "07", "DOMINIOS", CYAN);
-        metric(metrics, "01", "FUENTE LIVE", AMBER);
-        metric(metrics, "--", "ALERTAS CI/CD", VIOLET);
+        metric(metrics, "00", "SERVIDORES LIVE", AMBER);
+        metric(metrics, "00", "ALERTAS", VIOLET);
         root.addView(metrics);
 
         space(root, 24);
@@ -248,7 +188,7 @@ public final class CoreActivity extends Activity {
             "FUENTE PENDIENTE · NO VERIFICADO");
         domain(root, "06", "Versiones y despliegues",
             "Compilaciones, releases, compatibilidad, cambios y reversión.",
-            "GITHUB ACTIONS · CONSULTA DIRECTA DE EJECUCIONES");
+            "PEGADOS SERVER · FUENTE PROPIA PENDIENTE");
         domain(root, "07", "Observabilidad",
             "Métricas, registros, trazas, alertas e incidentes tecnológicos.",
             "FUENTE PENDIENTE · NO VERIFICADO");
@@ -263,7 +203,7 @@ public final class CoreActivity extends Activity {
         footer.addView(label("CONTROL  ·  operación de ENTRETENIMIENTO", 12, MUTED, false));
         footer.addView(label("ENTRENAMIENTO  ·  pruebas y validación", 12, MUTED, false));
         space(footer, 10);
-        footer.addView(label("BUILD 0.2.3  /  MODO DE SOLO LECTURA", 9, VIOLET, true));
+        footer.addView(label("BUILD 0.2.4  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
         root.addView(footer);
 
         setContentView(scroll);
