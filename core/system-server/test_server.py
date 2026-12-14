@@ -66,7 +66,9 @@ class CoreApiTests(unittest.TestCase):
         code, payload = self.request("/v1/core/overview", server.READ_TOKEN)
         self.assertEqual(code, 200)
         self.assertEqual(len(payload["domains"]), 7)
-        self.assertEqual(payload["summary"]["pending"], 7)
+        self.assertEqual(payload["summary"]["pending"], 3)
+        self.assertEqual(payload["summary"]["online"], 3)
+        self.assertEqual(payload["summary"]["degraded"], 1)
 
     def test_core_read_token_cannot_change_domain_state(self):
         code, _ = self.request(
@@ -85,6 +87,17 @@ class CoreApiTests(unittest.TestCase):
         code, overview = self.request("/v1/core/overview", server.READ_TOKEN)
         self.assertEqual(code, 200)
         self.assertEqual(overview["domains"][0]["status"], "online")
+
+    def test_authenticated_event_history_returns_admin_changes(self):
+        code, _ = self.request(
+            "/v1/core/domains/02/status", server.ADMIN_TOKEN, "POST",
+            {"status": "degraded", "source": "unit-test", "detail": "limited capacity"}
+        )
+        self.assertEqual(code, 200)
+        code, payload = self.request("/v1/core/events?limit=5", server.READ_TOKEN)
+        self.assertEqual(code, 200)
+        self.assertGreaterEqual(len(payload["events"]), 1)
+        self.assertEqual(payload["events"][0]["source"], "unit-test")
 
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
