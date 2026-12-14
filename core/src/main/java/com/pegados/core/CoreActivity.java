@@ -267,5 +267,7 @@ public final class CoreActivity extends Activity {
         root.addView(footer);
 
         setContentView(scroll);
+        // Consultar GitHub Actions automáticamente al abrir CORE; el botón permite repetir la consulta.
+        refresh.performClick();
     }
 }
