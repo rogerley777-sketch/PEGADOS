@@ -227,10 +227,21 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 return self.send_json(400, {"error": "json_object_required"})
             state = payload.get("status")
-            source = str(payload.get("source", "")).strip()[:80]
-            detail = str(payload.get("detail", "")).strip()[:500]
-            if not isinstance(state, str) or state not in VALID_STATES or not source:
-                return self.send_json(400, {"error": "invalid_status_or_source"})
+            source_value = payload.get("source")
+            detail_value = payload.get("detail", "")
+            # Reject non-string metadata instead of coercing arbitrary JSON values.
+            if (
+                not isinstance(state, str)
+                or state not in VALID_STATES
+                or not isinstance(source_value, str)
+                or not source_value.strip()
+                or len(source_value) > 80
+                or not isinstance(detail_value, str)
+                or len(detail_value) > 500
+            ):
+                return self.send_json(400, {"error": "invalid_status_or_metadata"})
+            source = source_value.strip()
+            detail = detail_value.strip()
             domain_id = match.group(1)
             with connect() as db:
                 exists = db.execute("SELECT 1 FROM domains WHERE id=?", (domain_id,)).fetchone()
