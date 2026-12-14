@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.pegados'
-version = '0.1.4'
+version = '0.1.5'
 
 java {
     toolchain {
@@ -21,30 +21,19 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 17
 }
 
-tasks.register('verifyLocalStore', JavaExec) {
-    group = 'verification'
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.pegados.platform.store.PegadosLocalStoreSelfTest'
-}
+def verificationTasks = [
+    verifyLocalStore: 'com.pegados.platform.store.PegadosLocalStoreSelfTest',
+    verifyIdentity: 'com.pegados.platform.security.PegadosIdentitySelfTest',
+    verifySessions: 'com.pegados.platform.security.PegadosSessionRegistrySelfTest',
+    verifyEncryptedVault: 'com.pegados.platform.security.PegadosEncryptedVaultSelfTest',
+    verifyKeyRing: 'com.pegados.platform.security.PegadosKeyRingSelfTest'
+]
 
-tasks.register('verifyIdentity', JavaExec) {
-    group = 'verification'
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.pegados.platform.security.PegadosIdentitySelfTest'
-}
-
-tasks.register('verifySessions', JavaExec) {
-    group = 'verification'
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.pegados.platform.security.PegadosSessionRegistrySelfTest'
-}
-
-tasks.register('verifyEncryptedVault', JavaExec) {
-    group = 'verification'
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.pegados.platform.security.PegadosEncryptedVaultSelfTest'
+verificationTasks.each { taskName, mainClassName ->
+    tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = mainClassName
+    }
 }
