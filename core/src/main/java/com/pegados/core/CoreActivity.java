@@ -201,11 +201,11 @@ public final class CoreActivity extends Activity {
                     String latestName = latest.optString("name", "Workflow PEGADOS");
                     String branchName = latest.optString("head_branch", "rama no indicada");
                     String result = "GITHUB ACTIONS · CONEXIÓN VERIFICADA"
-                        + "\\nÚltimo workflow: " + latestName
-                        + "\\nRama: " + branchName
-                        + "\\nEstado: " + latestStatus + " / " + latestConclusion
-                        + "\\nÚltimas " + runs.length() + " ejecuciones: " + successful + " correctas · " + failed + " fallidas · " + running + " en curso"
-                        + "\\nActualizado: " + latest.optString("updated_at", "sin fecha");
+                        + "\nÚltimo workflow: " + latestName
+                        + "\nRama: " + branchName
+                        + "\nEstado: " + latestStatus + " / " + latestConclusion
+                        + "\nÚltimas " + runs.length() + " ejecuciones: " + successful + " correctas · " + failed + " fallidas · " + running + " en curso"
+                        + "\nActualizado: " + latest.optString("updated_at", "sin fecha");
                     runOnUiThread(() -> { liveStatus.setText(result); liveStatus.setTextColor(failed > 0 ? AMBER : CYAN); });
                 } catch (Exception ex) {
                     runOnUiThread(() -> { liveStatus.setText("GITHUB ACTIONS NO VERIFICADO · " + ex.getMessage()); liveStatus.setTextColor(AMBER); });
