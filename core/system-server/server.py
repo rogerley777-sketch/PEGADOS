@@ -11,7 +11,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("PEGADOS_CORE_DB", str(ROOT / "data" / "core.db")))
-TOKEN = os.environ.get("PEGADOS_CORE_TOKEN", "")
+READ_TOKEN = os.environ.get("PEGADOS_CORE_READ_TOKEN", "")
+ADMIN_TOKEN = os.environ.get("PEGADOS_CONTROL_ADMIN_TOKEN", "")
 BIND = os.environ.get("PEGADOS_CORE_BIND", "127.0.0.1")
 PORT = int(os.environ.get("PEGADOS_CORE_PORT", "8787"))
 DOMAINS = [
@@ -32,8 +33,8 @@ def connect():
     return conn
 
 def initialize():
-    if len(TOKEN) < 40:
-        raise SystemExit("PEGADOS_CORE_TOKEN must be set to a random secret of at least 40 characters.")
+    if len(READ_TOKEN) < 40 or len(ADMIN_TOKEN) < 40 or hmac.compare_digest(READ_TOKEN, ADMIN_TOKEN):
+        raise SystemExit("Set two different random secrets: PEGADOS_CORE_READ_TOKEN and PEGADOS_CONTROL_ADMIN_TOKEN (40+ characters each).")
     with connect() as db:
         db.execute("""CREATE TABLE IF NOT EXISTS domains (
             id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL,
@@ -72,10 +73,13 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def authorized(self):
-        supplied = self.headers.get("Authorization", "")
-        expected = "Bearer " + TOKEN
-        return hmac.compare_digest(supplied.encode(), expected.encode())
+    def authorized(self, admin_only=False):
+        supplied = self.headers.get("Authorization", "").encode()
+        read_expected = ("Bearer " + READ_TOKEN).encode()
+        admin_expected = ("Bearer " + ADMIN_TOKEN).encode()
+        is_admin = hmac.compare_digest(supplied, admin_expected)
+        is_reader = hmac.compare_digest(supplied, read_expected)
+        return is_admin or (is_reader and not admin_only)
 
     def do_GET(self):
         path = urlparse(self.path).path
@@ -110,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         match = re.fullmatch(r"/v1/core/domains/(0[1-7])/status", path)
         if not match:
             return self.send_json(404, {"error": "not_found"})
-        if not self.authorized():
+        if not self.authorized(admin_only=True):
             return self.send_json(401, {"error": "unauthorized"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
