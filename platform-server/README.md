@@ -1,16 +1,18 @@
 # PEGADOS Platform Server
 
-Primer servicio ejecutable del backend propio de PEGADOS. Java 17, con APIs del JDK y sin SDK ni SaaS en tiempo de ejecución.
+Backend propio inicial de PEGADOS. Java 17 y APIs del JDK, sin SDK ni SaaS en tiempo de ejecución.
 
-## API v1
-- `GET /v1/system/health`: estado real del proceso.
-- `GET /v1/system/manifest`: manifiesto de componentes.
+## Componentes implementados
+- API v1 de estado y manifiesto.
+- Persistencia local con snapshots y reemplazo atómico.
+- Hash de contraseñas PBKDF2-HMAC-SHA256.
+- Tokens HMAC-SHA256 con roles y vencimiento.
+- Registro de sesiones y revocación persistente.
+- Bóveda local AES-256-GCM con autenticación de integridad.
+- `PegadosKeyRing`: carga de claves versionadas desde variables de entorno, selección de clave activa y conservación de claves anteriores para descifrado durante rotación.
 
-## Persistencia e identidad propias
-- `PegadosLocalStore`: snapshots locales con reemplazo atómico y recuperación tras reinicio.
-- `PegadosIdentity`: PBKDF2-HMAC-SHA256 para contraseñas y tokens HMAC-SHA256 con roles y vencimiento.
-- `PegadosSessionRegistry`: sesiones aleatorias, validación y revocación persistente.
-- `PegadosEncryptedVault`: bóveda local AES-256-GCM con nonce aleatorio, autenticación de integridad y clave inyectada externamente.
+## Configuración del key ring
+El proceso debe recibir `PEGADOS_KEYS_B64` como lista separada por comas de pares `id:base64`, cada clave de 32 bytes, y `PEGADOS_ACTIVE_KEY_ID` con el ID activo. Los secretos se configuran en el entorno de despliegue, nunca en Git. No introducir valores reales en commits, issues ni registros.
 
 ## Verificación
 ```bash
@@ -18,7 +20,8 @@ gradle :platform-server:verifyLocalStore
 gradle :platform-server:verifyIdentity
 gradle :platform-server:verifySessions
 gradle :platform-server:verifyEncryptedVault
+gradle :platform-server:verifyKeyRing
 ```
 
-## Límites de seguridad
-La bóveda es un componente local de un solo proceso, no una base de datos distribuida. La clave debe proceder de custodia segura del entorno y no de un archivo del repositorio. Aún faltan gestor de claves con rotación y recuperación, almacenamiento cifrado de cuentas y revocaciones, auditoría operativa, TLS y pruebas independientes. No declarar la plataforma lista para producción hasta cerrar esas brechas.
+## Límites actuales
+El key ring es una base para rotación, no un servicio de custodia hardware ni una rotación automática en producción. La bóveda todavía usa una clave inyectada directamente y aún debe integrar el identificador de clave en su formato para descifrar datos antiguos durante rotaciones. Faltan además cifrado de cuentas y revocaciones, TLS, auditoría operativa y pruebas de seguridad independientes.
