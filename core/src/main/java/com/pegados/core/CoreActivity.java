@@ -44,6 +44,10 @@ public final class CoreActivity extends Activity {
     private static final String PREFS = "pegados_core_private";
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService networkExecutor = Executors.newSingleThreadExecutor();
+    private final TextView[] domainStateLabels = new TextView[7];
+    private final TextView[] domainDetailLabels = new TextView[7];
+    private final TextView[] domainSourceLabels = new TextView[7];
+    private TextView platformHeadline;
     private static final int BG = Color.rgb(7, 9, 18);
     private static final int PANEL = Color.rgb(18, 22, 38);
     private static final int PANEL_ALT = Color.rgb(23, 28, 47);
@@ -100,12 +104,21 @@ public final class CoreActivity extends Activity {
         top.addView(index, new LinearLayout.LayoutParams(48, -2));
         TextView title = label(name, 15, WHITE, true);
         top.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        chip(top, "06".equals(code) ? "PENDIENTE" : "OFFLINE", AMBER);
+        int domainIndex = Integer.parseInt(code) - 1;
+        TextView state = label("PENDIENTE", 10, AMBER, true);
+        state.setPadding(11, 7, 11, 7);
+        state.setBackground(shape(Color.rgb(28, 32, 53), AMBER, 28));
+        top.addView(state);
+        domainStateLabels[domainIndex] = state;
         card.addView(top);
         space(card, 7);
-        card.addView(label(detail, 12, MUTED, false));
+        TextView detailView = label(detail, 12, MUTED, false);
+        domainDetailLabels[domainIndex] = detailView;
+        card.addView(detailView);
         space(card, 10);
-        card.addView(label(tag, 10, AMBER, true));
+        TextView sourceView = label(tag, 10, AMBER, true);
+        domainSourceLabels[domainIndex] = sourceView;
+        card.addView(sourceView);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
         p.bottomMargin = 10;
         root.addView(card, p);
@@ -203,6 +216,21 @@ public final class CoreActivity extends Activity {
                     summary.append(item.optString("id")).append("  ")
                         .append(item.optString("name")).append("  ·  ")
                         .append(state.toUpperCase(java.util.Locale.ROOT)).append("\n");
+                    final int index = Integer.parseInt(item.optString("id", "00")) - 1;
+                    if (index >= 0 && index < 7) {
+                        final String stateLabel = state.toUpperCase(java.util.Locale.ROOT);
+                        final int stateColor = "online".equals(state) ? CYAN : ("pending".equals(state) ? MUTED : AMBER);
+                        final String detailText = item.optString("detail", item.optString("description", ""));
+                        final String sourceText = item.optString("source", "Fuente sin identificar") + " · " + detailText;
+                        mainHandler.post(() -> {
+                            if (domainStateLabels[index] != null) {
+                                domainStateLabels[index].setText(stateLabel);
+                                domainStateLabels[index].setTextColor(stateColor);
+                            }
+                            if (domainDetailLabels[index] != null) domainDetailLabels[index].setText(item.optString("description", ""));
+                            if (domainSourceLabels[index] != null) domainSourceLabels[index].setText(sourceText);
+                        });
+                    }
                 }
                 final int activeCount = online;
                 final int totalDomains = list.length();
@@ -271,7 +299,7 @@ public final class CoreActivity extends Activity {
         chip(heroTop, "SIN TELEMETRÍA", AMBER);
         hero.addView(heroTop);
         space(hero, 13);
-        hero.addView(label("Consola preparada · conexiones pendientes", 16, WHITE, true));
+        platformHeadline = label("Consola preparada · conexiones pendientes", 16, WHITE, true);\n        hero.addView(platformHeadline);
         space(hero, 5);
         hero.addView(label("No se inventan métricas. CORE mostrará salud real cuando los servicios de lectura estén conectados y autenticados.", 12, MUTED, false));
         root.addView(hero);
