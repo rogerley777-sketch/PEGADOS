@@ -47,5 +47,7 @@ jobs:
         run: gradle --no-daemon :platform-server:verifyAuditJournal
       - name: Verify audited PEGADOS session lifecycle
         run: gradle --no-daemon :platform-server:verifyAuditedSessions
+      - name: Verify PEGADOS owner authorization
+        run: gradle --no-daemon :platform-server:verifyOwnerAuthorization
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
