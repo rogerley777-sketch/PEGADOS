@@ -104,6 +104,22 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(overview["domains"][0]["status"], "online")
 
+
+    def test_event_history_retention_is_bounded(self):
+        from unittest.mock import patch
+        with patch.object(server, "MAX_EVENT_ROWS", 2):
+            for index in range(3):
+                code, _ = self.request(
+                    "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+                    {"status": "online", "source": "retention-test-%d" % index, "detail": "test"}
+                )
+                self.assertEqual(code, 200)
+        with server.connect() as db:
+            count = db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+            latest = db.execute("SELECT source FROM events ORDER BY id DESC LIMIT 1").fetchone()[0]
+        self.assertEqual(count, 2)
+        self.assertEqual(latest, "retention-test-2")
+
     def test_authenticated_event_history_returns_admin_changes(self):
         code, _ = self.request(
             "/v1/core/domains/02/status", server.ADMIN_TOKEN, "POST",
