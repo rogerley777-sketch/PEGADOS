@@ -275,6 +275,7 @@ public final class CoreActivity extends Activity {
                     }
                 }
                 final int activeCount = online;
+                final int alertCount = degraded + offline;
                 final int totalDomains = list.length();
                 final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
@@ -285,7 +286,7 @@ public final class CoreActivity extends Activity {
                     status.setTextColor(activeCount == totalDomains ? CYAN : AMBER);
                     if (platformHeadline != null) platformHeadline.setText("PEGADOS SERVER conectado · " + activeCount + " de " + totalDomains + " dominios activos");
                     if (liveServerMetric != null) liveServerMetric.setText("01");
-                    if (alertMetric != null) alertMetric.setText(String.valueOf(degraded + offline));
+                    if (alertMetric != null) alertMetric.setText(String.valueOf(alertCount));
                     domains.setText(detail);
                 });
             } catch (Exception error) {
