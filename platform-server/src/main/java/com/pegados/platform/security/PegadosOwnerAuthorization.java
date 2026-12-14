@@ -1,6 +1,7 @@
 package com.pegados.platform.security;
 
 import com.pegados.platform.audit.PegadosAuditJournal;
+import java.time.Instant;
 
 /**
  * Owner-only authorization gate for PEGADOS CORE critical operations.
@@ -11,8 +12,8 @@ public final class PegadosOwnerAuthorization {
     private final PegadosAuditJournal audit;
 
     public PegadosOwnerAuthorization(String ownerSubject, PegadosAuditJournal audit) {
-        if (ownerSubject == null || ownerSubject.isBlank() || ownerSubject.length() > 200)
-            throw new IllegalArgumentException("configured owner subject is required");
+        if (ownerSubject == null || !ownerSubject.matches("[A-Za-z0-9@._:-]{1,120}"))
+            throw new IllegalArgumentException("configured owner subject is required and must be auditable");
         if (audit == null) throw new IllegalArgumentException("audit journal is required");
         this.ownerSubject = ownerSubject;
         this.audit = audit;
@@ -23,7 +24,8 @@ public final class PegadosOwnerAuthorization {
             throw new IllegalArgumentException("invalid operation");
         boolean allowed = claims != null
             && ownerSubject.equals(claims.subject())
-            && claims.hasRole("OWNER");
+            && claims.hasRole("OWNER")
+            && claims.expiresAtEpochSeconds() > Instant.now().getEpochSecond();
         String actor = claims == null ? "anonymous" : safeActor(claims.subject());
         audit.record(actor, "authorization." + operation, allowed ? "success" : "denied");
         if (!allowed) throw new SecurityException("owner authorization required");
