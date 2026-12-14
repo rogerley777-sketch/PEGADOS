@@ -9,18 +9,18 @@ Primer servicio ejecutable del backend propio de PEGADOS. Java 17, con APIs del 
 ## Persistencia propia inicial
 `PegadosLocalStore` proporciona snapshots locales con reemplazo atómico, lectura, escritura, eliminación y recuperación tras reinicio.
 
-## Identidad propia — primitivas iniciales
-`PegadosIdentity` incorpora:
-- Hash de contraseñas PBKDF2-HMAC-SHA256 con salt aleatorio y 310.000 iteraciones.
-- Verificación en tiempo constante del hash.
-- Tokens de acceso HMAC-SHA256 con vencimiento máximo de una hora y roles.
-- Rechazo de tokens alterados, vencidos o firmados con otra clave.
+## Identidad y sesiones propias — primitivas iniciales
+- Hash de contraseñas PBKDF2-HMAC-SHA256 con salt aleatorio.
+- Tokens HMAC-SHA256 con roles y caducidad limitada.
+- Registro de sesiones con identificador aleatorio, validación, revocación y persistencia de revocaciones.
+- Rechazo de tokens manipulados y sesiones revocadas.
 
-Verificación local:
+Verificación:
 ```bash
 gradle :platform-server:verifyLocalStore
 gradle :platform-server:verifyIdentity
+gradle :platform-server:verifySessions
 ```
 
 ## Límites de seguridad
-Estas son primitivas criptográficas, no un sistema de cuentas listo para producción. Aún faltan almacenamiento seguro de usuarios, rotación y custodia de claves, revocación de sesiones, protección contra fuerza bruta, auditoría, TLS y pruebas independientes de seguridad. No exponer autenticación a usuarios ni declarar CORE conectado hasta completar esos controles.
+Estas primitivas no constituyen aún un sistema de cuentas listo para producción. Faltan almacenamiento cifrado de usuarios y revocaciones, rotación y custodia de claves, protección contra fuerza bruta, auditoría, TLS, recuperación y pruebas independientes. La clave de firma se inyecta al componente y no se guarda en el repositorio. No exponer autenticación a usuarios hasta completar esos controles.
