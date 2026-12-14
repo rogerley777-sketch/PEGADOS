@@ -63,12 +63,14 @@ public final class PegadosSessionRegistry {
         try {
             String decoded = new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8);
             String[] fields = decoded.split("\\n", -1);
-            if (fields.length != 4 || fields[0].isBlank() || fields[1].isBlank()) return null;
+            if (fields.length != 4 || !fields[0].matches("[A-Za-z0-9_-]{32}")
+                    || !fields[1].matches("[A-Za-z0-9@._:-]{1,120}")) return null;
+            long now = Instant.now().getEpochSecond();
             long expiry = Long.parseLong(fields[3]);
-            if (expiry <= Instant.now().getEpochSecond()) return null;
+            if (expiry <= now || expiry > now + 3600) return null;
             if (store.get(REVOKED_PREFIX + fields[0]) != null) return null;
             Set<String> roles = Set.of(fields[2].split(","));
-            if (roles.isEmpty()) return null;
+            if (roles.isEmpty() || roles.size() > 16) return null;
             for (String role : roles) if (!role.matches("[A-Z_]{2,40}")) return null;
             return new PegadosIdentity.Claims(fields[1], roles, expiry);
         } catch (RuntimeException malformed) {
@@ -88,11 +90,18 @@ public final class PegadosSessionRegistry {
         try { decoded = new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8); }
         catch (IllegalArgumentException malformed) { return false; }
         String[] fields = decoded.split("\\n", -1);
-        if (fields.length != 4) return false;
+        if (fields.length != 4 || !fields[0].matches("[A-Za-z0-9_-]{32}")
+                || !fields[1].matches("[A-Za-z0-9@._:-]{1,120}")) return false;
+        Set<String> roles;
+        try { roles = Set.of(fields[2].split(",")); }
+        catch (IllegalArgumentException malformed) { return false; }
+        if (roles.isEmpty() || roles.size() > 16) return false;
+        for (String role : roles) if (!role.matches("[A-Z_]{2,40}")) return false;
         long expiry;
         try { expiry = Long.parseLong(fields[3]); }
         catch (NumberFormatException malformed) { return false; }
-        if (expiry <= Instant.now().getEpochSecond()) return false;
+        long now = Instant.now().getEpochSecond();
+        if (expiry <= now || expiry > now + 3600) return false;
         store.put(REVOKED_PREFIX + fields[0], Long.toString(expiry));
         return true;
     }
