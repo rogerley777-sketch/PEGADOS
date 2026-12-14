@@ -1,61 +1,48 @@
 # PEGADOS CORE — despliegue propio
 
-Este paquete ejecuta PEGADOS CORE en un servidor Linux administrado por PEGADOS. No requiere GitHub Actions, Supabase, Firebase ni una plataforma PaaS para funcionar en producción.
+Este paquete prepara la instalación de PEGADOS CORE en Linux. El servidor no está activo hasta que exista una máquina contratada/propia y se ejecute el despliegue.
 
-## Requisitos del servidor
+## Requisitos
+- Linux x86_64 o ARM64 actualizado.
+- Docker Engine y Docker Compose plugin, OpenSSL y curl.
+- VPS/servidor bajo control operativo de PEGADOS.
+- Para acceso remoto: dominio apuntando al servidor y puertos TCP 80/443 disponibles.
 
-- Linux x86_64 o ARM64.
-- Docker Engine y Docker Compose plugin.
-- OpenSSL y curl.
-- Un servidor/VPS bajo contrato y control operativo de PEGADOS.
-- Un dominio propio y TLS gestionado por PEGADOS para acceso remoto desde el teléfono.
+## Preparación sin contratar todavía
+Se puede revisar el código, ejecutar pruebas locales y conservar esta configuración en Git. No crear secretos reales ni poner datos de producción en el repositorio. El archivo `.env.example` es solo una plantilla.
 
-## Instalación
-
-Desde esta carpeta:
-
-\`\`\`sh
+## Instalación local o en VPS
+```sh
+cp .env.example .env
+chmod 600 .env
+# Edita .env y coloca dos secretos distintos generados con:
+openssl rand -hex 48
+bash preflight.sh
 sudo bash install.sh
-\`\`\`
+```
+El instalador existente crea secretos automáticamente si no hay `.env`; si se usa plantilla, sustituir ambos valores de ejemplo antes de instalar.
 
-El instalador crea dos secretos aleatorios diferentes en \`.env\`, con permisos privados. No muestra ni sube esos secretos. También prepara almacenamiento persistente y levanta el servicio.
+## Acceso remoto HTTPS
+1. Crear un registro DNS A (y AAAA solo si IPv6 está configurado) para `PEGADOS_DOMAIN`, apuntando a la IP pública.
+2. Abrir TCP 80 y 443 en el firewall del proveedor y del sistema; UDP 443 es opcional para HTTP/3.
+3. Editar `PEGADOS_DOMAIN` en `.env` con el nombre real.
+4. Arrancar el proxy HTTPS: `docker compose -f compose.yaml -f compose.proxy.yaml up -d --build`.
+5. Verificar certificado y acceso HTTPS. Caddy obtiene y renueva certificados automáticamente.
+6. No exponer el puerto 8787 directamente a Internet. El proxy reenvía tráfico al servicio privado.
 
-Comprobar estado:
+## Conectar CORE Android
+1. Usa la URL HTTPS del servidor y el valor de `PEGADOS_CORE_READ_TOKEN` por un canal privado.
+2. Introduce URL y token en la consola privada CORE Android.
+3. No uses el token administrativo de CONTROL en CORE.
 
-\`\`\`sh
-docker compose -f compose.yaml ps
-curl http://127.0.0.1:8787/health
-\`\`\`
-
-El puerto se publica solamente en localhost. No abras el puerto 8787 directamente a Internet. Configura un proxy HTTPS/TLS propio hacia \`127.0.0.1:8787\`.
-
-## Conectar la aplicación CORE
-
-1. Obtén la URL HTTPS del servidor PEGADOS.
-2. Lee el valor de \`PEGADOS_CORE_READ_TOKEN\` de \`.env\` por un canal privado y seguro.
-3. En PEGADOS CORE Android, introduce esa URL y ese token en el panel de conexión privada.
-4. Guarda y consulta. La aplicación cifra la configuración localmente con Android Keystore.
-5. No copies el token administrativo de CONTROL a la aplicación CORE.
-
-## Seguridad y separación de roles
-
-- CORE: lectura de telemetría con \`PEGADOS_CORE_READ_TOKEN\`.
-- CONTROL: acciones administrativas con \`PEGADOS_CONTROL_ADMIN_TOKEN\`.
-- El servidor rechaza escrituras autenticadas con el token de solo lectura.
-- La base de datos persiste en \`data/core.db\`.
-- Los secretos y los datos quedan excluidos de Git mediante \`.gitignore\`.
-- El contenedor corre como usuario sin privilegios, filesystem raíz de solo lectura, sin capabilities y con puerto enlazado a localhost.
-
-## Respaldo
-
-Ejecuta periódicamente en el servidor:
-
-\`\`\`sh
+## Respaldo y restauración
+```sh
 docker compose -f compose.yaml exec -T pegados-core python /app/backup.py
-\`\`\`
+```
+Conservar respaldos fuera del servidor, cifrados y con acceso restringido. Hacer pruebas de restauración; un backup que nunca se restaura no está validado.
 
-El respaldo usa SQLite Backup API para crear una copia consistente y conserva las 14 copias más recientes en el volumen persistente. Programa este comando a diario con cron o un temporizador systemd del servidor. Guarda además una copia cifrada fuera del servidor para recuperación ante pérdida física. Ejemplo de cron diario a las 03:00 (ajusta la ruta real de instalación):\n\n```cron\n0 3 * * * cd /ruta/pegados/core/system-server/deploy && docker compose -f compose.yaml exec -T pegados-core python /app/backup.py\n```
+## Migración al servidor físico
+Seguir `MIGRATION-TO-OWN-SERVER.md`. Cambiar DNS solo después de restaurar y probar el destino. CORE, CONTROL y los servicios de entretenimiento requieren validaciones independientes.
 
 ## Estado real
-
-El código y el paquete de despliegue están preparados. El servidor no está activo hasta ejecutar el instalador en una máquina contratada y administrada por PEGADOS, configurar el dominio/TLS y conectar las fuentes de cada dominio.
+El código y las instrucciones están preparados en el repositorio. No hay servidor contratado/desplegado, dominio configurado, DNS ni TLS productivo hasta completar esos pasos. Los dominios sin adaptadores siguen pendientes; no se debe mostrar disponibilidad ficticia.
