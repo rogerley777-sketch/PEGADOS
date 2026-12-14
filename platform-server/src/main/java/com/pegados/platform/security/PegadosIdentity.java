@@ -36,7 +36,7 @@ public final class PegadosIdentity {
     }
 
     public static boolean verifyPassword(char[] password, String encoded) throws Exception {
-        if (password == null || encoded == null) return false;
+        if (password == null || password.length < 12 || password.length > 1024 || encoded == null) return false;
         String[] parts = encoded.split("\\$", -1);
         if (parts.length != 4 || !"pbkdf2-sha256".equals(parts[0])) return false;
         int iterations;
@@ -56,7 +56,7 @@ public final class PegadosIdentity {
 
     public static String issueAccessToken(String subject, Set<String> roles,
                                           long expiresAtEpochSeconds, byte[] signingKey) throws Exception {
-        if (subject == null || subject.isBlank() || subject.length() > 200)
+        if (subject == null || !subject.matches("[A-Za-z0-9@._:-]{1,120}"))
             throw new IllegalArgumentException("invalid subject");
         if (roles == null || roles.isEmpty() || roles.size() > 16)
             throw new IllegalArgumentException("at least one role is required");
