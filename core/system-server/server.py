@@ -187,6 +187,30 @@ class Handler(BaseHTTPRequestHandler):
         is_reader = hmac.compare_digest(supplied, read_expected)
         return is_admin or (is_reader and not admin_only)
 
+    def method_not_allowed(self):
+        self.send_response(405)
+        self.send_header("Allow", "GET, POST")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def do_HEAD(self):
+        return self.method_not_allowed()
+
+    def do_PUT(self):
+        return self.method_not_allowed()
+
+    def do_PATCH(self):
+        return self.method_not_allowed()
+
+    def do_DELETE(self):
+        return self.method_not_allowed()
+
+    def do_OPTIONS(self):
+        return self.method_not_allowed()
+
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/health":
