@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
+import java.security.MessageDigest;
 
 /**
  * First executable PEGADOS-owned backend service.
@@ -16,6 +17,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class PegadosServer {
     private static final long STARTED = System.nanoTime();
     private static final AtomicLong REQUESTS = new AtomicLong();
+    private static volatile String supervisionToken = System.getenv("PEGADOS_SUPERVISION_TOKEN");
 
     private PegadosServer() {}
 
@@ -28,6 +30,11 @@ public final class PegadosServer {
     }
 
     static HttpServer createServer(InetSocketAddress address) throws IOException {
+        return createServer(address, System.getenv("PEGADOS_SUPERVISION_TOKEN"));
+    }
+
+    static HttpServer createServer(InetSocketAddress address, String readToken) throws IOException {
+        supervisionToken = readToken;
         HttpServer server = HttpServer.create(address, 64);
         server.setExecutor(Executors.newFixedThreadPool(4, runnable -> {
             Thread thread = new Thread(runnable, "pegados-http");
@@ -64,6 +71,18 @@ public final class PegadosServer {
             respond(exchange, 405, "{\"error\":\"method_not_allowed\"}");
             return;
         }
+        String configuredToken = supervisionToken;
+        if (configuredToken == null || configuredToken.length() < 32) {
+            respond(exchange, 503, "{\"error\":\"supervision_auth_not_configured\"}");
+            return;
+        }
+        String authorization = exchange.getRequestHeaders().getFirst("Authorization");
+        String supplied = authorization != null && authorization.startsWith("Bearer ")
+            ? authorization.substring(7) : "";
+        if (!constantTimeEquals(configuredToken, supplied)) {
+            respond(exchange, 401, "{\"error\":\"unauthorized\"}");
+            return;
+        }
         long uptimeMs = (System.nanoTime() - STARTED) / 1_000_000L;
         long usedMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
         String body = "{\"platform\":\"PEGADOS CORE\","
@@ -98,6 +117,11 @@ public final class PegadosServer {
 
     private static void notFound(HttpExchange exchange) throws IOException {
         respond(exchange, 404, "{\"error\":\"not_found\"}");
+    }
+
+    private static boolean constantTimeEquals(String expected, String actual) {
+        return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8),
+            actual.getBytes(StandardCharsets.UTF_8));
     }
 
     private static void respond(HttpExchange exchange, int status, String body) throws IOException {
