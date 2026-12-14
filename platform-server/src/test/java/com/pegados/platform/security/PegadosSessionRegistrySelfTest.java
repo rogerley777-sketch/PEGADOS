@@ -20,7 +20,7 @@ public final class PegadosSessionRegistrySelfTest {
             require(claims != null && "owner".equals(claims.subject()), "valid session accepted");
             require(claims.hasRole("OWNER"), "owner role retained");
             boolean invalidSubjectRejected = false;
-            try { sessions.issue("owner\\nADMIN", Set.of("OWNER"), 300); }
+            try { sessions.issue("owner\nADMIN", Set.of("OWNER"), 300); }
             catch (IllegalArgumentException expected) { invalidSubjectRejected = true; }
             require(invalidSubjectRejected, "session subject cannot inject payload fields");
             require(sessions.validate(token + "x") == null, "tampered session rejected");
@@ -50,7 +50,7 @@ public final class PegadosSessionRegistrySelfTest {
         String sessionId = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(nonce);
         long expiry = java.time.Instant.now().getEpochSecond() + lifetime;
         String payload = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(
-            (sessionId + "\\n" + subject + "\\n" + role + "\\n" + expiry)
+            (sessionId + "\n" + subject + "\n" + role + "\n" + expiry)
                 .getBytes(java.nio.charset.StandardCharsets.UTF_8));
         javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
         mac.init(new javax.crypto.spec.SecretKeySpec(key, "HmacSHA256"));
