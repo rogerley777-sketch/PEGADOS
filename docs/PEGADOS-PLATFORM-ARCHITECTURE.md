@@ -152,6 +152,10 @@ SLO/alertas, respuesta a incidentes, capacidad, costos y escalamiento basado en 
 
 La consola solo debe mostrar como `online` los chequeos realmente ejecutados. El éxito de una compilación no equivale a un servicio desplegado ni a una plataforma lista para usuarios.
 
+## 11. Conexión del asistente y límites de propiedad
+
+La conexión opcional del asistente debe cumplir íntegramente [PEGADOS-CORE-ASSISTANT-SECURITY.md](PEGADOS-CORE-ASSISTANT-SECURITY.md). El asistente no recibe credenciales, secretos, claves de firma, acceso root ni control directo de infraestructura. CORE conserva solo lectura; CONTROL permanece separado y cada operación sensible exige aprobación explícita, de un solo uso y vinculada a parámetros exactos. El botón conectar/desconectar no se considera implementado hasta que exista autenticación real, sesión revocable en servidor, puente privado, pruebas negativas y auditoría. La documentación no activa el servicio ni autoriza despliegues.
+
 ## 10. Regla de cambios
 
 Todo cambio debe identificar alcance, archivos afectados, migraciones, riesgos, pruebas, impacto en versiones y método de reversión. Proteger builds y recursos oficiales. No modificar producción ni contratar servicios sin aprobación expresa del propietario.
