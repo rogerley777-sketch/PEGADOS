@@ -26,6 +26,7 @@ public final class PegadosServer {
             Math.max(4, Runtime.getRuntime().availableProcessors())));
         server.createContext("/v1/system/health", PegadosServer::health);
         server.createContext("/v1/system/manifest", PegadosServer::manifest);
+        server.createContext("/v1/system/supervision", PegadosServer::supervision);
         server.createContext("/", PegadosServer::notFound);
         Runtime.getRuntime().addShutdownHook(new Thread(() -> server.stop(1)));
         server.start();
@@ -43,6 +44,35 @@ public final class PegadosServer {
             + "\"version\":\"0.1.0\",\"checkedAt\":\"" + Instant.now() + "\","
             + "\"uptimeMs\":" + uptimeMs + ",\"requests\":" + requests + ","
             + "\"database\":\"not_configured\",\"externalDependencies\":\"not_connected\"}";
+        respond(exchange, 200, body);
+    }
+
+    /**
+     * Evidence-based supervision snapshot. It reports only process-local facts and
+     * explicitly marks unconnected systems as pending; it never fabricates health.
+     */
+    private static void supervision(HttpExchange exchange) throws IOException {
+        if (!"GET".equals(exchange.getRequestMethod())) {
+            respond(exchange, 405, "{\\"error\\":\\"method_not_allowed\\"}");
+            return;
+        }
+        long uptimeMs = (System.nanoTime() - STARTED) / 1_000_000L;
+        long usedMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+        String body = "{\\"platform\\":\\"PEGADOS CORE\\","
+            + "\\"supervisionMode\\":\\"process_local_evidence\\","
+            + "\\"capturedAt\\":\\"" + Instant.now() + "\\","
+            + "\\"process\\":{\\"status\\":\\"operational\\",\\"uptimeMs\\":" + uptimeMs
+            + ",\\"requestsObserved\\":" + REQUESTS.get()
+            + ",\\"heapUsedBytes\\":" + usedMemory + "},"
+            + "\\"domains\\":["
+            + "{\\"id\\":\\"http_server\\",\\"status\\":\\"operational\\",\\"evidence\\":\\"process running\\"},"
+            + "{\\"id\\":\\"database\\",\\"status\\":\\"not_configured\\",\\"evidence\\":\\"no database adapter configured\\"},"
+            + "{\\"id\\":\\"external_integrations\\",\\"status\\":\\"not_connected\\",\\"evidence\\":\\"no external integration configured\\"},"
+            + "{\\"id\\":\\"owner_authorization\\",\\"status\\":\\"primitive_only\\",\\"evidence\\":\\"authorization gate not wired to HTTP routes\\"},"
+            + "{\\"id\\":\\"audit\\",\\"status\\":\\"local_component_only\\",\\"evidence\\":\\"local journal component exists; production tamper protection pending\\"},"
+            + "{\\"id\\":\\"backup_restore\\",\\"status\\":\\"not_implemented\\",\\"evidence\\":\\"backup and restore workflow pending\\"},"
+            + "{\\"id\\":\\"release_signing\\",\\"status\\":\\"not_verified\\",\\"evidence\\":\\"no production signing verification in this service\\"}"
+            + "]}";
         respond(exchange, 200, body);
     }
 
