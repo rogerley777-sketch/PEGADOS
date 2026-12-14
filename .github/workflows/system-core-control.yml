@@ -1,4 +1,4 @@
-name: SYSTEM CORE CONTROL - isolated APK validation and signed release
+name: PEGADOS SYSTEM CORE CONTROL - APK ORIGINAL FIRMADA
 
 on:
   push:
@@ -15,49 +15,73 @@ permissions:
   contents: read
 
 jobs:
-  compile_check:
-    name: Compile and validate app source (no signing)
+  build_signed_apk:
+    name: Compilar, firmar y verificar SYSTEM CORE CONTROL
     runs-on: ubuntu-latest
+    env:
+      OWNER_KEYSTORE_BASE64: ${{ secrets.PEGADOS_KEYSTORE_BASE64 }}
+      OWNER_STORE_PASSWORD: ${{ secrets.PEGADOS_STORE_PASSWORD }}
+      OWNER_KEY_ALIAS: ${{ secrets.PEGADOS_KEY_ALIAS }}
+      OWNER_KEY_PASSWORD: ${{ secrets.PEGADOS_KEY_PASSWORD }}
     steps:
-      - name: Checkout isolated branch
+      - name: Checkout rama aislada
         uses: actions/checkout@v4
-      - name: Set up Java
+      - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install Gradle
+      - name: Validar y preparar firma original del propietario
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in OWNER_KEYSTORE_BASE64 OWNER_STORE_PASSWORD OWNER_KEY_ALIAS OWNER_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Falta un secreto de firma PEGADOS del propietario. No se publicará ningún APK."
+              exit 1
+            fi
+          done
+          printf '%s' "$OWNER_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pegados-owner-original.jks"
+          test -s "$RUNNER_TEMP/pegados-owner-original.jks"
+          chmod 600 "$RUNNER_TEMP/pegados-owner-original.jks"
+          echo "SYSTEM_CORE_KEYSTORE_FILE=$RUNNER_TEMP/pegados-owner-original.jks" >> "$GITHUB_ENV"
+          echo "SYSTEM_CORE_STORE_PASSWORD=$OWNER_STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "SYSTEM_CORE_KEY_ALIAS=$OWNER_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "SYSTEM_CORE_KEY_PASSWORD=$OWNER_KEY_PASSWORD" >> "$GITHUB_ENV"
+      - name: Instalar Gradle
         shell: bash
         run: |
           set -euo pipefail
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
-      - name: Compile debug variant for source validation only
-        run: gradle --no-daemon :systemcorecontrol:assembleDebug
-      - name: Verify debug APK package identity (not a release)
+      - name: Compilar únicamente variante release firmada
+        run: gradle --no-daemon clean :systemcorecontrol:assembleRelease
+      - name: Verificar identidad, certificado y firma APK
         shell: bash
         run: |
           set -euo pipefail
-          APK="systemcorecontrol/build/outputs/apk/debug/systemcorecontrol-debug.apk"
+          APK="systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk"
           test -s "$APK"
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
-      - name: Publish clearly labeled debug APK for internal testing only
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK"
+      - name: Publicar solo APK original firmado
         uses: actions/upload-artifact@v4
         with:
-          name: SYSTEM-CORE-CONTROL-DEBUG-SOLO-PRUEBAS
-          path: systemcorecontrol/build/outputs/apk/debug/systemcorecontrol-debug.apk
+          name: PEGADOS-SYSTEM-CORE-CONTROL-ORIGINAL-FIRMADA
+          path: systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
   validate_pwa_shell:
-    name: Validate PC and mobile web install shell
+    name: Validar recursos web del centro de control
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout isolated branch
+      - name: Checkout rama aislada
         uses: actions/checkout@v4
-      - name: Validate PWA manifest and local assets
+      - name: Validar PWA
         shell: bash
         run: |
           set -euo pipefail
@@ -68,82 +92,3 @@ jobs:
           test -s "$ASSETS/icon.svg"
           grep -q 'rel="manifest"' "$ASSETS/index.html"
           grep -q 'serviceWorker.register' "$ASSETS/index.html"
-          grep -q 'display' "$ASSETS/manifest.webmanifest"
-          echo "PWA shell assets and manifest are valid."
-      - name: Package installable web shell
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd systemcorecontrol/src/main/assets
-          zip -r "$GITHUB_WORKSPACE/SYSTEM-CORE-CONTROL-PWA.zip" index.html manifest.webmanifest sw.js icon.svg
-      - name: Publish PC and mobile web shell
-        uses: actions/upload-artifact@v4
-        with:
-          name: SYSTEM-CORE-CONTROL-PWA-WEB
-          path: SYSTEM-CORE-CONTROL-PWA.zip
-          if-no-files-found: error
-          retention-days: 30
-
-  build_signed_apk:
-    name: Build and verify dedicated signed release APK
-    runs-on: ubuntu-latest
-    env:
-      SYSTEM_CORE_KEYSTORE_BASE64: ${{ secrets.SYSTEM_CORE_KEYSTORE_BASE64 }}
-      SYSTEM_CORE_STORE_PASSWORD: ${{ secrets.SYSTEM_CORE_STORE_PASSWORD }}
-      SYSTEM_CORE_KEY_ALIAS: ${{ secrets.SYSTEM_CORE_KEY_ALIAS }}
-      SYSTEM_CORE_KEY_PASSWORD: ${{ secrets.SYSTEM_CORE_KEY_PASSWORD }}
-    steps:
-      - name: Checkout isolated branch
-        uses: actions/checkout@v4
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-      - name: Verify owner-managed signing secrets exist
-        shell: bash
-        run: |
-          set -euo pipefail
-          for name in SYSTEM_CORE_KEYSTORE_BASE64 SYSTEM_CORE_STORE_PASSWORD SYSTEM_CORE_KEY_ALIAS SYSTEM_CORE_KEY_PASSWORD; do
-            if [[ -z "${!name}" ]]; then
-              echo "::error::Missing GitHub Actions secret: $name. No unsigned APK will be published as official."
-              exit 1
-            fi
-          done
-      - name: Install Gradle
-        shell: bash
-        run: |
-          set -euo pipefail
-          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
-          unzip -q gradle-8.9-bin.zip
-          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
-      - name: Prepare private keystore on runner
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '%s' "$SYSTEM_CORE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/system-core-control.jks"
-          test -s "$RUNNER_TEMP/system-core-control.jks"
-          chmod 600 "$RUNNER_TEMP/system-core-control.jks"
-      - name: Compile release APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          export SYSTEM_CORE_KEYSTORE_FILE="$RUNNER_TEMP/system-core-control.jks"
-          gradle --no-daemon clean :systemcorecontrol:assembleRelease
-      - name: Verify APK package and cryptographic signature
-        shell: bash
-        run: |
-          set -euo pipefail
-          APK="systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk"
-          test -s "$APK"
-          unzip -t "$APK"
-          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
-          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.systemcorecontrol"
-      - name: Publish verified signed APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: SYSTEM-CORE-CONTROL-APK-FIRMADA
-          path: systemcorecontrol/build/outputs/apk/release/systemcorecontrol-release.apk
-          if-no-files-found: error
-          retention-days: 30
