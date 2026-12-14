@@ -1,0 +1,61 @@
+# PEGADOS CORE — sistema central propio
+
+Este módulo pertenece al sistema PEGADOS CORE. No depende de GitHub Actions, Supabase, Firebase ni de un proveedor de telemetría. El repositorio puede utilizarse como herramienta de desarrollo, pero no forma parte del funcionamiento en producción.
+
+## Componentes integrados
+
+- CORE Android: consola privada de supervisión.
+- CORE API: servicio central privado definido en `server.py`.
+- Persistencia: SQLite local en el servidor, sin servicio de base de datos externo.
+- Registro: siete dominios tecnológicos con estado inicial `pending`; nunca se marcan como online sin una comprobación real.
+- Autenticación: token de operador configurado únicamente en el servidor. No incrustar el token dentro del APK.
+- CONTROL: futura interfaz administrativa privada que consumirá esta misma API; no es una aplicación pública separada.
+
+## Requisitos
+
+- Python 3.10 o posterior.
+- Un servidor o equipo bajo control operativo de PEGADOS.
+- Un secreto aleatorio de al menos 40 caracteres, suministrado mediante variable de entorno.
+- Para acceso remoto, dominio y TLS terminados en un proxy HTTPS propio.
+
+## Ejecución local de prueba
+
+```sh
+export PEGADOS_CORE_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export PEGADOS_CORE_BIND="127.0.0.1"
+export PEGADOS_CORE_PORT="8787"
+python3 server.py
+```
+
+Comprobación local de salud:
+
+```sh
+curl http://127.0.0.1:8787/health
+```
+
+Consulta autenticada:
+
+```sh
+curl -H "Authorization: Bearer $PEGADOS_CORE_TOKEN" http://127.0.0.1:8787/v1/core/overview
+```
+
+## Seguridad y despliegue
+
+- El servicio escucha en `127.0.0.1` por defecto; no exponer el puerto directamente a Internet.
+- Para acceso remoto, publicar únicamente mediante HTTPS/TLS en infraestructura administrada por PEGADOS.
+- Guardar el secreto en un archivo de entorno con permisos restrictivos; nunca en Git, el APK, capturas o logs.
+- Mantener el archivo SQLite y sus respaldos en almacenamiento persistente con acceso limitado.
+- La ruta `/health` no revela información operativa. El resumen y las actualizaciones requieren autenticación.
+- Las fuentes de cada dominio deben conectarse y probarse individualmente antes de marcar su estado como online.
+
+## API
+
+- `GET /health`: salud básica del proceso.
+- `GET /v1/core/overview`: estado de los siete dominios; requiere Bearer token.
+- `POST /v1/core/domains/{01..07}/status`: registra una comprobación autenticada con `status`, `source` y `detail`.
+
+Estados permitidos: `pending`, `online`, `degraded`, `offline`.
+
+## Estado actual
+
+El código del servidor queda incorporado al sistema fuente de PEGADOS CORE. Todavía requiere desplegarse en un servidor bajo control de PEGADOS, configurar el secreto, TLS, almacenamiento persistente y conectar los adaptadores reales de cada dominio. Hasta entonces, la consola debe mostrar telemetría pendiente, no disponibilidad ficticia.
