@@ -32,6 +32,6 @@ jobs:
       - name: Compile server modules
         run: python -m compileall -q core/system-server
 
-      - name: Run CORE API tests
+      - name: Run CORE server, backup and restore tests
         working-directory: core/system-server
-        run: python -m unittest -v test_server
+        run: python -m unittest -v test_server test_backup test_restore
