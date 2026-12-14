@@ -23,7 +23,7 @@ class CoreApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         server.initialize()
-        cls.httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.httpd = server.BoundedThreadingHTTPServer(("127.0.0.1", 0), server.Handler, max_concurrent_requests=8)
         cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
         cls.thread.start()
         cls.base = "http://127.0.0.1:%d" % cls.httpd.server_address[1]
@@ -125,6 +125,30 @@ class CoreApiTests(unittest.TestCase):
         connection.close()
         self.assertEqual(response.status, 411)
         self.assertEqual(payload["error"], "content_length_required")
+
+
+    def test_overload_is_rejected_without_spawning_unbounded_threads(self):
+        limited = server.BoundedThreadingHTTPServer(
+            ("127.0.0.1", 0), server.Handler, max_concurrent_requests=1
+        )
+        limited._request_slots.acquire()
+        thread = threading.Thread(target=limited.serve_forever, daemon=True)
+        thread.start()
+        try:
+            connection = http.client.HTTPConnection(
+                "127.0.0.1", limited.server_address[1], timeout=3
+            )
+            connection.request("GET", "/health")
+            response = connection.getresponse()
+            response.read()
+            connection.close()
+            self.assertEqual(response.status, 503)
+            self.assertEqual(response.getheader("Retry-After"), "1")
+        finally:
+            limited._request_slots.release()
+            limited.shutdown()
+            limited.server_close()
+            thread.join(timeout=2)
 
     def test_unknown_route_is_not_found(self):
         code, _ = self.request("/not-a-route")
