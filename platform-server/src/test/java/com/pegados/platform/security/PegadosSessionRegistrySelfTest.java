@@ -24,6 +24,9 @@ public final class PegadosSessionRegistrySelfTest {
             catch (IllegalArgumentException expected) { invalidSubjectRejected = true; }
             require(invalidSubjectRejected, "session subject cannot inject payload fields");
             require(sessions.validate(token + "x") == null, "tampered session rejected");
+            String invalidSession = createSignedSession(key, "owner", "OWNER", 7200);
+            require(sessions.validate(invalidSession) == null,
+                "session exceeding one-hour maximum rejected");
             require(sessions.revoke(token), "valid session revoked");
             require(sessions.validate(token) == null, "revoked session rejected");
             PegadosSessionRegistry afterRestart = new PegadosSessionRegistry(
@@ -38,6 +41,22 @@ public final class PegadosSessionRegistrySelfTest {
                 });
             }
         }
+    }
+
+    private static String createSignedSession(byte[] key, String subject, String role, long lifetime)
+            throws Exception {
+        byte[] nonce = new byte[24];
+        java.util.Arrays.fill(nonce, (byte) 7);
+        String sessionId = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(nonce);
+        long expiry = java.time.Instant.now().getEpochSecond() + lifetime;
+        String payload = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(
+            (sessionId + "\\n" + subject + "\\n" + role + "\\n" + expiry)
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+        mac.init(new javax.crypto.spec.SecretKeySpec(key, "HmacSHA256"));
+        String signature = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(
+            mac.doFinal(payload.getBytes(java.nio.charset.StandardCharsets.US_ASCII)));
+        return payload + "." + signature;
     }
 
     private static void require(boolean condition, String message) {
