@@ -34,6 +34,12 @@ class CoreApiTests(unittest.TestCase):
         cls.thread.join(timeout=2)
         TEMP.cleanup()
 
+    def setUp(self):
+        with server.connect() as db:
+            db.execute("UPDATE domains SET status='pending', source='not-configured', detail='Fuente propia pendiente de conectar', checked_at=NULL")
+            db.execute("DELETE FROM events")
+            db.commit()
+
     def request(self, path, token=None, method="GET", payload=None):
         data = None if payload is None else json.dumps(payload).encode("utf-8")
         headers = {}
