@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """PEGADOS CORE private control API. Python standard library only."""
 import hmac
+import hashlib
 import json
 import os
 import re
@@ -61,6 +62,12 @@ def initialize():
             db.execute("ALTER TABLE events ADD COLUMN previous_state TEXT")
         if "actor_type" not in event_columns:
             db.execute("ALTER TABLE events ADD COLUMN actor_type TEXT")
+        db.execute("""CREATE TABLE IF NOT EXISTS admin_requests (
+            idempotency_key TEXT PRIMARY KEY,
+            payload_hash TEXT NOT NULL,
+            response_json TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+        )""")
         db.execute("CREATE INDEX IF NOT EXISTS idx_events_id_desc ON events(id DESC)")
         for item in DOMAINS:
             db.execute("INSERT OR IGNORE INTO domains(id,name,description) VALUES(?,?,?)", item)
@@ -249,26 +256,52 @@ class Handler(BaseHTTPRequestHandler):
             source = source_value.strip()
             detail = detail_value.strip()
             domain_id = match.group(1)
+            idempotency_key = self.headers.get("Idempotency-Key", "").strip()
+            if idempotency_key and not re.fullmatch(r"[A-Za-z0-9._:-]{16,128}", idempotency_key):
+                return self.send_json(400, {"error": "invalid_idempotency_key"})
+            response_payload = {"updated": True, "domain": domain_id, "status": state}
+            canonical_payload = json.dumps(
+                {"domain": domain_id, "status": state, "source": source, "detail": detail},
+                sort_keys=True, separators=(",", ":"), ensure_ascii=False
+            ).encode("utf-8")
+            payload_hash = hashlib.sha256(canonical_payload).hexdigest()
             with connect() as db:
+                # Serialize writes so concurrent retries cannot duplicate an audit event.
+                db.execute("BEGIN IMMEDIATE")
+                if idempotency_key:
+                    previous = db.execute(
+                        "SELECT payload_hash,response_json FROM admin_requests WHERE idempotency_key=?",
+                        (idempotency_key,)
+                    ).fetchone()
+                    if previous:
+                        if not hmac.compare_digest(previous["payload_hash"], payload_hash):
+                            db.rollback()
+                            return self.send_json(409, {"error": "idempotency_key_reused"})
+                        db.commit()
+                        return self.send_json(200, json.loads(previous["response_json"]))
                 current = db.execute("SELECT status FROM domains WHERE id=?", (domain_id,)).fetchone()
                 if not current:
+                    db.rollback()
                     return self.send_json(404, {"error": "unknown_domain"})
                 previous_state = current["status"]
                 db.execute("UPDATE domains SET status=?,source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?",
                            (state, source, detail, domain_id))
-                # The current shared admin credential identifies the CONTROL
-                # service, not an individual human operator.
+                # The shared credential identifies CONTROL, not a human operator.
                 db.execute(
                     "INSERT INTO events(domain_id,previous_state,state,actor_type,source,detail) VALUES(?,?,?,?,?,?)",
                     (domain_id, previous_state, state, "control-admin-credential", source, detail)
                 )
-                # Bound local pilot storage; keep the newest audit events.
                 db.execute(
                     "DELETE FROM events WHERE id NOT IN (SELECT id FROM events ORDER BY id DESC LIMIT ?)",
                     (MAX_EVENT_ROWS,)
                 )
+                if idempotency_key:
+                    db.execute(
+                        "INSERT INTO admin_requests(idempotency_key,payload_hash,response_json) VALUES(?,?,?)",
+                        (idempotency_key, payload_hash, json.dumps(response_payload, separators=(",", ":")))
+                    )
                 db.commit()
-            return self.send_json(200, {"updated": True, "domain": domain_id, "status": state})
+            return self.send_json(200, response_payload)
         except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
             return self.send_json(400, {"error": "invalid_json"})
 
