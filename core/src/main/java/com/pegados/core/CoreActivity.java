@@ -204,12 +204,12 @@ public final class CoreActivity extends Activity {
                         .append(item.optString("name")).append("  ·  ")
                         .append(state.toUpperCase(java.util.Locale.ROOT)).append("\\n");
                 }
-                final String line = "SERVIDOR PEGADOS CONECTADO · " + online + "/" + list.length()
+                final int activeCount = online;\n                final int totalDomains = list.length();\n                final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
                 final String detail = summary.toString();
                 mainHandler.post(() -> {
                     status.setText(line);
-                    status.setTextColor(online == list.length() ? CYAN : AMBER);
+                    status.setTextColor(activeCount == totalDomains ? CYAN : AMBER);
                     domains.setText(detail);
                 });
             } catch (Exception error) {
