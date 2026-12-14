@@ -7,7 +7,7 @@ Este módulo pertenece al sistema PEGADOS CORE. No depende de GitHub Actions, Su
 - CORE Android: consola privada de supervisión.
 - CORE API: servicio central privado definido en `server.py`.
 - Persistencia: SQLite local en el servidor, sin servicio de base de datos externo.
-- Registro: siete dominios tecnológicos con estado inicial `pending`; nunca se marcan como online sin una comprobación real.
+- Registro: siete dominios tecnológicos. CORE ejecuta comprobaciones locales reales de almacenamiento, integridad SQLite, separación de credenciales y registro de eventos. Los dominios sin adaptador propio permanecen `pending`; la comprobación parcial del host se marca `degraded`.
 - Autenticación: CORE usa un secreto de solo lectura; CONTROL usa otro secreto administrativo distinto. Ambos se configuran únicamente en el servidor. No incrustar el token dentro del APK.
 - CONTROL: futura interfaz administrativa privada que consumirá esta misma API; no es una aplicación pública separada.
 
@@ -52,7 +52,8 @@ curl -H "Authorization: Bearer $PEGADOS_CORE_READ_TOKEN" http://127.0.0.1:8787/v
 ## API
 
 - `GET /health`: salud básica del proceso.
-- `GET /v1/core/overview`: estado de los siete dominios; requiere Bearer token.
+- `GET /v1/core/overview`: estado de los siete dominios y comprobaciones locales del servidor; requiere Bearer token.
+- `GET /v1/core/events?limit=50`: historial autenticado de eventos, máximo 100 registros; requiere Bearer token.
 - `POST /v1/core/domains/{01..07}/status`: registra una comprobación autenticada con `status`, `source` y `detail`.
 
 Estados permitidos: `pending`, `online`, `degraded`, `offline`.
@@ -79,4 +80,4 @@ Este procedimiento crea una identidad de servicio restringida, una base SQLite p
 
 ## Estado actual
 
-El código del servidor queda incorporado al sistema fuente de PEGADOS CORE. Todavía requiere desplegarse en un servidor bajo control de PEGADOS, configurar el secreto, TLS, almacenamiento persistente y conectar los adaptadores reales de cada dominio. Hasta entonces, la consola debe mostrar telemetría pendiente, no disponibilidad ficticia.
+El código del servidor queda incorporado al sistema fuente de PEGADOS CORE. Todavía requiere desplegarse en un servidor bajo control de PEGADOS, configurar el secreto, TLS y almacenamiento persistente. Los chequeos locales de CORE ya están implementados; los adaptadores específicos de arquitectura completa, motor/clientes y despliegues siguen pendientes. Hasta entonces, la consola debe mostrar telemetría pendiente, no disponibilidad ficticia.
