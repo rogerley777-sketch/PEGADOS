@@ -165,7 +165,6 @@ public final class SystemCoreActivity extends Activity {
             addDomain(id.replace('_',' ').toUpperCase()+" · "+state.toUpperCase()+"\n"+evidence,color);
         }
     }
-    private void addDomain(String value,String ignored) { addDomain(value,AMBER); }
     private void addDomain(String value,int color) {
         LinearLayout row=column(); row.setPadding(0,9,0,9);
         row.addView(text(value,12,color,true));
