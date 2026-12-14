@@ -8,20 +8,21 @@ Este módulo pertenece al sistema PEGADOS CORE. No depende de GitHub Actions, Su
 - CORE API: servicio central privado definido en `server.py`.
 - Persistencia: SQLite local en el servidor, sin servicio de base de datos externo.
 - Registro: siete dominios tecnológicos con estado inicial `pending`; nunca se marcan como online sin una comprobación real.
-- Autenticación: token de operador configurado únicamente en el servidor. No incrustar el token dentro del APK.
+- Autenticación: CORE usa un secreto de solo lectura; CONTROL usa otro secreto administrativo distinto. Ambos se configuran únicamente en el servidor. No incrustar el token dentro del APK.
 - CONTROL: futura interfaz administrativa privada que consumirá esta misma API; no es una aplicación pública separada.
 
 ## Requisitos
 
 - Python 3.10 o posterior.
 - Un servidor o equipo bajo control operativo de PEGADOS.
-- Un secreto aleatorio de al menos 40 caracteres, suministrado mediante variable de entorno.
+- Dos secretos aleatorios distintos de al menos 40 caracteres: uno de solo lectura para CORE y otro de administración para CONTROL.
 - Para acceso remoto, dominio y TLS terminados en un proxy HTTPS propio.
 
 ## Ejecución local de prueba
 
 ```sh
-export PEGADOS_CORE_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export PEGADOS_CORE_READ_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export PEGADOS_CONTROL_ADMIN_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
 export PEGADOS_CORE_BIND="127.0.0.1"
 export PEGADOS_CORE_PORT="8787"
 python3 server.py
@@ -36,7 +37,7 @@ curl http://127.0.0.1:8787/health
 Consulta autenticada:
 
 ```sh
-curl -H "Authorization: Bearer $PEGADOS_CORE_TOKEN" http://127.0.0.1:8787/v1/core/overview
+curl -H "Authorization: Bearer $PEGADOS_CORE_READ_TOKEN" http://127.0.0.1:8787/v1/core/overview
 ```
 
 ## Seguridad y despliegue
@@ -66,7 +67,7 @@ sudo install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server/da
 sudo install -d -o root -g pegados -m 0750 /etc/pegados
 sudo install -o pegados -g pegados -m 0750 core/system-server/server.py /opt/pegados/core-system/server/server.py
 sudo install -o root -g root -m 0644 core/system-server/pegados-core.service /etc/systemd/system/pegados-core.service
-sudo sh -c 'printf "PEGADOS_CORE_TOKEN=%s\\nPEGADOS_CORE_BIND=127.0.0.1\\nPEGADOS_CORE_PORT=8787\\nPEGADOS_CORE_DB=/opt/pegados/core-system/server/data/core.db\\n" "$(openssl rand -hex 32)" > /etc/pegados/core.env'
+sudo sh -c 'printf "PEGADOS_CORE_READ_TOKEN=%s\\nPEGADOS_CONTROL_ADMIN_TOKEN=%s\\nPEGADOS_CORE_BIND=127.0.0.1\\nPEGADOS_CORE_PORT=8787\\nPEGADOS_CORE_DB=/opt/pegados/core-system/server/data/core.db\\n" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > /etc/pegados/core.env'
 sudo chown root:pegados /etc/pegados/core.env
 sudo chmod 0640 /etc/pegados/core.env
 sudo systemctl daemon-reload
@@ -74,7 +75,7 @@ sudo systemctl enable --now pegados-core
 sudo systemctl status pegados-core
 ```
 
-Este procedimiento crea una identidad de servicio restringida, una base SQLite persistente y un secreto aleatorio que no se guarda en el repositorio. El puerto queda enlazado a localhost. Para que un teléfono acceda de forma remota, falta configurar un dominio y un proxy HTTPS/TLS en infraestructura controlada por PEGADOS; no se debe abrir el puerto 8787 directamente a Internet.
+Este procedimiento crea una identidad de servicio restringida, una base SQLite persistente y un secreto aleatorio que no se guarda en el repositorio. El puerto queda enlazado a localhost. La app CORE utiliza PEGADOS_CORE_READ_TOKEN y CONTROL debe utilizar PEGADOS_CONTROL_ADMIN_TOKEN. Para que un teléfono acceda de forma remota, falta configurar un dominio y un proxy HTTPS/TLS en infraestructura controlada por PEGADOS; no se debe abrir el puerto 8787 directamente a Internet.
 
 ## Estado actual
 
