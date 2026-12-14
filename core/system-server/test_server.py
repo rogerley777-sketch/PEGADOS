@@ -55,6 +55,14 @@ class CoreApiTests(unittest.TestCase):
         except urllib.error.HTTPError as error:
             return error.code, json.loads(error.read().decode("utf-8"))
 
+
+    def test_sqlite_pilot_uses_wal_and_busy_timeout(self):
+        with server.connect() as db:
+            mode = db.execute("PRAGMA journal_mode").fetchone()[0]
+            timeout = db.execute("PRAGMA busy_timeout").fetchone()[0]
+        self.assertEqual(mode.lower(), "wal")
+        self.assertEqual(timeout, 10000)
+
     def test_health_checks_persistent_database(self):
         code, payload = self.request("/health")
         self.assertEqual(code, 200)
