@@ -167,6 +167,36 @@ class CoreApiTests(unittest.TestCase):
 
 
 
+    def test_admin_post_rejects_oversized_body_without_writing(self):
+        code, payload = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+            {"status": "online", "source": "oversized-body", "detail": "x" * 5000}
+        )
+        self.assertEqual(code, 413)
+        self.assertEqual(payload["error"], "body_too_large")
+        with server.connect() as db:
+            count = db.execute(
+                "SELECT COUNT(*) FROM events WHERE source='oversized-body'"
+            ).fetchone()[0]
+        self.assertEqual(count, 0)
+
+    def test_event_history_rejects_non_numeric_limit(self):
+        code, payload = self.request("/v1/core/events?limit=abc", server.READ_TOKEN)
+        self.assertEqual(code, 400)
+        self.assertEqual(payload["error"], "invalid_limit")
+
+    def test_event_history_limit_is_capped_at_one_hundred(self):
+        with server.connect() as db:
+            for index in range(105):
+                db.execute(
+                    "INSERT INTO events(domain_id,state,source,detail) VALUES('01','online',?,?)",
+                    ("history-limit-%03d" % index, "test")
+                )
+            db.commit()
+        code, payload = self.request("/v1/core/events?limit=999", server.READ_TOKEN)
+        self.assertEqual(code, 200)
+        self.assertEqual(len(payload["events"]), 100)
+
     def test_accepted_sockets_have_a_finite_timeout(self):
         limited = server.BoundedThreadingHTTPServer(
             ("127.0.0.1", 0), server.Handler, max_concurrent_requests=1
