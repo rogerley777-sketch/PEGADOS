@@ -1,24 +1,26 @@
 # PEGADOS Platform Server
 
-Primer servicio ejecutable del backend propio de PEGADOS. Java 17, usando APIs incluidas en el JDK, sin SDK ni servicio SaaS en tiempo de ejecución.
-
-## Ejecutar localmente
-```bash
-gradle :platform-server:run
-```
-Puerto por defecto: 8080. Puede cambiarse con `PEGADOS_PORT`.
+Primer servicio ejecutable del backend propio de PEGADOS. Java 17, con APIs del JDK y sin SDK ni SaaS en tiempo de ejecución.
 
 ## API v1
 - `GET /v1/system/health`: estado real del proceso.
-- `GET /v1/system/manifest`: manifiesto de componentes y estado de implementación.
+- `GET /v1/system/manifest`: manifiesto de componentes.
 
 ## Persistencia propia inicial
-`PegadosLocalStore` implementa almacenamiento local interno mediante snapshots, escritura temporal y reemplazo atómico. Incluye lectura, escritura, eliminación y recuperación tras reinicio. No expone todavía operaciones de escritura por HTTP.
+`PegadosLocalStore` proporciona snapshots locales con reemplazo atómico, lectura, escritura, eliminación y recuperación tras reinicio.
 
-Verificación sin bibliotecas externas:
+## Identidad propia — primitivas iniciales
+`PegadosIdentity` incorpora:
+- Hash de contraseñas PBKDF2-HMAC-SHA256 con salt aleatorio y 310.000 iteraciones.
+- Verificación en tiempo constante del hash.
+- Tokens de acceso HMAC-SHA256 con vencimiento máximo de una hora y roles.
+- Rechazo de tokens alterados, vencidos o firmados con otra clave.
+
+Verificación local:
 ```bash
 gradle :platform-server:verifyLocalStore
+gradle :platform-server:verifyIdentity
 ```
 
-## Límites explícitos
-Este módulo aún no es una base de datos distribuida ni tiene autenticación de usuarios, cifrado en reposo, replicación, migraciones, TLS o despliegue de producción. No exponer endpoints de escritura hasta completar identidad, autorización, auditoría, límites de uso y controles de recuperación. La persistencia local es el primer bloque de ingeniería, no la base de datos final de toda la plataforma.
+## Límites de seguridad
+Estas son primitivas criptográficas, no un sistema de cuentas listo para producción. Aún faltan almacenamiento seguro de usuarios, rotación y custodia de claves, revocación de sesiones, protección contra fuerza bruta, auditoría, TLS y pruebas independientes de seguridad. No exponer autenticación a usuarios ni declarar CORE conectado hasta completar esos controles.
