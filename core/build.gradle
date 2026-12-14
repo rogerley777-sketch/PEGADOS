@@ -27,8 +27,7 @@ android {
         }
         release {
             minifyEnabled false
-            def ks = System.getenv("PEGADOS_CORE_KEYSTORE_PATH")
-            if (ks != null && !ks.isEmpty()) signingConfig signingConfigs.corePersistent
+            signingConfig signingConfigs.corePersistent
         }
     }
 }
