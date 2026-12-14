@@ -35,5 +35,7 @@ jobs:
         run: gradle --no-daemon :platform-server:verifyLocalStore
       - name: Verify PEGADOS identity primitives
         run: gradle --no-daemon :platform-server:verifyIdentity
+      - name: Verify PEGADOS session lifecycle
+        run: gradle --no-daemon :platform-server:verifySessions
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
