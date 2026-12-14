@@ -6,6 +6,7 @@ import os
 import re
 import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import threading
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import shutil
@@ -83,6 +84,44 @@ def refresh_core_checks(db):
         "UPDATE domains SET status='online',source=?,detail=?,checked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id='07'",
         ("PEGADOS CORE event store", "Registro persistente de eventos disponible; %d eventos almacenados." % event_count)
     )
+
+class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+    """Bound per-process request threads; scale out behind a load balancer."""
+    request_queue_size = 128
+
+    def __init__(self, server_address, RequestHandlerClass, max_concurrent_requests=64):
+        if not 1 <= int(max_concurrent_requests) <= 512:
+            raise ValueError("max_concurrent_requests must be between 1 and 512")
+        self.max_concurrent_requests = int(max_concurrent_requests)
+        self._request_slots = threading.BoundedSemaphore(self.max_concurrent_requests)
+        super().__init__(server_address, RequestHandlerClass)
+
+    def process_request(self, request, client_address):
+        if not self._request_slots.acquire(blocking=False):
+            try:
+                request.sendall(
+                    b"HTTP/1.1 503 Service Unavailable\\r\\n"
+                    b"Connection: close\\r\\n"
+                    b"Content-Length: 0\\r\\n"
+                    b"Retry-After: 1\\r\\n\\r\\n"
+                )
+            except OSError:
+                pass
+            finally:
+                self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._request_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._request_slots.release()
+
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "PEGADOS-CORE"
@@ -197,7 +236,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     initialize()
-    httpd = ThreadingHTTPServer((BIND, PORT), Handler)
+    max_requests = int(os.environ.get("PEGADOS_CORE_MAX_CONCURRENT_REQUESTS", "64"))
+    httpd = BoundedThreadingHTTPServer((BIND, PORT), Handler, max_requests)
     httpd.daemon_threads = True
     print("PEGADOS CORE private API listening on %s:%s" % (BIND, PORT), flush=True)
     httpd.serve_forever()
