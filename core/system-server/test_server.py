@@ -130,7 +130,11 @@ class CoreApiTests(unittest.TestCase):
         code, payload = self.request("/v1/core/events?limit=5", server.READ_TOKEN)
         self.assertEqual(code, 200)
         self.assertGreaterEqual(len(payload["events"]), 1)
-        self.assertEqual(payload["events"][0]["source"], "unit-test")
+        event = payload["events"][0]
+        self.assertEqual(event["source"], "unit-test")
+        self.assertEqual(event["previous_state"], "pending")
+        self.assertEqual(event["state"], "degraded")
+        self.assertEqual(event["actor_type"], "control-admin-credential")
 
     def test_admin_post_requires_json_content_type(self):
         req = urllib.request.Request(
