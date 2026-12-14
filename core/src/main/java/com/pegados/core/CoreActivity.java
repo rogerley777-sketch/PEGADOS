@@ -229,7 +229,8 @@ public final class CoreActivity extends Activity {
                         mainHandler.post(() -> {
                             if (domainStateLabels[index] != null) {
                                 domainStateLabels[index].setText(stateLabel);
-                                domainStateLabels[index].setTextColor(stateColor);\n                                domainStateLabels[index].setBackground(shape(Color.rgb(28, 32, 53), stateColor, 28));
+                                domainStateLabels[index].setTextColor(stateColor);
+                                domainStateLabels[index].setBackground(shape(Color.rgb(28, 32, 53), stateColor, 28));
                             }
                             if (domainDetailLabels[index] != null) domainDetailLabels[index].setText(item.optString("description", ""));
                             if (domainSourceLabels[index] != null) domainSourceLabels[index].setText(sourceText);
