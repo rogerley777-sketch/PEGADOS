@@ -45,5 +45,7 @@ jobs:
         run: gradle --no-daemon :platform-server:verifyRotatingVault
       - name: Verify PEGADOS audit journal
         run: gradle --no-daemon :platform-server:verifyAuditJournal
+      - name: Verify audited PEGADOS session lifecycle
+        run: gradle --no-daemon :platform-server:verifyAuditedSessions
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
