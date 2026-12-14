@@ -27,6 +27,7 @@ DOMAINS = [
     ("07", "Observabilidad", "Métricas, registros, trazas, alertas e incidentes tecnológicos."),
 ]
 VALID_STATES = {"pending", "online", "degraded", "offline"}
+MAX_EVENT_ROWS = 10000
 
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -233,6 +234,11 @@ class Handler(BaseHTTPRequestHandler):
                            (state, source, detail, domain_id))
                 db.execute("INSERT INTO events(domain_id,state,source,detail) VALUES(?,?,?,?)",
                            (domain_id, state, source, detail))
+                # Bound local pilot storage; keep the newest audit events.
+                db.execute(
+                    "DELETE FROM events WHERE id NOT IN (SELECT id FROM events ORDER BY id DESC LIMIT ?)",
+                    (MAX_EVENT_ROWS,)
+                )
                 db.commit()
             return self.send_json(200, {"updated": True, "domain": domain_id, "status": state})
         except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
