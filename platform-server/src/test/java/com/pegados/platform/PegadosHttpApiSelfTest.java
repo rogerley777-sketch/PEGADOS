@@ -12,7 +12,8 @@ public final class PegadosHttpApiSelfTest {
     private PegadosHttpApiSelfTest() {}
 
     public static void main(String[] args) throws Exception {
-        HttpServer server = PegadosServer.createServer(new InetSocketAddress("127.0.0.1", 0));
+        String readToken = "test-supervision-token-" + "x".repeat(48);
+        HttpServer server = PegadosServer.createServer(new InetSocketAddress("127.0.0.1", 0), readToken);
         server.start();
         try {
             int port = server.getAddress().getPort();
@@ -29,8 +30,10 @@ public final class PegadosHttpApiSelfTest {
             require(manifest.body().contains("\"apiVersion\":\"v1\""), "manifest reports API version");
             require(manifest.body().contains("\"training\""), "manifest lists training component");
 
-            HttpResponse<String> supervision = send(client, port, "GET", "/v1/system/supervision");
-            require(supervision.statusCode() == 200, "supervision returns HTTP 200");
+            HttpResponse<String> deniedSupervision = send(client, port, "GET", "/v1/system/supervision");
+            require(deniedSupervision.statusCode() == 401, "supervision rejects requests without bearer token");
+            HttpResponse<String> supervision = send(client, port, "GET", "/v1/system/supervision", readToken);
+            require(supervision.statusCode() == 200, "supervision accepts configured read token");
             require(supervision.body().contains("\"process_local_evidence\""), "supervision declares evidence scope");
             require(supervision.body().contains("\"external_integrations\",\"status\":\"not_connected\""),
                 "supervision accurately reports disconnected integrations");
@@ -50,8 +53,14 @@ public final class PegadosHttpApiSelfTest {
 
     private static HttpResponse<String> send(HttpClient client, int port, String method, String path)
             throws Exception {
-        HttpRequest request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
-            .method(method, HttpRequest.BodyPublishers.noBody()).build();
+        return send(client, port, method, path, null);
+    }
+
+    private static HttpResponse<String> send(HttpClient client, int port, String method, String path,
+                                             String bearerToken) throws Exception {
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path));
+        if (bearerToken != null) builder.header("Authorization", "Bearer " + bearerToken);
+        HttpRequest request = builder.method(method, HttpRequest.BodyPublishers.noBody()).build();
         return client.send(request, HttpResponse.BodyHandlers.ofString());
     }
 
