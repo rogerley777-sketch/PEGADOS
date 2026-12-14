@@ -29,10 +29,10 @@ jobs:
       - name: Exigir firma original persistente del propietario
         shell: bash
         env:
-          KEYSTORE_B64: ${{ secrets.PEGADOS_CORE_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.PEGADOS_CORE_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.PEGADOS_CORE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.PEGADOS_CORE_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.PEGADOS_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PEGADOS_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PEGADOS_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PEGADOS_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           if [[ -z "$KEYSTORE_B64" || -z "$STORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
