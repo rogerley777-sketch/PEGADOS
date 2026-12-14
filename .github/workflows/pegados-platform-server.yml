@@ -31,5 +31,7 @@ jobs:
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
       - name: Compile PEGADOS-owned backend
         run: gradle --no-daemon :platform-server:clean :platform-server:build
+      - name: Verify PEGADOS local persistence
+        run: gradle --no-daemon :platform-server:verifyLocalStore
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
