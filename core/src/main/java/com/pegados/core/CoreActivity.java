@@ -299,7 +299,8 @@ public final class CoreActivity extends Activity {
         chip(heroTop, "SIN TELEMETRÍA", AMBER);
         hero.addView(heroTop);
         space(hero, 13);
-        platformHeadline = label("Consola preparada · conexiones pendientes", 16, WHITE, true);\n        hero.addView(platformHeadline);
+        platformHeadline = label("Consola preparada · conexiones pendientes", 16, WHITE, true);
+        hero.addView(platformHeadline);
         space(hero, 5);
         hero.addView(label("No se inventan métricas. CORE mostrará salud real cuando los servicios de lectura estén conectados y autenticados.", 12, MUTED, false));
         root.addView(hero);
@@ -438,5 +439,8 @@ public final class CoreActivity extends Activity {
         root.addView(footer);
 
         setContentView(scroll);
+        try {
+            if (loadPrivateConfig() != null) refreshOwnServer(serverStatus, domainStatus);
+        } catch (Exception ignored) { /* La consola local permanece disponible. */ }
     }
 }
