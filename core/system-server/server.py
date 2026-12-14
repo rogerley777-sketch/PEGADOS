@@ -29,6 +29,7 @@ DOMAINS = [
 ]
 VALID_STATES = {"pending", "online", "degraded", "offline"}
 MAX_EVENT_ROWS = 10000
+MAX_IDEMPOTENCY_ROWS = 10000
 REQUEST_SOCKET_TIMEOUT_SECONDS = 15
 
 def connect():
@@ -299,6 +300,13 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute(
                         "INSERT INTO admin_requests(idempotency_key,payload_hash,response_json) VALUES(?,?,?)",
                         (idempotency_key, payload_hash, json.dumps(response_payload, separators=(",", ":")))
+                    )
+                    # Keep the single-host pilot's retry registry bounded. Keys
+                    # evicted by this cap are outside the guaranteed retry window.
+                    db.execute(
+                        "DELETE FROM admin_requests WHERE idempotency_key NOT IN "
+                        "(SELECT idempotency_key FROM admin_requests ORDER BY created_at DESC, rowid DESC LIMIT ?)",
+                        (MAX_IDEMPOTENCY_ROWS,)
                     )
                 db.commit()
             return self.send_json(200, response_payload)
