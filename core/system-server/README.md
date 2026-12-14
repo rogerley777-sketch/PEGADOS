@@ -101,7 +101,7 @@ Desde este directorio:
 
 ```sh
 python3 -m compileall -q .
-python3 -m unittest -v test_server
+python3 -m unittest -v test_server test_backup test_restore
 ```
 
 GitHub Actions ejecuta estas comprobaciones al cambiar el servidor o sus pruebas en la rama de desarrollo.
