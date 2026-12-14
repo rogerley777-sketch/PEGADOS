@@ -21,16 +21,24 @@ public final class PegadosServer {
 
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(System.getenv().getOrDefault("PEGADOS_PORT", "8080"));
-        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 64);
-        server.setExecutor(Executors.newFixedThreadPool(
-            Math.max(4, Runtime.getRuntime().availableProcessors())));
+        HttpServer server = createServer(new InetSocketAddress("0.0.0.0", port));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> server.stop(1)));
+        server.start();
+        System.out.println("PEGADOS PLATFORM SERVER listening on " + port);
+    }
+
+    static HttpServer createServer(InetSocketAddress address) throws IOException {
+        HttpServer server = HttpServer.create(address, 64);
+        server.setExecutor(Executors.newFixedThreadPool(4, runnable -> {
+            Thread thread = new Thread(runnable, "pegados-http");
+            thread.setDaemon(true);
+            return thread;
+        }));
         server.createContext("/v1/system/health", PegadosServer::health);
         server.createContext("/v1/system/manifest", PegadosServer::manifest);
         server.createContext("/v1/system/supervision", PegadosServer::supervision);
         server.createContext("/", PegadosServer::notFound);
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> server.stop(1)));
-        server.start();
-        System.out.println("PEGADOS PLATFORM SERVER listening on " + port);
+        return server;
     }
 
     private static void health(HttpExchange exchange) throws IOException {
