@@ -1,0 +1,35 @@
+name: PEGADOS Platform Server - build validation
+
+on:
+  push:
+    branches:
+      - pegados-master-control-center
+    paths:
+      - "platform-server/**"
+      - "settings.gradle"
+      - ".github/workflows/pegados-platform-server.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile_server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Compile PEGADOS-owned backend
+        run: gradle --no-daemon :platform-server:clean :platform-server:build
+      - name: Verify runnable distribution
+        run: gradle --no-daemon :platform-server:installDist
