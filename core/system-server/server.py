@@ -28,6 +28,7 @@ DOMAINS = [
 ]
 VALID_STATES = {"pending", "online", "degraded", "offline"}
 MAX_EVENT_ROWS = 10000
+REQUEST_SOCKET_TIMEOUT_SECONDS = 15
 
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +103,11 @@ class BoundedThreadingHTTPServer(ThreadingHTTPServer):
         self.max_concurrent_requests = int(max_concurrent_requests)
         self._request_slots = threading.BoundedSemaphore(self.max_concurrent_requests)
         super().__init__(server_address, RequestHandlerClass)
+
+    def get_request(self):
+        request, client_address = super().get_request()
+        request.settimeout(REQUEST_SOCKET_TIMEOUT_SECONDS)
+        return request, client_address
 
     def process_request(self, request, client_address):
         if not self._request_slots.acquire(blocking=False):
