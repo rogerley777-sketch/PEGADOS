@@ -136,7 +136,7 @@ Implementar identidad, catálogo y APIs de entretenimiento con pruebas de integr
 Integrar origen autorizado, almacenamiento, procesamiento, CDN y reproductor; medir consumo y calidad. Aceptación: reproducción, continuidad, control de acceso y métricas verificadas.
 
 ### Fase E — CONTROL privado
-Consola administrativa independiente, autenticación reforzada, roles, confirmaciones para acciones sensibles y auditoría. Nunca embebida en la app pública.
+Consola administrativa independiente, autenticación reforzada, roles, confirmaciones para acciones sensibles y auditoría. Nunca embebida en la app pública. El diseño de identidad nominativa y sus puertas de aceptación se especifican en [PEGADOS-CONTROL-OPERATOR-IDENTITY.md](PEGADOS-CONTROL-OPERATOR-IDENTITY.md); no se considera implementado hasta superar esas pruebas.
 
 ### Fase F — Android/iOS y lanzamiento
 Pruebas en dispositivos reales, accesibilidad, rendimiento, seguridad, firma oficial, revisión de tiendas, rollout gradual y plan de reversión.
