@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a PEGADOS CORE SQLite backup and atomically restore it to an explicit path."""
 import os
+from contextlib import closing
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -30,11 +31,14 @@ temporary = Path(temporary_name)
 
 try:
     # Refuse corrupt or unreadable backups before touching the destination.
-    with sqlite3.connect("file:" + str(source) + "?mode=ro", uri=True, timeout=30) as src:
+    # as_uri() safely encodes spaces and special characters in the source path.
+    source_uri = source.as_uri() + "?mode=ro"
+    # sqlite3 connection context managers commit/rollback but do not close.
+    with closing(sqlite3.connect(source_uri, uri=True, timeout=30)) as src:
         integrity = src.execute("PRAGMA integrity_check").fetchone()
         if not integrity or integrity[0] != "ok":
             raise RuntimeError("Restore source failed SQLite integrity_check.")
-        with sqlite3.connect(str(temporary), timeout=30) as dst:
+        with closing(sqlite3.connect(str(temporary), timeout=30)) as dst:
             src.backup(dst)
             restored = dst.execute("PRAGMA integrity_check").fetchone()
             if not restored or restored[0] != "ok":
