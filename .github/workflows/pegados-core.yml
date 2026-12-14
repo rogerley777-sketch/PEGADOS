@@ -1,4 +1,4 @@
-name: PEGADOS CORE - APK independiente de supervisión tecnológica
+name: PEGADOS CORE - APK ORIGINAL FIRMADA
 
 on:
   push:
@@ -15,8 +15,8 @@ permissions:
   contents: read
 
 jobs:
-  build_core:
-    name: Compilar y validar PEGADOS CORE
+  build_core_signed:
+    name: Compilar, firmar y verificar PEGADOS CORE
     runs-on: ubuntu-latest
     steps:
       - name: Checkout rama aislada
@@ -26,14 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Instalar Gradle
-        shell: bash
-        run: |
-          set -euo pipefail
-          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
-          unzip -q gradle-8.9-bin.zip
-          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
-      - name: Preparar firma persistente si el propietario la configuró
+      - name: Exigir firma original persistente del propietario
         shell: bash
         env:
           KEYSTORE_B64: ${{ secrets.PEGADOS_CORE_KEYSTORE_BASE64 }}
@@ -42,28 +35,39 @@ jobs:
           KEY_PASSWORD: ${{ secrets.PEGADOS_CORE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          if [[ -n "$KEYSTORE_B64" && -n "$STORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
-            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/pegados-core-persistent.jks"
-            chmod 600 "$RUNNER_TEMP/pegados-core-persistent.jks"
-            echo "PEGADOS_CORE_KEYSTORE_PATH=$RUNNER_TEMP/pegados-core-persistent.jks" >> "$GITHUB_ENV"
-            echo "Firma persistente del propietario configurada."
-          else
-            echo "::notice::Se usará firma debug temporal. Para actualizaciones encima, configura los secretos PEGADOS_CORE_* del propietario."
+          if [[ -z "$KEYSTORE_B64" || -z "$STORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+            echo "::error::Falta la firma de producción PEGADOS CORE. No se compilarán ni publicarán APK debug o demo."
+            exit 1
           fi
-      - name: Compilar módulo CORE independiente
-        run: gradle --no-daemon :core:assembleDebug
-      - name: Verificar identidad del paquete
+          echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/pegados-core-original.jks"
+          chmod 600 "$RUNNER_TEMP/pegados-core-original.jks"
+          echo "PEGADOS_CORE_KEYSTORE_PATH=$RUNNER_TEMP/pegados-core-original.jks" >> "$GITHUB_ENV"
+          echo "PEGADOS_CORE_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "PEGADOS_CORE_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "PEGADOS_CORE_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+      - name: Instalar Gradle
         shell: bash
         run: |
           set -euo pipefail
-          APK="core/build/outputs/apk/debug/core-debug.apk"
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Compilar APK release firmada
+        run: gradle --no-daemon :core:assembleRelease
+      - name: Verificar paquete, firma y certificado
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="core/build/outputs/apk/release/core-release.apk"
           test -s "$APK"
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.core"
-      - name: Publicar APK CORE para pruebas internas
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK"
+      - name: Publicar únicamente PEGADOS CORE original firmado
         uses: actions/upload-artifact@v4
         with:
-          name: PEGADOS-CORE-DEBUG-PRUEBAS
-          path: core/build/outputs/apk/debug/core-debug.apk
+          name: PEGADOS-CORE-ORIGINAL-FIRMADA
+          path: core/build/outputs/apk/release/core-release.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
