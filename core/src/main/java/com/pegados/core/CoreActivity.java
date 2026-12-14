@@ -47,7 +47,9 @@ public final class CoreActivity extends Activity {
     private final TextView[] domainStateLabels = new TextView[7];
     private final TextView[] domainDetailLabels = new TextView[7];
     private final TextView[] domainSourceLabels = new TextView[7];
-    private TextView platformHeadline;\n    private TextView liveServerMetric;\n    private TextView alertMetric;
+    private TextView platformHeadline;
+    private TextView liveServerMetric;
+    private TextView alertMetric;
     private static final int BG = Color.rgb(7, 9, 18);
     private static final int PANEL = Color.rgb(18, 22, 38);
     private static final int PANEL_ALT = Color.rgb(23, 28, 47);
@@ -128,11 +130,13 @@ public final class CoreActivity extends Activity {
         LinearLayout cell = column();
         cell.setPadding(13, 12, 8, 12);
         cell.setBackground(shape(PANEL_ALT, 0, 18));
-        TextView valueView = label(value, 22, accent, true);\n        cell.addView(valueView);
+        TextView valueView = label(value, 22, accent, true);
+        cell.addView(valueView);
         cell.addView(label(caption, 10, MUTED, true));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
         p.setMargins(0, 0, 8, 0);
         row.addView(cell, p);
+        return valueView;
     }
 
     private SecretKey privateConfigKey() throws Exception {
