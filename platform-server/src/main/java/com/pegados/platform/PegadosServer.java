@@ -27,7 +27,7 @@ public final class PegadosServer {
         server.createContext("/v1/system/health", PegadosServer::health);
         server.createContext("/v1/system/manifest", PegadosServer::manifest);
         server.createContext("/", PegadosServer::notFound);
-        Runtime.getRuntime().addShutdownHook(new Thread(server::stop));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> server.stop(1)));
         server.start();
         System.out.println("PEGADOS PLATFORM SERVER listening on " + port);
     }
