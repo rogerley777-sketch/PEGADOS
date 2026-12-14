@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Create a consistent SQLite backup for PEGADOS CORE."""
+"""Create and verify an atomic SQLite backup for PEGADOS CORE."""
 import os
 import sqlite3
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,16 +14,35 @@ if not source.is_file():
     raise SystemExit("PEGADOS CORE database does not exist; no backup created.")
 
 backup_dir.mkdir(parents=True, exist_ok=True)
-stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
 destination = backup_dir / ("pegados-core-" + stamp + ".sqlite3")
+fd, temporary_name = tempfile.mkstemp(prefix=".pegados-core-", suffix=".tmp", dir=str(backup_dir))
+os.close(fd)
+temporary = Path(temporary_name)
 
-with sqlite3.connect(str(source), timeout=30) as src:
-    with sqlite3.connect(str(destination)) as dst:
-        src.backup(dst)
+try:
+    with sqlite3.connect(str(source), timeout=30) as src:
+        with sqlite3.connect(str(temporary), timeout=30) as dst:
+            src.backup(dst)
+            result = dst.execute("PRAGMA integrity_check").fetchone()[0]
+            if result != "ok":
+                raise RuntimeError("SQLite backup integrity check failed.")
 
-os.chmod(destination, 0o600)
-backups = sorted(backup_dir.glob("pegados-core-*.sqlite3"), key=lambda p: p.name, reverse=True)
-for old in backups[keep:]:
-    old.unlink()
+    os.chmod(temporary, 0o600)
+    # Publish only a fully written and verified backup.
+    os.replace(temporary, destination)
 
-print("PEGADOS CORE backup created:", destination.name)
+    backups = sorted(
+        backup_dir.glob("pegados-core-*.sqlite3"),
+        key=lambda path: path.name,
+        reverse=True,
+    )
+    for old in backups[keep:]:
+        old.unlink()
+
+    print("PEGADOS CORE backup created and verified:", destination.name)
+finally:
+    try:
+        temporary.unlink()
+    except FileNotFoundError:
+        pass
