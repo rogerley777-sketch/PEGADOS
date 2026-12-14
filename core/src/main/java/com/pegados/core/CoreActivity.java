@@ -51,6 +51,9 @@ public final class CoreActivity extends Activity {
     private TextView liveServerMetric;
     private TextView alertMetric;
     private TextView eventHistoryView;
+    private TextView telemetryStatusLabel;
+    private TextView infrastructureHeadline;
+    private TextView connectionModeLabel;
     private static final int BG = Color.rgb(7, 9, 18);
     private static final int PANEL = Color.rgb(18, 22, 38);
     private static final int PANEL_ALT = Color.rgb(23, 28, 47);
@@ -89,11 +92,12 @@ public final class CoreActivity extends Activity {
         parent.addView(v, new LinearLayout.LayoutParams(1, height));
     }
 
-    private void chip(LinearLayout parent, String value, int color) {
+    private TextView chip(LinearLayout parent, String value, int color) {
         TextView v = label(value, 10, color, true);
         v.setPadding(11, 7, 11, 7);
         v.setBackground(shape(Color.rgb(28, 32, 53), color, 28));
         parent.addView(v);
+        return v;
     }
 
     private void domain(LinearLayout root, String code, String name, String detail, String tag) {
@@ -282,6 +286,13 @@ public final class CoreActivity extends Activity {
                 final String detail = summary.toString();
                 refreshEventHistory(endpoint, config[1], eventHistoryView);
                 mainHandler.post(() -> {
+                    if (telemetryStatusLabel != null) {
+                        telemetryStatusLabel.setText("TELEMETRÍA ACTIVA");
+                        telemetryStatusLabel.setTextColor(CYAN);
+                        telemetryStatusLabel.setBackground(shape(Color.rgb(28, 32, 53), CYAN, 28));
+                    }
+                    if (infrastructureHeadline != null) infrastructureHeadline.setText("PEGADOS SERVER · INFRAESTRUCTURA CONECTADA");
+                    if (connectionModeLabel != null) connectionModeLabel.setText("CONEXIÓN HTTPS · AUTENTICADA");
                     status.setText(line);
                     status.setTextColor(activeCount == totalDomains ? CYAN : AMBER);
                     if (platformHeadline != null) platformHeadline.setText("PEGADOS SERVER conectado · " + activeCount + " de " + totalDomains + " dominios activos");
@@ -292,6 +303,24 @@ public final class CoreActivity extends Activity {
             } catch (Exception error) {
                 final String message = error.getMessage() == null ? "No se pudo consultar el servidor PEGADOS." : error.getMessage();
                 mainHandler.post(() -> {
+                    if (telemetryStatusLabel != null) {
+                        telemetryStatusLabel.setText("SIN TELEMETRÍA");
+                        telemetryStatusLabel.setTextColor(AMBER);
+                        telemetryStatusLabel.setBackground(shape(Color.rgb(28, 32, 53), AMBER, 28));
+                    }
+                    if (infrastructureHeadline != null) infrastructureHeadline.setText("NÚCLEO PROPIO · CONEXIÓN NO VERIFICADA");
+                    if (connectionModeLabel != null) connectionModeLabel.setText("MODO LOCAL · SIN CONEXIÓN VERIFICADA");
+                    for (int i = 0; i < domainStateLabels.length; i++) {
+                        final int index = i;
+                        mainHandler.post(() -> {
+                            if (domainStateLabels[index] != null) {
+                                domainStateLabels[index].setText("PENDIENTE");
+                                domainStateLabels[index].setTextColor(AMBER);
+                                domainStateLabels[index].setBackground(shape(Color.rgb(28, 32, 53), AMBER, 28));
+                            }
+                            if (domainSourceLabels[index] != null) domainSourceLabels[index].setText("FUENTE SIN CONEXIÓN · NO VERIFICADO");
+                        });
+                    }
                     status.setText("SIN CONEXIÓN VERIFICADA · " + message);
                     status.setTextColor(AMBER);
                     if (platformHeadline != null) platformHeadline.setText("Consola local · servidor propio sin conexión verificada");
@@ -346,7 +375,7 @@ public final class CoreActivity extends Activity {
         heroTop.setGravity(Gravity.CENTER_VERTICAL);
         heroTop.addView(label("ESTADO DE LA PLATAFORMA", 10, WHITE, true),
             new LinearLayout.LayoutParams(0, -2, 1));
-        chip(heroTop, "SIN TELEMETRÍA", AMBER);
+        telemetryStatusLabel = chip(heroTop, "SIN TELEMETRÍA", AMBER);
         hero.addView(heroTop);
         space(hero, 13);
         platformHeadline = label("Consola preparada · conexiones pendientes", 16, WHITE, true);
@@ -361,11 +390,13 @@ public final class CoreActivity extends Activity {
         live.setBackground(shape(PANEL_ALT, Color.rgb(55, 62, 92), 18));
         live.addView(label("PEGADOS SERVER · INFRAESTRUCTURA PROPIA", 10, CYAN, true));
         space(live, 7);
-        live.addView(label("NÚCLEO PROPIO · DESPLIEGUE PENDIENTE", 14, AMBER, true));
+        infrastructureHeadline = label("NÚCLEO PROPIO · DESPLIEGUE PENDIENTE", 14, AMBER, true);
+        live.addView(infrastructureHeadline);
         space(live, 5);
         live.addView(label("CORE ya no consulta GitHub ni depende de servicios externos para mostrar esta consola. El servidor central PEGADOS debe desplegarse y autenticarse antes de habilitar telemetría real.", 12, MUTED, false));
         space(live, 10);
-        live.addView(label("MODO LOCAL · SIN CONEXIÓN EXTERNA", 10, CYAN, true));
+        connectionModeLabel = label("MODO LOCAL · SIN CONEXIÓN VERIFICADA", 10, CYAN, true);
+        live.addView(connectionModeLabel);
         root.addView(live);
 
         space(root, 12);
