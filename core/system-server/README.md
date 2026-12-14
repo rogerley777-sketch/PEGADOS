@@ -138,7 +138,7 @@ Las pruebas automatizadas verifican integridad, conservación del respaldo, perm
 
 ### Validación estricta de operaciones CONTROL
 
-El endpoint administrativo de actualización de dominios acepta únicamente un objeto JSON. El campo status debe ser uno de los estados permitidos; source debe ser texto no vacío de hasta 80 caracteres; detail debe ser texto de hasta 500 caracteres. Se rechazan tipos JSON inesperados y valores que excedan los límites; no se convierten objetos o listas en texto ni se truncan silenciosamente. La API devuelve un error de validación sin escribir el evento ni modificar el dominio.
+El endpoint administrativo de actualización de dominios acepta únicamente un objeto JSON. El campo status debe ser uno de los estados permitidos; source debe ser texto no vacío de hasta 80 caracteres; detail debe ser texto de hasta 500 caracteres. Se rechazan tipos JSON inesperados y valores que excedan los límites; no se convierten objetos o listas en texto ni se truncan silenciosamente. También se rechazan campos adicionales y claves JSON duplicadas para evitar interpretaciones ambiguas. La API devuelve un error de validación sin escribir el evento ni modificar el dominio.
 
 
 ### Trazabilidad de cambios administrativos
