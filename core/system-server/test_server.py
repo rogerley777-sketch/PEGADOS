@@ -1,0 +1,88 @@
+import importlib.util
+import json
+import os
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+TEMP = tempfile.TemporaryDirectory(prefix="pegados-core-test-")
+os.environ["PEGADOS_CORE_READ_TOKEN"] = "read-" + ("r" * 48)
+os.environ["PEGADOS_CONTROL_ADMIN_TOKEN"] = "admin-" + ("a" * 48)
+os.environ["PEGADOS_CORE_DB"] = str(Path(TEMP.name) / "core-test.db")
+
+MODULE_PATH = Path(__file__).with_name("server.py")
+SPEC = importlib.util.spec_from_file_location("pegados_core_server", MODULE_PATH)
+server = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(server)
+
+class CoreApiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        server.initialize()
+        cls.httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = "http://127.0.0.1:%d" % cls.httpd.server_address[1]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+        cls.thread.join(timeout=2)
+        TEMP.cleanup()
+
+    def request(self, path, token=None, method="GET", payload=None):
+        data = None if payload is None else json.dumps(payload).encode("utf-8")
+        headers = {}
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        if data is not None:
+            headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(self.base + path, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=3) as response:
+                return response.status, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            return error.code, json.loads(error.read().decode("utf-8"))
+
+    def test_health_checks_persistent_database(self):
+        code, payload = self.request("/health")
+        self.assertEqual(code, 200)
+        self.assertEqual(payload["storage"], "connected")
+        self.assertEqual(payload["registered_domains"], 7)
+
+    def test_overview_requires_auth_and_reader_can_read(self):
+        code, _ = self.request("/v1/core/overview")
+        self.assertEqual(code, 401)
+        code, payload = self.request("/v1/core/overview", server.READ_TOKEN)
+        self.assertEqual(code, 200)
+        self.assertEqual(len(payload["domains"]), 7)
+        self.assertEqual(payload["summary"]["pending"], 7)
+
+    def test_core_read_token_cannot_change_domain_state(self):
+        code, _ = self.request(
+            "/v1/core/domains/01/status", server.READ_TOKEN, "POST",
+            {"status": "online", "source": "test", "detail": "should be denied"}
+        )
+        self.assertEqual(code, 401)
+
+    def test_control_admin_can_record_verified_domain_state(self):
+        code, payload = self.request(
+            "/v1/core/domains/01/status", server.ADMIN_TOKEN, "POST",
+            {"status": "online", "source": "unit-test", "detail": "test passed"}
+        )
+        self.assertEqual(code, 200)
+        self.assertTrue(payload["updated"])
+        code, overview = self.request("/v1/core/overview", server.READ_TOKEN)
+        self.assertEqual(code, 200)
+        self.assertEqual(overview["domains"][0]["status"], "online")
+
+    def test_unknown_route_is_not_found(self):
+        code, _ = self.request("/not-a-route")
+        self.assertEqual(code, 404)
+
+if __name__ == "__main__":
+    unittest.main()
