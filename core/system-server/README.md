@@ -110,3 +110,27 @@ GitHub Actions ejecuta estas comprobaciones al cambiar el servidor o sus pruebas
 ### Concurrencia y persistencia del piloto SQLite
 
 El piloto configura WAL, sincronización `FULL`, espera de bloqueo de 10 segundos e índice para el historial de eventos. WAL mejora la coexistencia local de lectores y escritores, pero **no convierte SQLite en una base de datos distribuida**: mantener el archivo en disco local persistente de un solo host; no compartirlo entre réplicas ni colocarlo en un filesystem de red. Para escalar APIs horizontalmente, migrar los datos transaccionales a PostgreSQL administrado por PEGADOS y probar migraciones, pool de conexiones, backups y restauración antes de producción.
+
+
+
+## Copias de seguridad y restauración verificada
+
+Crear una copia consistente y validada de la base SQLite del piloto:
+
+```sh
+python3 backup.py
+```
+
+La copia se escribe primero en un archivo temporal del mismo directorio, se valida con `PRAGMA integrity_check`, recibe permisos `0600` y solo entonces se publica mediante reemplazo atómico. La retención conserva las copias más recientes según `PEGADOS_CORE_BACKUP_KEEP` (por defecto, 14).
+
+Para restaurar, especifica de forma explícita el archivo de respaldo y la ruta de destino. El script valida el origen, crea y vuelve a validar una copia temporal, y reemplaza el destino de forma atómica. El archivo de respaldo original no se modifica:
+
+```sh
+PEGADOS_CORE_RESTORE_SOURCE=/ruta/al/backup.sqlite3 \\\
+PEGADOS_CORE_RESTORE_DEST=/ruta/de/recuperacion/core.db \\\
+python3 restore.py
+```
+
+**Precaución:** la restauración reemplaza el archivo indicado en `PEGADOS_CORE_RESTORE_DEST`. Ejecutarla solo con una ruta de destino deliberada, después de detener el servicio que pudiera estar usando esa base. No apunta automáticamente a la base activa ni realiza una restauración en producción por sí sola.
+
+Las pruebas automatizadas verifican integridad, conservación del respaldo, permisos restrictivos, rechazo de archivos corruptos y que un fallo no altere la base de destino.
