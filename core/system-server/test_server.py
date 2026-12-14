@@ -2,6 +2,7 @@ import importlib.util
 import http.client
 import json
 import os
+import socket
 import tempfile
 import threading
 import unittest
