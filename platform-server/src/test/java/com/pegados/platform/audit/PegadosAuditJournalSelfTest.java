@@ -1,0 +1,40 @@
+package com.pegados.platform.audit;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public final class PegadosAuditJournalSelfTest {
+    private PegadosAuditJournalSelfTest() {}
+
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createTempDirectory("pegados-audit-test-");
+        Path file = dir.resolve("audit.log");
+        try {
+            PegadosAuditJournal journal = new PegadosAuditJournal(file);
+            journal.record("owner", "core.key.rotate", "success");
+            journal.record("owner", "session.revoke", "success");
+            require(journal.readAll().size() == 2, "two audit events recorded");
+            require(journal.readAll().get(0).contains("core.key.rotate"), "action preserved");
+            boolean rejected = false;
+            try { journal.record("owner", "session.revoke", "token=secret"); }
+            catch (IllegalArgumentException expected) { rejected = true; }
+            require(rejected, "arbitrary result payload rejected");
+            rejected = false;
+            try { journal.record("owner\npassword", "login", "success"); }
+            catch (IllegalArgumentException expected) { rejected = true; }
+            require(rejected, "control characters rejected from actor");
+            require(journal.readAll().size() == 2, "rejected events are not written");
+            System.out.println("PEGADOS_AUDIT_JOURNAL_SELF_TEST=PASS");
+        } finally {
+            try (var paths = Files.walk(dir)) {
+                paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+                    try { Files.deleteIfExists(p); } catch (Exception ignored) { }
+                });
+            }
+        }
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) throw new AssertionError(message);
+    }
+}
