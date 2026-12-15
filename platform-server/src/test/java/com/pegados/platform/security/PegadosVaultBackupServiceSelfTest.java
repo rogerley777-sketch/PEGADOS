@@ -28,16 +28,33 @@ public final class PegadosVaultBackupServiceSelfTest {
             try { PegadosVaultBackupService.createBackup(source, backup, key); }
             catch (java.nio.file.FileAlreadyExistsException expected) { duplicateRejected = true; }
             require(duplicateRejected, "backup never overwrites an existing backup");
+            byte[] backupAfterDuplicate = Files.readAllBytes(backup);
+            byte[] sourceCiphertext = Files.readAllBytes(source);
+            require(Arrays.equals(backupAfterDuplicate, sourceCiphertext),
+                    "rejected duplicate backup leaves original backup untouched");
+            Arrays.fill(backupAfterDuplicate, (byte) 0);
+            Arrays.fill(sourceCiphertext, (byte) 0);
 
             PegadosVaultBackupService.restore(backup, restored, key);
             byte[] recovered = new PegadosEncryptedVault(restored, key).read();
             require(Arrays.equals(original, recovered), "restored vault decrypts to original data");
             Arrays.fill(recovered, (byte) 0);
 
+            Path protectedDestination = directory.resolve("protected/existing.vault");
+            PegadosEncryptedVault protectedVault = new PegadosEncryptedVault(protectedDestination, key);
+            byte[] sentinel = "preserve-existing-destination".getBytes(StandardCharsets.UTF_8);
+            protectedVault.write(sentinel);
+            byte[] beforeFailedRestore = Files.readAllBytes(protectedDestination);
             boolean wrongKeyRejected = false;
-            try { PegadosVaultBackupService.restore(backup, directory.resolve("bad.vault"), wrongKey); }
+            try { PegadosVaultBackupService.restore(backup, protectedDestination, wrongKey); }
             catch (javax.crypto.AEADBadTagException expected) { wrongKeyRejected = true; }
             require(wrongKeyRejected, "restore rejects incorrect key");
+            byte[] afterFailedRestore = Files.readAllBytes(protectedDestination);
+            require(Arrays.equals(beforeFailedRestore, afterFailedRestore),
+                    "failed restore preserves pre-existing destination byte-for-byte");
+            Arrays.fill(beforeFailedRestore, (byte) 0);
+            Arrays.fill(afterFailedRestore, (byte) 0);
+            Arrays.fill(sentinel, (byte) 0);
             require(!Files.exists(directory.resolve("bad.vault")), "failed restore leaves no destination");
             System.out.println("PEGADOS_VAULT_BACKUP_SELF_TEST=PASS");
         } finally {
