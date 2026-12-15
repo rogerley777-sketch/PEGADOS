@@ -1,0 +1,23 @@
+services:
+  pegados-server:
+    build:
+      context: ../..
+      dockerfile: platform-server/Dockerfile
+    image: pegados-platform-server:0.1.5
+    container_name: pegados-platform-server
+    restart: unless-stopped
+    environment:
+      PEGADOS_PORT: "8080"
+      PEGADOS_SUPERVISION_TOKEN: ${PEGADOS_SUPERVISION_TOKEN:?Set PEGADOS_SUPERVISION_TOKEN in the protected host environment}
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 1.0
