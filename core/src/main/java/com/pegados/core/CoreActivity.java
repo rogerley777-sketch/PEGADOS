@@ -567,7 +567,7 @@ public final class CoreActivity extends Activity {
         footer.addView(label("CONTROL  ·  administración privada del fundador", 12, MUTED, false));
         footer.addView(label("ENTERTAINMENT  ·  experiencia pública", 12, MUTED, false));
         space(footer, 10);
-        footer.addView(label("BUILD 0.2.5  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
+        footer.addView(label("BUILD " + BuildConfig.VERSION_NAME + "  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
         root.addView(footer);
 
         setContentView(scroll);
