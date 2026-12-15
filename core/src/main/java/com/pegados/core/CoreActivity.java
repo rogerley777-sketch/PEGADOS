@@ -45,7 +45,7 @@ import android.widget.TextView;
 public final class CoreActivity extends Activity {
     private static final String KEY_ALIAS = "pegados.core.owner.config.v1";
     private static final int OWNER_AUTH_REQUEST = 701;
-    private boolean ownerDeviceAuthenticated = false;
+    private static boolean ownerDeviceAuthenticated = false;
     private static final String PREFS = "pegados_core_private";
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService networkExecutor = Executors.newSingleThreadExecutor();
