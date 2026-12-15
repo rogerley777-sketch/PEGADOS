@@ -56,6 +56,7 @@ public final class CoreActivity extends Activity {
     private TextView telemetryStatusLabel;
     private TextView infrastructureHeadline;
     private TextView connectionModeLabel;
+    private TextView processMetricsLabel;
     private static final int BG = Color.rgb(7, 9, 18);
     private static final int PANEL = Color.rgb(18, 22, 38);
     private static final int PANEL_ALT = Color.rgb(23, 28, 47);
@@ -268,6 +269,7 @@ public final class CoreActivity extends Activity {
                 if (config == null) throw new IllegalStateException("Configura primero el servidor privado PEGADOS.");
                 String endpoint = config[0].replaceAll("/+$", "");
                 if (!isValidServerEndpoint(endpoint)) throw new IllegalStateException("La URL del servidor no es válida. Usa HTTPS y un dominio válido, sin usuario, contraseña, consulta ni fragmento.");
+                long requestStarted = System.nanoTime();
                 URL url = new URL(endpoint + "/v1/core/overview");
                 connection = (HttpsURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
@@ -283,7 +285,13 @@ public final class CoreActivity extends Activity {
                 while (input != null && (read = input.read(buffer)) != -1) output.write(buffer, 0, read);
                 if (input != null) input.close();
                 if (code != 200) throw new IllegalStateException("Servidor PEGADOS respondió HTTP " + code);
+                long latencyMs = (System.nanoTime() - requestStarted) / 1_000_000L;
                 JSONObject payload = new JSONObject(output.toString("UTF-8"));
+                JSONObject metrics = payload.optJSONObject("metrics");
+                long uptimeMs = metrics == null ? 0L : metrics.optLong("uptimeMs", 0L);
+                long requestsObserved = metrics == null ? 0L : metrics.optLong("requestsObserved", 0L);
+                long heapUsedBytes = metrics == null ? 0L : metrics.optLong("heapUsedBytes", 0L);
+                long heapMaxBytes = metrics == null ? 0L : metrics.optLong("heapMaxBytes", 0L);
                 JSONArray list = payload.getJSONArray("domains");
                 int online = 0, degraded = 0, offline = 0, pending = 0;
                 StringBuilder summary = new StringBuilder();
@@ -320,6 +328,7 @@ public final class CoreActivity extends Activity {
                 final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
                 final String detail = summary.toString();
+                final String processMetrics = "LATENCIA " + latencyMs + " ms  ·  UPTIME " + (uptimeMs / 1000L) + " s\\nPETICIONES " + requestsObserved + "  ·  MEMORIA " + (heapUsedBytes / 1048576L) + "/" + Math.max(1L, heapMaxBytes / 1048576L) + " MB";
                 refreshEventHistory(endpoint, config[1], eventHistoryView);
                 mainHandler.post(() -> {
                     if (telemetryStatusLabel != null) {
@@ -329,6 +338,7 @@ public final class CoreActivity extends Activity {
                     }
                     if (infrastructureHeadline != null) infrastructureHeadline.setText("PEGADOS SERVER · INFRAESTRUCTURA CONECTADA");
                     if (connectionModeLabel != null) connectionModeLabel.setText("CONEXIÓN HTTPS · AUTENTICADA");
+                    if (processMetricsLabel != null) processMetricsLabel.setText(processMetrics);
                     status.setText(line);
                     status.setTextColor(activeCount == totalDomains ? CYAN : AMBER);
                     if (platformHeadline != null) platformHeadline.setText("PEGADOS SERVER conectado · " + activeCount + " de " + totalDomains + " dominios activos");
@@ -434,6 +444,11 @@ public final class CoreActivity extends Activity {
         space(live, 10);
         connectionModeLabel = label("MODO LOCAL · SIN CONEXIÓN VERIFICADA", 10, CYAN, true);
         live.addView(connectionModeLabel);
+        space(live, 8);
+        processMetricsLabel = label("LATENCIA --  ·  UPTIME --\\nPETICIONES --  ·  MEMORIA --", 11, MUTED, true);
+        processMetricsLabel.setBackground(shape(Color.rgb(14, 19, 34), Color.rgb(49, 58, 87), 14));
+        processMetricsLabel.setPadding(12, 11, 12, 11);
+        live.addView(processMetricsLabel);
         root.addView(live);
 
         space(root, 12);
