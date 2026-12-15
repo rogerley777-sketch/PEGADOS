@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -63,6 +64,21 @@ public final class CoreActivity extends Activity {
     private static final int VIOLET = Color.rgb(159, 126, 255);
     private static final int CYAN = Color.rgb(76, 224, 224);
     private static final int AMBER = Color.rgb(255, 190, 103);
+
+
+    private void styleActionButton(Button button, int accent, boolean primary) {
+        button.setAllCaps(false);
+        button.setTextSize(13);
+        button.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        button.setTextColor(primary ? Color.rgb(8, 12, 24) : WHITE);
+        button.setGravity(Gravity.CENTER);
+        button.setPadding(18, 14, 18, 14);
+        button.setMinHeight(54);
+        button.setBackground(shape(primary ? accent : Color.rgb(27, 32, 51), primary ? 0 : accent, 18));
+        button.setBackgroundTintList((ColorStateList) null);
+        button.setElevation(2f);
+        button.setLetterSpacing(0.015f);
+    }
 
     private TextView label(String value, int size, int color, boolean bold) {
         TextView v = new TextView(this);
@@ -362,9 +378,10 @@ public final class CoreActivity extends Activity {
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.setBackgroundColor(BG);
+        scroll.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(8, 11, 22), Color.rgb(13, 17, 33), BG}));
+        scroll.setClipToPadding(false);
         LinearLayout root = column();
-        root.setPadding(20, 22, 20, 28);
+        root.setPadding(18, 20, 18, 30);
         scroll.addView(root);
 
         LinearLayout brand = new LinearLayout(this);
@@ -460,7 +477,7 @@ public final class CoreActivity extends Activity {
         space(ownServer, 9);
         Button saveServer = new Button(this);
         saveServer.setText("GUARDAR Y CONSULTAR SERVIDOR PROPIO");
-        saveServer.setAllCaps(false);
+        styleActionButton(saveServer, CYAN, true);
         saveServer.setOnClickListener(view -> {
             String endpoint = endpointInput.getText().toString().trim();
             String token = tokenInput.getText().toString().trim();
@@ -481,7 +498,7 @@ public final class CoreActivity extends Activity {
         ownServer.addView(saveServer);
         Button refreshServer = new Button(this);
         refreshServer.setText("ACTUALIZAR ESTADO REAL");
-        refreshServer.setAllCaps(false);
+        styleActionButton(refreshServer, VIOLET, false);
         refreshServer.setOnClickListener(view -> refreshOwnServer(serverStatus, domainStatus));
         ownServer.addView(refreshServer);
         root.addView(ownServer);
@@ -514,7 +531,7 @@ public final class CoreActivity extends Activity {
         space(assistantAccess, 10);
         Button assistantConnect = new Button(this);
         assistantConnect.setText("CONEXIÓN NO HABILITADA · FALTA AUTENTICACIÓN PRIVADA");
-        assistantConnect.setAllCaps(false);
+        styleActionButton(assistantConnect, AMBER, false);
         assistantConnect.setEnabled(false);
         assistantConnect.setAlpha(0.72f);
         assistantAccess.addView(assistantConnect);
@@ -567,7 +584,11 @@ public final class CoreActivity extends Activity {
         footer.addView(label("CONTROL  ·  administración privada del fundador", 12, MUTED, false));
         footer.addView(label("ENTERTAINMENT  ·  experiencia pública", 12, MUTED, false));
         space(footer, 10);
-        footer.addView(label("BUILD " + BuildConfig.VERSION_NAME + "  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
+        String installedVersion = "versión no disponible";
+        try {
+            installedVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) { }
+        footer.addView(label("BUILD " + installedVersion + "  /  MODO LOCAL · SOLO LECTURA", 9, VIOLET, true));
         root.addView(footer);
 
         setContentView(scroll);
