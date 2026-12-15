@@ -44,6 +44,8 @@ public final class PegadosServer {
         server.createContext("/v1/system/health", PegadosServer::health);
         server.createContext("/v1/system/manifest", PegadosServer::manifest);
         server.createContext("/v1/system/supervision", PegadosServer::supervision);
+        server.createContext("/v1/core/overview", PegadosServer::coreOverview);
+        server.createContext("/v1/core/events", PegadosServer::coreEvents);
         server.createContext("/", PegadosServer::notFound);
         return server;
     }
@@ -110,6 +112,60 @@ public final class PegadosServer {
             + "{\"id\":\"release_signing\",\"status\":\"not_verified\",\"evidence\":\"no production signing verification in this service\"}"
             + "]}";
         respond(exchange, 200, body);
+    }
+
+
+    /**
+     * CORE mobile contract. Only the API process itself is marked online;
+     * every other domain remains pending until a real adapter supplies evidence.
+     */
+    private static void coreOverview(HttpExchange exchange) throws IOException {
+        if (!"GET".equals(exchange.getRequestMethod())) {
+            respond(exchange, 405, "{\"error\":\"method_not_allowed\"}");
+            return;
+        }
+        if (!authorizedRead(exchange)) {
+            respond(exchange, 401, "{\"error\":\"unauthorized\"}");
+            return;
+        }
+        String body = "{\"platform\":\"PEGADOS CORE\",\"capturedAt\":\"" + Instant.now() + "\",\"domains\":["
+            + domain(1, "Arquitectura y servicios", "online", "API PEGADOS SERVER responde a una consulta autenticada.", "PEGADOS SERVER · evidencia HTTP autenticada")
+            + "," + domain(2, "Infraestructura y red", "pending", "Infraestructura externa aún no instrumentada.", "FUENTE DE INFRAESTRUCTURA PENDIENTE")
+            + "," + domain(3, "Datos y persistencia", "pending", "Adaptador de base de datos no configurado.", "BASE DE DATOS NO CONFIGURADA")
+            + "," + domain(4, "Seguridad e identidad", "pending", "Identidad de operador y MFA aún no conectados a esta API.", "IDENTIDAD OPERATIVA PENDIENTE")
+            + "," + domain(5, "Motor y clientes", "pending", "Estado de clientes y motor no reportado por adaptadores.", "CLIENTES SIN TELEMETRÍA")
+            + "," + domain(6, "Versiones y despliegues", "pending", "No existe aún una fuente de despliegue conectada.", "FUENTE DE RELEASES PENDIENTE")
+            + "," + domain(7, "Observabilidad", "pending", "Métricas y trazas externas aún no conectadas.", "OBSERVABILIDAD PENDIENTE")
+            + "]}";
+        respond(exchange, 200, body);
+    }
+
+    private static String domain(int id, String name, String status, String description, String source) {
+        return "{\"id\":\"" + id + "\",\"name\":\"" + name + "\",\"status\":\"" + status
+            + "\",\"description\":\"" + description + "\",\"detail\":\"" + description
+            + "\",\"source\":\"" + source + "\"}";
+    }
+
+    private static void coreEvents(HttpExchange exchange) throws IOException {
+        if (!"GET".equals(exchange.getRequestMethod())) {
+            respond(exchange, 405, "{\"error\":\"method_not_allowed\"}");
+            return;
+        }
+        if (!authorizedRead(exchange)) {
+            respond(exchange, 401, "{\"error\":\"unauthorized\"}");
+            return;
+        }
+        respond(exchange, 200, "{\"events\":[]}");
+    }
+
+    private static boolean authorizedRead(HttpExchange exchange) {
+        String configuredToken = supervisionToken;
+        if (configuredToken == null || configuredToken.length() < 32) return false;
+        var headers = exchange.getRequestHeaders().get("Authorization");
+        if (headers == null || headers.size() != 1) return false;
+        String value = headers.get(0);
+        if (value == null || !value.startsWith("Bearer ") || value.length() <= 7 || value.length() > 4103) return false;
+        return constantTimeEquals(configuredToken, value.substring(7));
     }
 
     private static void manifest(HttpExchange exchange) throws IOException {
