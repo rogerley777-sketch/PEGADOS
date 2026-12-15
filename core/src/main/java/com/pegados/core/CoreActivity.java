@@ -328,7 +328,7 @@ public final class CoreActivity extends Activity {
                 final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
                 final String detail = summary.toString();
-                final String processMetrics = "LATENCIA " + latencyMs + " ms  ·  UPTIME " + (uptimeMs / 1000L) + " s\\nPETICIONES " + requestsObserved + "  ·  MEMORIA " + (heapUsedBytes / 1048576L) + "/" + Math.max(1L, heapMaxBytes / 1048576L) + " MB";
+                final String processMetrics = "LATENCIA " + latencyMs + " ms  ·  UPTIME " + (uptimeMs / 1000L) + " s\nPETICIONES " + requestsObserved + "  ·  MEMORIA " + (heapUsedBytes / 1048576L) + "/" + Math.max(1L, heapMaxBytes / 1048576L) + " MB";
                 refreshEventHistory(endpoint, config[1], eventHistoryView);
                 mainHandler.post(() -> {
                     if (telemetryStatusLabel != null) {
@@ -445,7 +445,7 @@ public final class CoreActivity extends Activity {
         connectionModeLabel = label("MODO LOCAL · SIN CONEXIÓN VERIFICADA", 10, CYAN, true);
         live.addView(connectionModeLabel);
         space(live, 8);
-        processMetricsLabel = label("LATENCIA --  ·  UPTIME --\\nPETICIONES --  ·  MEMORIA --", 11, MUTED, true);
+        processMetricsLabel = label("LATENCIA --  ·  UPTIME --\nPETICIONES --  ·  MEMORIA --", 11, MUTED, true);
         processMetricsLabel.setBackground(shape(Color.rgb(14, 19, 34), Color.rgb(49, 58, 87), 14));
         processMetricsLabel.setPadding(12, 11, 12, 11);
         live.addView(processMetricsLabel);
