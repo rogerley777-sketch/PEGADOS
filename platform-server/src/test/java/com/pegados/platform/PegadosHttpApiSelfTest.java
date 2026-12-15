@@ -49,6 +49,11 @@ public final class PegadosHttpApiSelfTest {
             require(coreOverview.body().contains("\\"id\\":\\"1\\""), "CORE overview uses numeric domain IDs expected by Android client");
             require(coreOverview.body().contains("\\"status\\":\\"online\\""), "CORE marks only its verified API process online");
             require(coreOverview.body().contains("BASE DE DATOS NO CONFIGURADA"), "CORE does not fabricate database readiness");
+            require(coreOverview.body().contains("\"metrics\""), "CORE overview exposes process metrics");
+            require(coreOverview.body().contains("\"uptimeMs\""), "CORE overview exposes measured process uptime");
+            require(coreOverview.body().contains("\"requestsObserved\""), "CORE overview exposes observed request count");
+            require(coreOverview.body().contains("\"heapUsedBytes\""), "CORE overview exposes measured JVM heap use");
+
             HttpResponse<String> coreEvents = send(client, port, "GET", "/v1/core/events", readToken);
             require(coreEvents.statusCode() == 200 && coreEvents.body().contains("\\"events\\":[]"),
                 "CORE event endpoint returns an authenticated empty history");
