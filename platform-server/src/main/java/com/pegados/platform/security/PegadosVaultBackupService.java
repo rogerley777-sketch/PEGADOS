@@ -29,26 +29,34 @@ public final class PegadosVaultBackupService {
             throw new IOException("source vault must be a regular non-symlink file");
         if (source.equals(backup) || Files.exists(backup, LinkOption.NOFOLLOW_LINKS))
             throw new java.nio.file.FileAlreadyExistsException(backup.toString());
+
         byte[] encrypted = Files.readAllBytes(source);
-        boolean backupCreated = false;
+        Path parent = backup.getParent();
+        if (parent == null) throw new IOException("backup destination parent is required");
+        Path temporary = null;
         try {
             validateCiphertextSize(encrypted.length);
             verifyCiphertext(encrypted, key);
-            Path parent = backup.getParent();
-            if (parent != null) Files.createDirectories(parent);
-            createPrivateFile(backup);
-            backupCreated = true;
-            writeAndSync(backup, encrypted, false);
-            byte[] copied = Files.readAllBytes(backup);
+            Files.createDirectories(parent);
+            temporary = Files.createTempFile(parent, ".pegados-backup-", ".tmp");
+            setPrivatePermissionsIfSupported(temporary);
+            writeAndSync(temporary, encrypted, true);
+
+            byte[] staged = Files.readAllBytes(temporary);
             try {
-                if (!java.security.MessageDigest.isEqual(sha256(encrypted), sha256(copied)))
-                    throw new IOException("backup copy verification failed");
-                verifyCiphertext(copied, key);
-            } finally { Arrays.fill(copied, (byte) 0); }
-        } catch (Exception failure) {
-            if (backupCreated) Files.deleteIfExists(backup);
-            throw failure;
-        } finally { Arrays.fill(encrypted, (byte) 0); }
+                if (!java.security.MessageDigest.isEqual(sha256(encrypted), sha256(staged)))
+                    throw new IOException("staged backup copy verification failed");
+                verifyCiphertext(staged, key);
+            } finally { Arrays.fill(staged, (byte) 0); }
+
+            // Publish only a fully written and verified backup. No non-atomic fallback.
+            Files.move(temporary, backup, StandardCopyOption.ATOMIC_MOVE);
+            temporary = null;
+            forceDirectory(parent);
+        } finally {
+            if (temporary != null) Files.deleteIfExists(temporary);
+            Arrays.fill(encrypted, (byte) 0);
+        }
     }
 
     public static void restore(Path backupFile, Path destinationVault, byte[] key) throws Exception {
