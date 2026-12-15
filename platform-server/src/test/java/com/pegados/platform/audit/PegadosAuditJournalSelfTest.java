@@ -35,6 +35,12 @@ public final class PegadosAuditJournalSelfTest {
             try { journal.readLast(10); }
             catch (java.io.IOException expected) { tamperDetected = true; }
             require(tamperDetected, "tampered audit journal is rejected");
+            long corruptedSize = Files.size(file);
+            boolean appendBlocked = false;
+            try { journal.record("owner", "session.revoke", "success"); }
+            catch (java.io.IOException expected) { appendBlocked = true; }
+            require(appendBlocked, "journal refuses to append after integrity failure");
+            require(Files.size(file) == corruptedSize, "failed append preserves corrupted evidence without overwriting it");
             System.out.println("PEGADOS_AUDIT_JOURNAL_SELF_TEST=PASS");
         } finally {
             try (var paths = Files.walk(dir)) {
