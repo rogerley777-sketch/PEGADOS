@@ -3,6 +3,9 @@ package com.pegados.platform;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import com.sun.net.httpserver.HttpHandler;
+import com.pegados.platform.audit.PegadosAuditJournal;
+import java.nio.file.Path;
+import java.util.List;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -19,6 +22,7 @@ public final class PegadosServer {
     private static final long STARTED = System.nanoTime();
     private static final AtomicLong REQUESTS = new AtomicLong();
     private static volatile String supervisionToken = System.getenv("PEGADOS_SUPERVISION_TOKEN");
+    private static volatile PegadosAuditJournal auditJournal;
 
     private PegadosServer() {}
 
@@ -36,6 +40,8 @@ public final class PegadosServer {
 
     static HttpServer createServer(InetSocketAddress address, String readToken) throws IOException {
         supervisionToken = readToken;
+        String dataDirectory = System.getenv().getOrDefault("PEGADOS_DATA_DIR", "./data");
+        auditJournal = new PegadosAuditJournal(Path.of(dataDirectory).resolve("audit").resolve("events.log"));
         HttpServer server = HttpServer.create(address, 64);
         server.setExecutor(Executors.newFixedThreadPool(4, runnable -> {
             Thread thread = new Thread(runnable, "pegados-http");
@@ -54,7 +60,13 @@ public final class PegadosServer {
     private static HttpHandler counted(HttpHandler delegate) {
         return exchange -> {
             REQUESTS.incrementAndGet();
-            delegate.handle(exchange);
+            try {
+                delegate.handle(exchange);
+                recordAudit("http.request", "success");
+            } catch (IOException | RuntimeException failure) {
+                recordAudit("http.request", "failure");
+                throw failure;
+            }
         };
     }
 
@@ -176,7 +188,33 @@ public final class PegadosServer {
             respond(exchange, 401, "{\"error\":\"unauthorized\"}");
             return;
         }
-        respond(exchange, 200, "{\"events\":[]}");
+        List<String> records;
+        try {
+            PegadosAuditJournal journal = auditJournal;
+            records = journal == null ? List.of() : journal.readAll();
+        } catch (Exception failure) {
+            respond(exchange, 503, "{\"error\":\"event_store_unavailable\"}");
+            return;
+        }
+        StringBuilder body = new StringBuilder("{\"events\":[");
+        int start = Math.max(0, records.size() - 50);
+        for (int i = start; i < records.size(); i++) {
+            String[] fields = records.get(i).split("\\t", 4);
+            if (fields.length != 4) continue;
+            if (body.charAt(body.length() - 1) != '[') body.append(',');
+            body.append("{\"domain_id\":\"server\",\"state\":\"")
+                .append(escapeJson(fields[3])).append("\",\"detail\":\"")
+                .append(escapeJson(fields[0] + " · " + fields[2] + " · actor " + fields[1])).append("\"}");
+        }
+        body.append("]}");
+        respond(exchange, 200, body.toString());
+    }
+
+    private static void recordAudit(String action, String result) {
+        PegadosAuditJournal journal = auditJournal;
+        if (journal == null) return;
+        try { journal.record("server", action, result); }
+        catch (Exception failure) { System.err.println("PEGADOS audit write failed: " + failure.getClass().getSimpleName()); }
     }
 
     private static boolean authorizedRead(HttpExchange exchange) {
