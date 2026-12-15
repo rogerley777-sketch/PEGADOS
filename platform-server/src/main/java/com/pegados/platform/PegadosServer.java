@@ -12,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.security.MessageDigest;
 
 /**
@@ -21,6 +22,7 @@ import java.security.MessageDigest;
 public final class PegadosServer {
     private static final long STARTED = System.nanoTime();
     private static final AtomicLong REQUESTS = new AtomicLong();
+    private static final AtomicBoolean AUDIT_DEGRADED = new AtomicBoolean(false);
     private static volatile String supervisionToken = System.getenv("PEGADOS_SUPERVISION_TOKEN");
     private static volatile PegadosAuditJournal auditJournal;
 
@@ -127,7 +129,7 @@ public final class PegadosServer {
             + "{\"id\":\"database\",\"status\":\"not_configured\",\"evidence\":\"no database adapter configured\"},"
             + "{\"id\":\"external_integrations\",\"status\":\"not_connected\",\"evidence\":\"no external integration configured\"},"
             + "{\"id\":\"owner_authorization\",\"status\":\"primitive_only\",\"evidence\":\"authorization gate not wired to HTTP routes\"},"
-            + "{\"id\":\"audit\",\"status\":\"local_component_only\",\"evidence\":\"local journal component exists; production tamper protection pending\"},"
+            + "{\"id\":\"audit\",\"status\":\"" + (AUDIT_DEGRADED.get() ? "degraded" : "local_component_only") + "\",\"evidence\":\"" + (AUDIT_DEGRADED.get() ? "journal write failed; operator review required" : "local journal writes observed; production tamper protection pending") + "\"},"
             + "{\"id\":\"backup_restore\",\"status\":\"not_implemented\",\"evidence\":\"backup and restore workflow pending\"},"
             + "{\"id\":\"release_signing\",\"status\":\"not_verified\",\"evidence\":\"no production signing verification in this service\"}"
             + "]}";
@@ -214,7 +216,10 @@ public final class PegadosServer {
         PegadosAuditJournal journal = auditJournal;
         if (journal == null) return;
         try { journal.record("server", action, result); }
-        catch (Exception failure) { System.err.println("PEGADOS audit write failed: " + failure.getClass().getSimpleName()); }
+        catch (Exception failure) {
+            AUDIT_DEGRADED.set(true);
+            System.err.println("PEGADOS audit write failed: " + failure.getClass().getSimpleName());
+        }
     }
 
     private static boolean authorizedRead(HttpExchange exchange) {
