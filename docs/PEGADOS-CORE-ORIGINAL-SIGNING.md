@@ -31,22 +31,6 @@ apksigner verify --verbose --print-certs PEGADOS-CORE-original.apk
 
 Para una auditoría independiente, comparar la huella del keystore con la huella de la APK original conservada. La compilación solo puede considerarse original si los cuatro secretos PEGADOS corresponden efectivamente al certificado original de CORE; el flujo no puede determinar por sí solo el historial de propiedad del keystore.
 
-## Preparar el keystore para GitHub Actions
-
-Codificar el archivo original en Base64 localmente y pegar el resultado directamente en el secreto `PEGADOS_CORE_KEYSTORE_BASE64`. Ejemplo en Linux/macOS:
-
-```bash
-base64 -w 0 pegados-core-original.jks
-```
-
-En macOS, si `-w` no está disponible:
-
-```bash
-base64 pegados-core-original.jks | tr -d '\\n'
-```
-
-El archivo y las contraseñas permanecen bajo control del propietario. No subir el keystore al repositorio ni enviarlo por mensajería.
-
 ## Generar la APK
 
 Con los cuatro secretos existentes disponibles, el propietario puede abrir **Actions → PEGADOS CORE - APK ORIGINAL FIRMADA → Run workflow** en la rama `pegados-master-control-center`.
@@ -56,7 +40,7 @@ El flujo:
 - compila `:core:assembleRelease`;
 - valida el paquete Android;
 - valida la firma APK;
-- compara la huella SHA-256 con la huella original configurada;
+- compara la huella SHA-256 de la APK con la huella extraída del keystore PEGADOS;
 - falla sin publicar si falta un secreto o si la huella no coincide;
 - elimina el keystore temporal del runner.
 
@@ -64,4 +48,4 @@ El flujo es manual para evitar ejecuciones fallidas o publicaciones accidentales
 
 ## Estado actual
 
-El flujo está preparado en `.github/workflows/pegados-core.yml`. No se ha ejecutado una nueva release firmada en esta revisión porque el propietario debe configurar los secretos y la huella original. No hay una APK nueva certificada como original hasta que la ejecución termine correctamente y se confirme que el keystore PEGADOS existente es el certificado original de CORE.
+El flujo está preparado en `.github/workflows/pegados-core.yml`. No se ha ejecutado una nueva release firmada en esta revisión porque el propietario debe configurar los secretos y la huella original. No hay una APK nueva entregada todavía. La ejecución de RELEASE y la comprobación independiente de que el keystore PEGADOS es el certificado original de CORE siguen pendientes.
