@@ -42,6 +42,17 @@ public final class PegadosHttpApiSelfTest {
             require(supervision.headers().firstValue("Cache-Control").orElse("").equals("no-store"),
                 "API responses disable caching");
 
+            HttpResponse<String> coreDenied = send(client, port, "GET", "/v1/core/overview");
+            require(coreDenied.statusCode() == 401, "CORE overview requires authenticated read token");
+            HttpResponse<String> coreOverview = send(client, port, "GET", "/v1/core/overview", readToken);
+            require(coreOverview.statusCode() == 200, "CORE overview returns HTTP 200 with owner read token");
+            require(coreOverview.body().contains("\\"id\\":\\"1\\""), "CORE overview uses numeric domain IDs expected by Android client");
+            require(coreOverview.body().contains("\\"status\\":\\"online\\""), "CORE marks only its verified API process online");
+            require(coreOverview.body().contains("BASE DE DATOS NO CONFIGURADA"), "CORE does not fabricate database readiness");
+            HttpResponse<String> coreEvents = send(client, port, "GET", "/v1/core/events", readToken);
+            require(coreEvents.statusCode() == 200 && coreEvents.body().contains("\\"events\\":[]"),
+                "CORE event endpoint returns an authenticated empty history");
+
             HttpResponse<String> wrongMethod = send(client, port, "POST", "/v1/system/health");
             require(wrongMethod.statusCode() == 405, "health rejects non-GET methods");
             HttpResponse<String> missing = send(client, port, "GET", "/not-a-route");
