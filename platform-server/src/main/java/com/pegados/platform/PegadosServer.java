@@ -191,7 +191,7 @@ public final class PegadosServer {
         List<String> records;
         try {
             PegadosAuditJournal journal = auditJournal;
-            records = journal == null ? List.of() : journal.readAll();
+            records = journal == null ? List.of() : journal.readLast(50);
         } catch (Exception failure) {
             respond(exchange, 503, "{\"error\":\"event_store_unavailable\"}");
             return;
