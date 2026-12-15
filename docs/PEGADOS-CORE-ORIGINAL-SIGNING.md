@@ -12,15 +12,14 @@ Una compilación DEBUG, una firma de prueba o una huella no coincidente nunca se
 
 ## Preparación privada del propietario
 
-En GitHub, dentro del repositorio PEGADOS, abrir **Settings → Secrets and variables → Actions** y crear estos *Repository secrets* exclusivos para CORE:
+El flujo ahora lee los cuatro secretos PEGADOS que ya existen en el repositorio:
 
-- `PEGADOS_CORE_KEYSTORE_BASE64`: keystore original codificado en Base64.
-- `PEGADOS_CORE_STORE_PASSWORD`: contraseña del almacén.
-- `PEGADOS_CORE_KEY_ALIAS`: alias de firma.
-- `PEGADOS_CORE_KEY_PASSWORD`: contraseña de la clave.
-- `PEGADOS_CORE_CERT_SHA256`: huella SHA-256 del certificado original, 64 caracteres hexadecimales; se acepta con o sin dos puntos.
+- `PEGADOS_KEYSTORE_BASE64`: keystore codificado en Base64.
+- `PEGADOS_STORE_PASSWORD`: contraseña del almacén.
+- `PEGADOS_KEY_ALIAS`: alias de firma.
+- `PEGADOS_KEY_PASSWORD`: contraseña de la clave.
 
-No copiar estos valores al chat, issues, archivos del repositorio ni registros. No reutilizar secretos de ENTRETENIMIENTO o CONTROL sin confirmar que el certificado es exactamente el mismo.
+No se necesita crear ni copiar secretos adicionales. El flujo obtiene la huella SHA-256 del certificado directamente del keystore durante la ejecución y exige que la APK resultante coincida con esa huella. Los valores secretos nunca se imprimen ni se envían al chat.
 
 ## Obtener la huella desde el APK original
 
@@ -30,7 +29,7 @@ En un equipo que tenga Android SDK Build Tools:
 apksigner verify --verbose --print-certs PEGADOS-CORE-original.apk
 ```
 
-Copiar únicamente el valor de `Signer #1 certificate SHA-256 digest` al secreto `PEGADOS_CORE_CERT_SHA256`. Compararlo con el certificado de la APK original conservada. No usar una huella obtenida de una compilación DEBUG.
+Para una auditoría independiente, comparar la huella del keystore con la huella de la APK original conservada. La compilación solo puede considerarse original si los cuatro secretos PEGADOS corresponden efectivamente al certificado original de CORE; el flujo no puede determinar por sí solo el historial de propiedad del keystore.
 
 ## Preparar el keystore para GitHub Actions
 
@@ -50,7 +49,7 @@ El archivo y las contraseñas permanecen bajo control del propietario. No subir 
 
 ## Generar la APK
 
-Cuando los cinco secretos estén configurados, el propietario puede abrir **Actions → PEGADOS CORE - APK ORIGINAL FIRMADA → Run workflow** en la rama `pegados-master-control-center`.
+Con los cuatro secretos existentes disponibles, el propietario puede abrir **Actions → PEGADOS CORE - APK ORIGINAL FIRMADA → Run workflow** en la rama `pegados-master-control-center`.
 
 El flujo:
 - ejecuta las pruebas del servidor CORE;
@@ -65,4 +64,4 @@ El flujo es manual para evitar ejecuciones fallidas o publicaciones accidentales
 
 ## Estado actual
 
-El flujo está preparado en `.github/workflows/pegados-core.yml`. No se ha ejecutado una nueva release firmada en esta revisión porque el propietario debe configurar los secretos y la huella original. No hay una APK nueva certificada como original hasta que la ejecución termine correctamente y se compruebe el certificado.
+El flujo está preparado en `.github/workflows/pegados-core.yml`. No se ha ejecutado una nueva release firmada en esta revisión porque el propietario debe configurar los secretos y la huella original. No hay una APK nueva certificada como original hasta que la ejecución termine correctamente y se confirme que el keystore PEGADOS existente es el certificado original de CORE.
