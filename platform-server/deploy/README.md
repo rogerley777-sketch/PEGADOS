@@ -21,7 +21,7 @@ Este paquete prepara una ejecución controlada del proceso HTTP. **No despliega 
 - El historial HTTP ahora se registra en un diario local append-only dentro del volumen persistente Docker (`/var/lib/pegados/audit/events.log`), con límite de 16 MiB y lectura acotada a los últimos 50 registros autenticados. Al alcanzar el límite, los nuevos registros no se agregan; el operador debe archivar mediante una copia controlada antes de reanudar. Son eventos técnicos del servidor, no alertas de negocio ni trazas de clientes.
 - El adaptador de base de datos de negocio sigue sin configurarse. El diario es local al host; no ofrece replicación, inmutabilidad frente a un administrador del host ni retención/backup automatizados. Inclúyelo en una política de copias cifradas antes de producción.
 - Las métricas actuales son del proceso JVM, no de infraestructura, dispositivos, CDN ni servicios externos.
-- El contenedor es no-root, filesystem read-only y sin capacidades Linux, pero la aplicación aún no implementa persistencia. No se monta un volumen de datos deliberadamente para no sugerir que exista almacenamiento funcional.
+- El contenedor es no-root, filesystem read-only y sin capacidades Linux. El volumen nombrado `pegados-data` persiste únicamente el diario técnico de auditoría. El almacén local de estado y la base de datos de negocio no están conectados a rutas HTTP ni a módulos de producto.
 - TLS termina en el proxy inverso; la red entre proxy y proceso se mantiene local al host. Protege el host y el socket local.
 - No se han ejecutado pruebas de despliegue en un servidor real ni pruebas de carga, recuperación o alta disponibilidad.
 
