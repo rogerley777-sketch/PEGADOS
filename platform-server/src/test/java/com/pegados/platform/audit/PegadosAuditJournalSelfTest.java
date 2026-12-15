@@ -30,6 +30,11 @@ public final class PegadosAuditJournalSelfTest {
             catch (IllegalArgumentException expected) { rejected = true; }
             require(rejected, "control characters rejected from actor");
             require(journal.readAll().size() == 2, "rejected events are not written");
+            Files.writeString(file, "tampered\\n", java.nio.file.StandardOpenOption.APPEND);
+            boolean tamperDetected = false;
+            try { journal.readLast(10); }
+            catch (java.io.IOException expected) { tamperDetected = true; }
+            require(tamperDetected, "tampered audit journal is rejected");
             System.out.println("PEGADOS_AUDIT_JOURNAL_SELF_TEST=PASS");
         } finally {
             try (var paths = Files.walk(dir)) {
