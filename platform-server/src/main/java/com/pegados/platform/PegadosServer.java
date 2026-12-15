@@ -2,6 +2,7 @@ package com.pegados.platform;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.HttpHandler;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -41,13 +42,20 @@ public final class PegadosServer {
             thread.setDaemon(true);
             return thread;
         }));
-        server.createContext("/v1/system/health", PegadosServer::health);
-        server.createContext("/v1/system/manifest", PegadosServer::manifest);
-        server.createContext("/v1/system/supervision", PegadosServer::supervision);
-        server.createContext("/v1/core/overview", PegadosServer::coreOverview);
-        server.createContext("/v1/core/events", PegadosServer::coreEvents);
-        server.createContext("/", PegadosServer::notFound);
+        server.createContext("/v1/system/health", counted(PegadosServer::health));
+        server.createContext("/v1/system/manifest", counted(PegadosServer::manifest));
+        server.createContext("/v1/system/supervision", counted(PegadosServer::supervision));
+        server.createContext("/v1/core/overview", counted(PegadosServer::coreOverview));
+        server.createContext("/v1/core/events", counted(PegadosServer::coreEvents));
+        server.createContext("/", counted(PegadosServer::notFound));
         return server;
+    }
+
+    private static HttpHandler counted(HttpHandler delegate) {
+        return exchange -> {
+            REQUESTS.incrementAndGet();
+            delegate.handle(exchange);
+        };
     }
 
     private static void health(HttpExchange exchange) throws IOException {
@@ -203,7 +211,6 @@ public final class PegadosServer {
     }
 
     private static void respond(HttpExchange exchange, int status, String body) throws IOException {
-        REQUESTS.incrementAndGet();
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         exchange.getResponseHeaders().set("Cache-Control", "no-store");
