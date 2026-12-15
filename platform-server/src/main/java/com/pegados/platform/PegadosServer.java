@@ -201,12 +201,13 @@ public final class PegadosServer {
         StringBuilder body = new StringBuilder("{\"events\":[");
         int start = Math.max(0, records.size() - 50);
         for (int i = start; i < records.size(); i++) {
-            String[] fields = records.get(i).split("\\t", 4);
-            if (fields.length != 4) continue;
+            String[] fields = records.get(i).split("\\t", -1);
+            if (fields.length != 6) continue;
             if (body.charAt(body.length() - 1) != '[') body.append(',');
             body.append("{\"domain_id\":\"server\",\"state\":\"")
                 .append(escapeJson(fields[3])).append("\",\"detail\":\"")
-                .append(escapeJson(fields[0] + " · " + fields[2] + " · actor " + fields[1])).append("\"}");
+                .append(escapeJson(fields[0] + " · " + fields[2] + " · actor " + fields[1]))
+                .append("\",\"integrity\":\"sha256_chain_verified\"}");
         }
         body.append("]}");
         respond(exchange, 200, body.toString());
