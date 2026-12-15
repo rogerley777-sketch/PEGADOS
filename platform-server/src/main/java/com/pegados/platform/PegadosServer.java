@@ -55,7 +55,7 @@ public final class PegadosServer {
             respond(exchange, 405, "{\"error\":\"method_not_allowed\"}");
             return;
         }
-        long requests = REQUESTS.incrementAndGet();
+        long requests = REQUESTS.get();
         long uptimeMs = (System.nanoTime() - STARTED) / 1_000_000L;
         String body = "{\"service\":\"pegados-platform\",\"status\":\"process_alive\","
             + "\"version\":\"0.1.0\",\"checkedAt\":\"" + Instant.now() + "\","
@@ -203,6 +203,7 @@ public final class PegadosServer {
     }
 
     private static void respond(HttpExchange exchange, int status, String body) throws IOException {
+        REQUESTS.incrementAndGet();
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         exchange.getResponseHeaders().set("Cache-Control", "no-store");
