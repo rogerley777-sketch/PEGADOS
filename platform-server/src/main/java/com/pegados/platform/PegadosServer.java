@@ -238,10 +238,9 @@ public final class PegadosServer {
             respond(exchange, 405, "{\"error\":\"method_not_allowed\"}");
             return;
         }
+        // Public manifest reveals protocol identity only; private module inventory stays private.
         String body = "{\"platform\":\"PEGADOS\",\"apiVersion\":\"v1\","
-            + "\"components\":[\"core\",\"entertainment\",\"control\",\"training\"],"
-            + "\"principle\":\"pegados_owned_services\","
-            + "\"database\":\"pending_implementation\"}";
+            + "\"principle\":\"pegados_owned_services\"}";
         respond(exchange, 200, body);
     }
 
