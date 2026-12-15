@@ -10,6 +10,7 @@ RUN apt-get update \
     && groupadd --system pegados \
     && useradd --system --gid pegados --home-dir /opt/pegados --shell /usr/sbin/nologin pegados
 WORKDIR /opt/pegados
+RUN mkdir -p /var/lib/pegados && chown -R pegados:pegados /var/lib/pegados
 COPY --from=build --chown=pegados:pegados /workspace/platform-server/build/install/platform-server/ ./
 USER pegados:pegados
 ENV PEGADOS_PORT=8080
