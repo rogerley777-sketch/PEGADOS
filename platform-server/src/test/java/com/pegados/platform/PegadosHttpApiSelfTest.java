@@ -55,8 +55,10 @@ public final class PegadosHttpApiSelfTest {
             require(coreOverview.body().contains("\"heapUsedBytes\""), "CORE overview exposes measured JVM heap use");
 
             HttpResponse<String> coreEvents = send(client, port, "GET", "/v1/core/events", readToken);
-            require(coreEvents.statusCode() == 200 && coreEvents.body().contains("\"events\":[]"),
-                "CORE event endpoint returns an authenticated empty history");
+            require(coreEvents.statusCode() == 200 && coreEvents.body().contains("\"domain_id\":\"server\""),
+                "CORE event endpoint returns persisted server audit events");
+            require(coreEvents.body().contains("\"state\":\"success\""),
+                "CORE event history exposes recorded successful HTTP requests");
 
             HttpResponse<String> wrongMethod = send(client, port, "POST", "/v1/system/health");
             require(wrongMethod.statusCode() == 405, "health rejects non-GET methods");
