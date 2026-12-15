@@ -46,8 +46,8 @@ public final class PegadosHttpApiSelfTest {
             require(coreDenied.statusCode() == 401, "CORE overview requires authenticated read token");
             HttpResponse<String> coreOverview = send(client, port, "GET", "/v1/core/overview", readToken);
             require(coreOverview.statusCode() == 200, "CORE overview returns HTTP 200 with owner read token");
-            require(coreOverview.body().contains("\\"id\\":\\"1\\""), "CORE overview uses numeric domain IDs expected by Android client");
-            require(coreOverview.body().contains("\\"status\\":\\"online\\""), "CORE marks only its verified API process online");
+            require(coreOverview.body().contains("\"id\":\"1\""), "CORE overview uses domain IDs expected by Android client");
+            require(coreOverview.body().contains("\"status\":\"online\""), "CORE marks only its verified API process online");
             require(coreOverview.body().contains("BASE DE DATOS NO CONFIGURADA"), "CORE does not fabricate database readiness");
             require(coreOverview.body().contains("\"metrics\""), "CORE overview exposes process metrics");
             require(coreOverview.body().contains("\"uptimeMs\""), "CORE overview exposes measured process uptime");
@@ -55,7 +55,7 @@ public final class PegadosHttpApiSelfTest {
             require(coreOverview.body().contains("\"heapUsedBytes\""), "CORE overview exposes measured JVM heap use");
 
             HttpResponse<String> coreEvents = send(client, port, "GET", "/v1/core/events", readToken);
-            require(coreEvents.statusCode() == 200 && coreEvents.body().contains("\\"events\\":[]"),
+            require(coreEvents.statusCode() == 200 && coreEvents.body().contains("\"events\":[]"),
                 "CORE event endpoint returns an authenticated empty history");
 
             HttpResponse<String> wrongMethod = send(client, port, "POST", "/v1/system/health");
