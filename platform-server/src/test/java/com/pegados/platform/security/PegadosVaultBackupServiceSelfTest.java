@@ -28,6 +28,9 @@ public final class PegadosVaultBackupServiceSelfTest {
             try { PegadosVaultBackupService.createBackup(source, backup, key); }
             catch (java.nio.file.FileAlreadyExistsException expected) { duplicateRejected = true; }
             require(duplicateRejected, "backup never overwrites an existing backup");
+            try (var entries = Files.list(backup.getParent())) {
+                require(entries.count() == 1, "successful backup leaves no temporary sibling files");
+            }
             byte[] backupAfterDuplicate = Files.readAllBytes(backup);
             byte[] sourceCiphertext = Files.readAllBytes(source);
             require(Arrays.equals(backupAfterDuplicate, sourceCiphertext),
