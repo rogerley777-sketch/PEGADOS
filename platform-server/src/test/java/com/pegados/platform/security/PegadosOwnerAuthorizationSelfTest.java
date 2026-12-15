@@ -26,12 +26,12 @@ public final class PegadosOwnerAuthorizationSelfTest {
 
             var events = audit.readAll();
             require(events.size() == 5, "all authorization decisions audited");
-            require(events.get(0).endsWith("success"), "owner is allowed");
-            require(events.get(1).endsWith("denied"), "different subject denied");
-            require(events.get(2).endsWith("denied"), "missing owner role denied");
-            require(events.get(3).contains("founder-001") && events.get(3).endsWith("denied"),
+            require(auditResult(events.get(0)).equals("success"), "owner is allowed");
+            require(auditResult(events.get(1)).equals("denied"), "different subject denied");
+            require(auditResult(events.get(2)).equals("denied"), "missing owner role denied");
+            require(events.get(3).contains("founder-001") && auditResult(events.get(3)).equals("denied"),
                 "expired owner credentials denied and attributed");
-            require(events.get(4).contains("anonymous") && events.get(4).endsWith("denied"),
+            require(events.get(4).contains("anonymous") && auditResult(events.get(4)).equals("denied"),
                 "anonymous request denied and audited");
 
             boolean invalidOwnerRejected = false;
@@ -55,6 +55,12 @@ public final class PegadosOwnerAuthorizationSelfTest {
         try { gate.requireOwner(claims, "core.key.rotate"); }
         catch (SecurityException expected) { denied = true; }
         require(denied, "non-owner or expired credentials must be denied");
+    }
+
+    private static String auditResult(String event) {
+        String[] fields = event.split("\\t", -1);
+        if (fields.length != 6) throw new AssertionError("audit hash-chain record must have six fields");
+        return fields[3];
     }
 
     private static void require(boolean condition, String message) {
