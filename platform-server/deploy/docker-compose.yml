@@ -8,10 +8,13 @@ services:
     restart: unless-stopped
     environment:
       PEGADOS_PORT: "8080"
+      PEGADOS_DATA_DIR: /var/lib/pegados
       PEGADOS_SUPERVISION_TOKEN: ${PEGADOS_SUPERVISION_TOKEN:?Set PEGADOS_SUPERVISION_TOKEN in the protected host environment}
     ports:
       - "127.0.0.1:8080:8080"
     read_only: true
+    volumes:
+      - pegados-data:/var/lib/pegados
     tmpfs:
       - /tmp:size=16m,noexec,nosuid,nodev
     security_opt:
@@ -21,3 +24,7 @@ services:
     pids_limit: 128
     mem_limit: 384m
     cpus: 1.0
+
+volumes:
+  pegados-data:
+    name: pegados-server-data
