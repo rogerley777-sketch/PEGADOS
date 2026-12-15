@@ -51,7 +51,7 @@ public final class PegadosHttpApiSelfTest {
             require(coreOverview.body().contains("BASE DE DATOS NO CONFIGURADA"), "CORE does not fabricate database readiness");
             require(coreOverview.body().contains("\"metrics\""), "CORE overview exposes process metrics");
             require(coreOverview.body().contains("\"uptimeMs\""), "CORE overview exposes measured process uptime");
-            require(coreOverview.body().contains("\"requestsObserved\""), "CORE overview exposes observed request count");
+            require(coreOverview.body().contains("\"requestsObserved\":7"), "CORE counts all seven requests received before and including overview");
             require(coreOverview.body().contains("\"heapUsedBytes\""), "CORE overview exposes measured JVM heap use");
 
             HttpResponse<String> coreEvents = send(client, port, "GET", "/v1/core/events", readToken);
