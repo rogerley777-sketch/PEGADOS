@@ -26,6 +26,7 @@ def verificationTasks = [
     verifyIdentity: 'com.pegados.platform.security.PegadosIdentitySelfTest',
     verifySessions: 'com.pegados.platform.security.PegadosSessionRegistrySelfTest',
     verifyEncryptedVault: 'com.pegados.platform.security.PegadosEncryptedVaultSelfTest',
+    verifyVaultBackup: 'com.pegados.platform.security.PegadosVaultBackupServiceSelfTest',
     verifyKeyRing: 'com.pegados.platform.security.PegadosKeyRingSelfTest',
     verifyRotatingVault: 'com.pegados.platform.security.PegadosRotatingVaultSelfTest',
     verifyAuditJournal: 'com.pegados.platform.audit.PegadosAuditJournalSelfTest',
