@@ -31,10 +31,12 @@ public final class PegadosAuditedSessionServiceSelfTest {
                 require(event.contains("founder-owner"), "audit event records authenticated actor");
                 require(!event.contains(token), "session token never appears in audit");
             }
-            require(events.get(0).contains("session.issue") && events.get(0).endsWith("success"),
-                "issue success audited");
-            require(events.get(3).contains("session.validate") && events.get(3).endsWith("denied"),
-                "denied validation audited");
+            String[] issueFields = events.get(0).split("\\t", -1);
+            require(issueFields.length == 6 && issueFields[2].equals("session.issue") && issueFields[3].equals("success"),
+                "issue success audited with hash-chain fields");
+            String[] deniedFields = events.get(3).split("\\t", -1);
+            require(deniedFields.length == 6 && deniedFields[2].equals("session.validate") && deniedFields[3].equals("denied"),
+                "denied validation audited with hash-chain fields");
 
             boolean missingActorRejected = false;
             try { service.issue("", "owner", Set.of("OWNER"), 300); }
