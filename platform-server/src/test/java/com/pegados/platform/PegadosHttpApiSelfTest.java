@@ -37,6 +37,8 @@ public final class PegadosHttpApiSelfTest {
             HttpResponse<String> supervision = send(client, port, "GET", "/v1/system/supervision", readToken);
             require(supervision.statusCode() == 200, "supervision accepts configured read token");
             require(supervision.body().contains("\"process_local_evidence\""), "supervision declares evidence scope");
+            require(supervision.body().contains("\"id\":\"audit\",\"status\":\"local_component_only\""),
+                "supervision reports healthy local audit component without claiming production tamper protection");
             require(supervision.body().contains("\"external_integrations\",\"status\":\"not_connected\""),
                 "supervision accurately reports disconnected integrations");
             require(supervision.headers().firstValue("Cache-Control").orElse("").equals("no-store"),
