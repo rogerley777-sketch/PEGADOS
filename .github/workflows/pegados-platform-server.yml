@@ -57,3 +57,5 @@ jobs:
         run: gradle --no-daemon :platform-server:verifyHttpApi
       - name: Verify runnable distribution
         run: gradle --no-daemon :platform-server:installDist
+      - name: Verify hardened Docker image builds
+        run: docker build --pull --tag pegados-platform-server:ci -f platform-server/Dockerfile .
