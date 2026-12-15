@@ -28,7 +28,9 @@ public final class PegadosHttpApiSelfTest {
             HttpResponse<String> manifest = send(client, port, "GET", "/v1/system/manifest");
             require(manifest.statusCode() == 200, "manifest returns HTTP 200");
             require(manifest.body().contains("\"apiVersion\":\"v1\""), "manifest reports API version");
-            require(manifest.body().contains("\"training\""), "manifest lists training component");
+            require(!manifest.body().contains("\"components\""), "public manifest does not disclose private module inventory");
+            require(!manifest.body().contains("\"control\""), "public manifest does not expose CONTROL module name");
+            require(!manifest.body().contains("\"training\""), "public manifest does not expose internal modules");
 
             HttpResponse<String> deniedSupervision = send(client, port, "GET", "/v1/system/supervision");
             require(deniedSupervision.statusCode() == 401, "supervision rejects requests without bearer token");
