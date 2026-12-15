@@ -128,7 +128,14 @@ public final class PegadosServer {
             respond(exchange, 401, "{\"error\":\"unauthorized\"}");
             return;
         }
-        String body = "{\"platform\":\"PEGADOS CORE\",\"capturedAt\":\"" + Instant.now() + "\",\"domains\":["
+        long uptimeMs = (System.nanoTime() - STARTED) / 1_000_000L;
+        long heapUsedBytes = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+        long heapMaxBytes = Runtime.getRuntime().maxMemory();
+        String body = "{\"platform\":\"PEGADOS CORE\",\"capturedAt\":\"" + Instant.now()
+            + "\",\"metrics\":{\"processStatus\":\"operational\",\"uptimeMs\":" + uptimeMs
+            + ",\"requestsObserved\":" + REQUESTS.get() + ",\"heapUsedBytes\":" + heapUsedBytes
+            + ",\"heapMaxBytes\":" + heapMaxBytes + ",\"javaVersion\":\"" + escapeJson(System.getProperty("java.version"))
+            + "\"},\"domains\":["
             + domain(1, "Arquitectura y servicios", "online", "API PEGADOS SERVER responde a una consulta autenticada.", "PEGADOS SERVER · evidencia HTTP autenticada")
             + "," + domain(2, "Infraestructura y red", "pending", "Infraestructura externa aún no instrumentada.", "FUENTE DE INFRAESTRUCTURA PENDIENTE")
             + "," + domain(3, "Datos y persistencia", "pending", "Adaptador de base de datos no configurado.", "BASE DE DATOS NO CONFIGURADA")
@@ -138,6 +145,12 @@ public final class PegadosServer {
             + "," + domain(7, "Observabilidad", "pending", "Métricas y trazas externas aún no conectadas.", "OBSERVABILIDAD PENDIENTE")
             + "]}";
         respond(exchange, 200, body);
+    }
+
+    private static String escapeJson(String value) {
+        if (value == null) return "";
+        return value.replace("\\", "\\\\").replace("\"", "\\\"")
+            .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t");
     }
 
     private static String domain(int id, String name, String status, String description, String source) {
