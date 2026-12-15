@@ -23,6 +23,7 @@ public final class PegadosVaultBackupService {
         if (!Files.isRegularFile(source)) throw new IOException("source vault does not exist");
         if (source.equals(backup)) throw new IllegalArgumentException("backup must differ from source");
         byte[] encrypted = Files.readAllBytes(source);
+        boolean backupCreated = false;
         try {
             if (encrypted.length < 32 || encrypted.length > MAX_BACKUP_BYTES)
                 throw new IOException("source vault size is invalid");
@@ -31,6 +32,7 @@ public final class PegadosVaultBackupService {
             if (parent != null) Files.createDirectories(parent);
             try (var channel = java.nio.channels.FileChannel.open(backup,
                     StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
+                backupCreated = true;
                 java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(encrypted);
                 while (buffer.hasRemaining()) channel.write(buffer);
                 channel.force(true);
@@ -44,7 +46,7 @@ public final class PegadosVaultBackupService {
                 verifyCiphertext(copied, key);
             } finally { Arrays.fill(copied, (byte) 0); }
         } catch (Exception failure) {
-            Files.deleteIfExists(backup);
+            if (backupCreated) Files.deleteIfExists(backup);
             throw failure;
         } finally { Arrays.fill(encrypted, (byte) 0); }
     }
