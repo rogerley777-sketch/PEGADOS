@@ -1,0 +1,21 @@
+[Unit]
+Description=PEGADOS CORE private system API
+After=network.target
+
+[Service]
+Type=simple
+User=pegados
+Group=pegados
+WorkingDirectory=/opt/pegados/core-system/server
+EnvironmentFile=/etc/pegados/core.env
+ExecStart=/usr/bin/python3 /opt/pegados/core-system/server/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pegados/core-system/server/data
+
+[Install]
+WantedBy=multi-user.target

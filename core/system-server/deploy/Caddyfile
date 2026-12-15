@@ -1,0 +1,12 @@
+# Automatic HTTPS certificates are issued/renewed by Caddy.
+# Point PEGADOS_DOMAIN DNS A/AAAA records to the server first.
+{$PEGADOS_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy pegados-core:8787
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        -Server
+    }
+}
