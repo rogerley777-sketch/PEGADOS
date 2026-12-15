@@ -88,7 +88,12 @@ public final class PegadosAuditJournal {
     }
 
     private List<String> readAndVerify() throws Exception {
-        if (!Files.exists(file)) return List.of();
+        if (!Files.exists(file, java.nio.file.LinkOption.NOFOLLOW_LINKS)) return List.of();
+        if (!Files.isRegularFile(file, java.nio.file.LinkOption.NOFOLLOW_LINKS))
+            throw new java.io.IOException("audit journal must be a regular non-symlink file");
+        long fileSize = Files.size(file);
+        if (fileSize > MAX_FILE_BYTES)
+            throw new java.io.IOException("audit journal exceeds the configured size limit");
         List<String> lines = new ArrayList<>();
         String expectedPrevious = GENESIS;
         try (Stream<String> stream = Files.lines(file, StandardCharsets.UTF_8)) {
