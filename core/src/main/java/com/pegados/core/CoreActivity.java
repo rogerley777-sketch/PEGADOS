@@ -1,6 +1,7 @@
 package com.pegados.core;
 
 import android.app.Activity;
+import android.app.KeyguardManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -43,6 +44,8 @@ import android.widget.TextView;
  */
 public final class CoreActivity extends Activity {
     private static final String KEY_ALIAS = "pegados.core.owner.config.v1";
+    private static final int OWNER_AUTH_REQUEST = 701;
+    private boolean ownerDeviceAuthenticated = false;
     private static final String PREFS = "pegados_core_private";
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService networkExecutor = Executors.newSingleThreadExecutor();
@@ -382,6 +385,29 @@ public final class CoreActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (!ownerDeviceAuthenticated) {
+            KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+            if (keyguard == null || !keyguard.isDeviceSecure()) {
+                TextView blocked = label("ACCESO BLOQUEADO\\nConfigura primero un PIN, patrón o contraseña segura en este dispositivo. PEGADOS CORE no abrirá la consola sin autenticación del dispositivo.", 16, WHITE, true);
+                blocked.setPadding(28, 40, 28, 40);
+                blocked.setBackgroundColor(BG);
+                setContentView(blocked);
+                return;
+            }
+            android.content.Intent credentialPrompt = keyguard.createConfirmDeviceCredentialIntent(
+                "Acceso privado a PEGADOS CORE",
+                "Confirma la identidad del propietario para abrir la consola."
+            );
+            if (credentialPrompt == null) {
+                TextView blocked = label("ACCESO BLOQUEADO\\nNo se pudo iniciar la autenticación segura del dispositivo.", 16, WHITE, true);
+                blocked.setPadding(28, 40, 28, 40);
+                blocked.setBackgroundColor(BG);
+                setContentView(blocked);
+                return;
+            }
+            startActivityForResult(credentialPrompt, OWNER_AUTH_REQUEST);
+            return;
+        }
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
         getWindow().getDecorView().setSystemUiVisibility(0);
@@ -610,5 +636,18 @@ public final class CoreActivity extends Activity {
         try {
             if (loadPrivateConfig() != null) refreshOwnServer(serverStatus, domainStatus);
         } catch (Exception ignored) { /* La consola local permanece disponible. */ }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == OWNER_AUTH_REQUEST) {
+            if (resultCode == RESULT_OK) {
+                ownerDeviceAuthenticated = true;
+                recreate();
+            } else {
+                finish();
+            }
+        }
     }
 }
