@@ -15,6 +15,12 @@ public final class PegadosAuditJournalSelfTest {
             journal.record("owner", "session.revoke", "success");
             require(journal.readAll().size() == 2, "two audit events recorded");
             require(journal.readAll().get(0).contains("core.key.rotate"), "action preserved");
+            require(journal.readLast(1).size() == 1, "bounded tail reader returns requested event count");
+            require(journal.readLast(1).get(0).contains("session.revoke"), "bounded tail reader returns newest event");
+            boolean invalidLimit = false;
+            try { journal.readLast(501); }
+            catch (IllegalArgumentException expected) { invalidLimit = true; }
+            require(invalidLimit, "audit reader rejects unbounded limits");
             boolean rejected = false;
             try { journal.record("owner", "session.revoke", "token=secret"); }
             catch (IllegalArgumentException expected) { rejected = true; }
