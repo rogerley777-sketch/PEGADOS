@@ -107,6 +107,13 @@ class CoreApiTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["pending"], 3)
         self.assertEqual(payload["summary"]["online"], 3)
         self.assertEqual(payload["summary"]["degraded"], 1)
+        metrics = payload["metrics"]
+        self.assertGreaterEqual(metrics["uptimeMs"], 0)
+        self.assertGreaterEqual(metrics["requestsObserved"], 1)
+        self.assertIn("processRssBytes", metrics)
+        self.assertIn("processPeakRssBytes", metrics)
+        self.assertGreaterEqual(metrics["processRssBytes"], 0)
+        self.assertGreaterEqual(metrics["processPeakRssBytes"], 0)
 
     def test_core_read_token_cannot_change_domain_state(self):
         code, _ = self.request(
