@@ -293,8 +293,8 @@ public final class CoreActivity extends Activity {
                 JSONObject metrics = payload.optJSONObject("metrics");
                 long uptimeMs = metrics == null ? 0L : metrics.optLong("uptimeMs", 0L);
                 long requestsObserved = metrics == null ? 0L : metrics.optLong("requestsObserved", 0L);
-                long heapUsedBytes = metrics == null ? 0L : metrics.optLong("heapUsedBytes", 0L);
-                long heapMaxBytes = metrics == null ? 0L : metrics.optLong("heapMaxBytes", 0L);
+                long processRssBytes = metrics == null ? 0L : metrics.optLong("processRssBytes", 0L);
+                long processPeakRssBytes = metrics == null ? 0L : metrics.optLong("processPeakRssBytes", 0L);
                 JSONArray list = payload.getJSONArray("domains");
                 int online = 0, degraded = 0, offline = 0, pending = 0;
                 StringBuilder summary = new StringBuilder();
