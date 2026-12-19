@@ -11,6 +11,8 @@ import threading
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import shutil
+import time
+import resource
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("PEGADOS_CORE_DB", str(ROOT / "data" / "core.db")))
@@ -31,6 +33,39 @@ VALID_STATES = {"pending", "online", "degraded", "offline"}
 MAX_EVENT_ROWS = 10000
 MAX_IDEMPOTENCY_ROWS = 10000
 REQUEST_SOCKET_TIMEOUT_SECONDS = 15
+PROCESS_STARTED_MONOTONIC = time.monotonic()
+REQUEST_COUNT = 0
+REQUEST_COUNT_LOCK = threading.Lock()
+
+
+def process_memory_metrics():
+    """Return real Linux RSS and peak RSS in bytes; zero only when unavailable."""
+    current_rss = 0
+    try:
+        with open("/proc/self/statm", "r", encoding="ascii") as statm:
+            resident_pages = int(statm.read().split()[1])
+        current_rss = resident_pages * os.sysconf("SC_PAGE_SIZE")
+    except (OSError, ValueError, IndexError):
+        pass
+    peak_rss = 0
+    try:
+        # Linux reports ru_maxrss in KiB.
+        peak_rss = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * 1024
+    except (AttributeError, OSError, ValueError):
+        pass
+    return current_rss, peak_rss
+
+
+def runtime_metrics():
+    with REQUEST_COUNT_LOCK:
+        observed = REQUEST_COUNT
+    rss, peak_rss = process_memory_metrics()
+    return {
+        "uptimeMs": max(0, int((time.monotonic() - PROCESS_STARTED_MONOTONIC) * 1000)),
+        "requestsObserved": observed,
+        "processRssBytes": rss,
+        "processPeakRssBytes": peak_rss,
+    }
 
 def reject_duplicate_json_keys(pairs):
     """Reject ambiguous JSON objects instead of silently accepting the last value."""
@@ -164,6 +199,12 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "PEGADOS-CORE"
     sys_version = ""
 
+    def handle_one_request(self):
+        global REQUEST_COUNT
+        with REQUEST_COUNT_LOCK:
+            REQUEST_COUNT += 1
+        return super().handle_one_request()
+
     def log_message(self, fmt, *args):
         # Never log request headers or authorization tokens.
         return
@@ -249,7 +290,7 @@ class Handler(BaseHTTPRequestHandler):
         counts = {state: sum(1 for item in domains if item["status"] == state) for state in VALID_STATES}
         return self.send_json(200, {
             "system": "PEGADOS CORE", "mode": "read-only-overview",
-            "domains": domains, "summary": counts
+            "domains": domains, "summary": counts, "metrics": runtime_metrics()
         })
 
     def do_POST(self):
