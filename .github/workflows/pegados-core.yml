@@ -23,6 +23,8 @@ jobs:
         run: |
           python3 -m py_compile core/system-server/server.py core/system-server/backup.py
           bash -n core/system-server/install-on-vps.sh
+          test -s core/system-server/pegados-core-backup.service
+          test -s core/system-server/pegados-core-backup.timer
           python3 -m unittest discover -s core/system-server -p 'test_*.py' -v
       - name: Configurar Java
         uses: actions/setup-java@v4
