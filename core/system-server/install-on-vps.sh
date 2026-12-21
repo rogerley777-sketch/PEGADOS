@@ -32,13 +32,19 @@ else
 fi
 
 BASE="$(cd "$(dirname "$0")" && pwd)"
-install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server/data 2>/dev/null || {
-  if ! id pegados >/dev/null 2>&1; then
-    useradd --system --home /opt/pegados --shell /usr/sbin/nologin pegados
-  fi
-  install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server/data
-}
+if ! id pegados >/dev/null 2>&1; then
+  useradd --system --user-group --home /opt/pegados --shell /usr/sbin/nologin pegados
+fi
+install -d -o root -g root -m 0755 /opt/pegados
+install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server
+install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server/data
+install -d -o pegados -g pegados -m 0750 /opt/pegados/core-system/server/backups
+install -d -o root -g pegados -m 0750 /etc/pegados
+
 install -o pegados -g pegados -m 0750 "$BASE/server.py" /opt/pegados/core-system/server/server.py
+install -o pegados -g pegados -m 0750 "$BASE/backup.py" /opt/pegados/core-system/server/backup.py
+install -o root -g root -m 0644 "$BASE/pegados-core-backup.service" /etc/systemd/system/pegados-core-backup.service
+install -o root -g root -m 0644 "$BASE/pegados-core-backup.timer" /etc/systemd/system/pegados-core-backup.timer
 install -o pegados -g pegados -m 0640 "$BASE/pegados-core.service" /etc/systemd/system/pegados-core.service
 install -d -o root -g pegados -m 0750 /etc/pegados
 
