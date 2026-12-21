@@ -331,7 +331,7 @@ public final class CoreActivity extends Activity {
                 final String line = "SERVIDOR PEGADOS CONECTADO · " + activeCount + "/" + totalDomains
                     + " ACTIVOS · " + degraded + " DEGRADADOS · " + offline + " OFFLINE · " + pending + " PENDIENTES";
                 final String detail = summary.toString();
-                final String processMetrics = "LATENCIA " + latencyMs + " ms  ·  UPTIME " + (uptimeMs / 1000L) + " s\nPETICIONES " + requestsObserved + "  ·  MEMORIA " + (heapUsedBytes / 1048576L) + "/" + Math.max(1L, heapMaxBytes / 1048576L) + " MB";
+                final String processMetrics = "LATENCIA " + latencyMs + " ms  ·  UPTIME " + (uptimeMs / 1000L) + " s\nPETICIONES " + requestsObserved + "  ·  RSS " + (processRssBytes / 1048576L) + "/" + (processPeakRssBytes / 1048576L) + " MB";
                 refreshEventHistory(endpoint, config[1], eventHistoryView);
                 mainHandler.post(() -> {
                     if (telemetryStatusLabel != null) {
