@@ -154,3 +154,17 @@ Las escrituras administrativas admiten el encabezado opcional `Idempotency-Key` 
 ### Métodos HTTP permitidos
 
 La API privada solo acepta los métodos documentados: GET para lectura y POST para las operaciones CONTROL autorizadas. HEAD, PUT, PATCH, DELETE y OPTIONS se rechazan con HTTP 405, encabezado `Allow: GET, POST` y sin ejecutar cambios. No se habilita CORS por defecto.
+
+
+## VPS installer and scheduled backups
+
+The guarded installer `install-on-vps.sh` is intended for a PEGADOS-owned Ubuntu VPS only. It requires an already-installed Caddy service, a DNS name that resolves to the VPS, and root access. It does not purchase infrastructure or register a domain. It creates the restricted `pegados` service account, keeps the API bound to localhost, creates two independent server-side credentials only when the environment file does not already exist, configures the HTTPS reverse proxy, and enables the API service.
+
+The installer also enables a systemd timer for a verified SQLite backup every night at 02:15 UTC with up to 15 minutes of randomized delay. Backups are stored under `/opt/pegados/core-system/server/backups`, validated with SQLite integrity_check, protected with mode 0600, and retained according to `PEGADOS_CORE_BACKUP_KEEP` (default 14). Check timer status with:
+
+```sh
+systemctl list-timers pegados-core-backup.timer
+systemctl status pegados-core-backup.service
+```
+
+The read-only credential can be retrieved only on the server by an authorized root operator, for example with `sudo grep '^PEGADOS_CORE_READ_TOKEN=' /etc/pegados/core.env`. Do not paste it into chat, commit it, or include it in screenshots. Never use the CONTROL administrative token in the Android CORE client.
