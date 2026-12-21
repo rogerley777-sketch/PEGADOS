@@ -61,6 +61,7 @@ else
   echo "Existing /etc/pegados/core.env preserved; no secrets replaced."
 fi
 
+install -d -o root -g root -m 0755 /etc/caddy/Caddyfile.d
 cat > /etc/caddy/Caddyfile.d/pegados-core.caddy <<EOF
 $DOMAIN {
     encode zstd gzip
