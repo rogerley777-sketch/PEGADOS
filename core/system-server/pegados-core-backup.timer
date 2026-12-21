@@ -1,0 +1,11 @@
+[Unit]
+Description=Nightly verified PEGADOS CORE database backup
+
+[Timer]
+OnCalendar=*-*-* 02:15:00
+RandomizedDelaySec=900
+Persistent=true
+Unit=pegados-core-backup.service
+
+[Install]
+WantedBy=timers.target
