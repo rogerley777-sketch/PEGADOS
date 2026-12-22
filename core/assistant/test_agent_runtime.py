@@ -34,6 +34,14 @@ class AgentToolboxTests(unittest.TestCase):
         with self.assertRaises(ToolDenied):
             self.toolbox.invoke("config.change", {"mode": "unsafe"}, approval=grant)
 
+    def test_approval_is_one_time_use(self):
+        args = {"mode": "safe"}
+        grant = Approval("config.change", arguments_digest(args), "founder",
+                         time.time() + 30, "approval-once")
+        self.toolbox.invoke("config.change", args, approval=grant)
+        with self.assertRaises(ToolDenied):
+            self.toolbox.invoke("config.change", args, approval=grant)
+
     def test_critical_tools_are_blocked(self):
         grant = Approval("system.erase", arguments_digest({}), "founder",
                          time.time() + 30, "approval-003")
