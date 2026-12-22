@@ -45,7 +45,7 @@ install -o pegados -g pegados -m 0750 "$BASE/server.py" /opt/pegados/core-system
 install -o pegados -g pegados -m 0750 "$BASE/backup.py" /opt/pegados/core-system/server/backup.py
 install -o root -g root -m 0644 "$BASE/pegados-core-backup.service" /etc/systemd/system/pegados-core-backup.service
 install -o root -g root -m 0644 "$BASE/pegados-core-backup.timer" /etc/systemd/system/pegados-core-backup.timer
-install -o pegados -g pegados -m 0640 "$BASE/pegados-core.service" /etc/systemd/system/pegados-core.service
+install -o root -g root -m 0644 "$BASE/pegados-core.service" /etc/systemd/system/pegados-core.service
 install -d -o root -g pegados -m 0750 /etc/pegados
 
 if [[ ! -f /etc/pegados/core.env ]]; then
@@ -87,6 +87,7 @@ fi
 caddy validate --config /etc/caddy/Caddyfile
 systemctl daemon-reload
 systemctl enable --now pegados-core
+systemctl enable --now pegados-core-backup.timer
 systemctl reload caddy
 sleep 2
 curl --fail --silent --show-error http://127.0.0.1:8787/health
