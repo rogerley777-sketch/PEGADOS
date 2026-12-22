@@ -44,7 +44,17 @@ class AuditStore:
             id INTEGER PRIMARY KEY AUTOINCREMENT, created_at REAL NOT NULL,
             tool_name TEXT NOT NULL, risk TEXT NOT NULL, decision TEXT NOT NULL,
             actor TEXT NOT NULL, arguments_sha256 TEXT NOT NULL, detail TEXT NOT NULL)""")
+        self.db.execute("CREATE TABLE IF NOT EXISTS consumed_approvals (approval_id TEXT PRIMARY KEY, consumed_at REAL NOT NULL)")
         self.db.commit()
+
+    def consume_approval(self, approval_id: str) -> bool:
+        try:
+            with self.db:
+                self.db.execute("INSERT INTO consumed_approvals (approval_id, consumed_at) VALUES (?, ?)",
+                                (approval_id, time.time()))
+            return True
+        except sqlite3.IntegrityError:
+            return False
 
     def record(self, *, tool_name: str, risk: Risk, decision: str,
                actor: str, digest: str, detail: str) -> None:
@@ -81,6 +91,8 @@ class AgentToolbox:
             valid = (approval is not None and approval.tool_name == name
                 and approval.arguments_sha256 == digest and approval.approved_by == actor
                 and approval.expires_at > time.time() and bool(approval.approval_id))
+            if valid:
+                valid = self.audit.consume_approval(approval.approval_id)
             if not valid:
                 self.audit.record(tool_name=name, risk=tool.risk, decision="approval_required",
                     actor=actor, digest=digest, detail="exact_approval_missing_or_invalid")
