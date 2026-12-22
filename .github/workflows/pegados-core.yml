@@ -21,7 +21,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Verificar servidor propio PEGADOS CORE
         run: |
-          python3 -m py_compile core/system-server/server.py core/system-server/backup.py
+          python3 -m py_compile core/system-server/server.py core/system-server/backup.py core/assistant/agent_runtime.py
+          python3 -m unittest discover -s core/assistant -p 'test_*.py' -v
           bash -n core/system-server/install-on-vps.sh
           test -s core/system-server/pegados-core-backup.service
           test -s core/system-server/pegados-core-backup.timer
