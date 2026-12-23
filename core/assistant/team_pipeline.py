@@ -12,6 +12,7 @@ from typing import Mapping
 
 from ai_hub import ChatProvider
 from model_adapter import ProviderError
+from context_builder import KnowledgeContextBuilder
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,11 @@ class PegasusTeam:
         self.providers = dict(providers)
         self.specialists = specialists
         self.synthesis_provider = synthesis_provider
+
+    def run_grounded(self, user_request: str, context_builder: KnowledgeContextBuilder) -> TeamResult:
+        """Retrieve PEGADOS-only cited context before specialist orchestration."""
+        grounded = context_builder.build(user_request)
+        return self.run(user_request, verified_context=grounded.text)
 
     def run(self, user_request: str, *, verified_context: str = "") -> TeamResult:
         if not isinstance(user_request, str) or not user_request.strip():
