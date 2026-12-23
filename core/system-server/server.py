@@ -13,6 +13,12 @@ from urllib.parse import urlparse, parse_qs
 import shutil
 import time
 import resource
+import sys
+
+ASSISTANT_DIR = ROOT.parent / "assistant"
+sys.path.insert(0, str(ASSISTANT_DIR))
+PEGASUS_ENDPOINT = None
+PEGASUS_AUTHENTICATOR = None
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("PEGADOS_CORE_DB", str(ROOT / "data" / "core.db")))
@@ -295,6 +301,34 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == "/v1/pegasus/chat":
+            if PEGASUS_ENDPOINT is None or PEGASUS_AUTHENTICATOR is None:
+                return self.send_json(503, {"error": "pegasus_not_configured"})
+            values = self.headers.get_all("Authorization", [])
+            if len(values) != 1 or not values[0].startswith("Bearer "):
+                return self.send_json(401, {"error": "unauthorized"})
+            supplied = values[0][7:]
+            if not PEGASUS_AUTHENTICATOR.authenticate(supplied):
+                return self.send_json(401, {"error": "unauthorized"})
+            content_type = self.headers.get("Content-Type", "")
+            if self.headers.get_all("Transfer-Encoding", []):
+                self.close_connection = True
+                return self.send_json(400, {"error": "transfer_encoding_not_supported"})
+            lengths = self.headers.get_all("Content-Length", [])
+            if len(lengths) != 1 or not lengths[0].isdigit():
+                self.close_connection = True
+                return self.send_json(400, {"error": "content_length_required"})
+            length = int(lengths[0])
+            if length > PEGASUS_ENDPOINT.max_body_bytes:
+                self.close_connection = True
+                return self.send_json(413, {"error": "body_too_large"})
+            if length < 1:
+                return self.send_json(400, {"error": "empty_body"})
+            body = self.rfile.read(length)
+            status, payload = PEGASUS_ENDPOINT.handle(
+                founder_id="PEGADOS_OWNER", content_type=content_type, body=body
+            )
+            return self.send_json(status, payload)
         match = re.fullmatch(r"/v1/core/domains/(0[1-7])/status", path)
         if not match:
             return self.send_json(404, {"error": "not_found"})
@@ -402,7 +436,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(400, {"error": "invalid_json"})
 
 def main():
+    global PEGASUS_ENDPOINT, PEGASUS_AUTHENTICATOR
     initialize()
+    if os.environ.get("PEGADOS_PEGASUS_FOUNDER_TOKEN"):
+        try:
+            from private_service import build_private_pegasus_endpoint
+            PEGASUS_ENDPOINT, PEGASUS_AUTHENTICATOR = build_private_pegasus_endpoint()
+        except Exception as exc:
+            # Do not leak provider configuration, credentials, or exception text.
+            print("PEGASUS IA disabled: private service configuration invalid (%s)." % type(exc).__name__, flush=True)
     max_requests = int(os.environ.get("PEGADOS_CORE_MAX_CONCURRENT_REQUESTS", "64"))
     httpd = BoundedThreadingHTTPServer((BIND, PORT), Handler, max_requests)
     httpd.daemon_threads = True
