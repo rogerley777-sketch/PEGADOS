@@ -15,12 +15,11 @@ import time
 import resource
 import sys
 
+ROOT = Path(__file__).resolve().parent
 ASSISTANT_DIR = ROOT.parent / "assistant"
 sys.path.insert(0, str(ASSISTANT_DIR))
 PEGASUS_ENDPOINT = None
 PEGASUS_AUTHENTICATOR = None
-
-ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("PEGADOS_CORE_DB", str(ROOT / "data" / "core.db")))
 READ_TOKEN = os.environ.get("PEGADOS_CORE_READ_TOKEN", "")
 ADMIN_TOKEN = os.environ.get("PEGADOS_CONTROL_ADMIN_TOKEN", "")
