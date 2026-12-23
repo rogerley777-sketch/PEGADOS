@@ -559,11 +559,17 @@ public final class CoreActivity extends Activity {
         assistantAccess.setBackground(shape(Color.rgb(20, 25, 43), Color.rgb(92, 74, 145), 20));
         LinearLayout assistantHeader = new LinearLayout(this);
         assistantHeader.setGravity(Gravity.CENTER_VERTICAL);
-        assistantHeader.addView(label("ASISTENTE PRIVADO PEGADOS", 10, VIOLET, true),
+        assistantHeader.addView(label("PEGASUS IA · INTELIGENCIA CENTRAL", 10, VIOLET, true),
             new LinearLayout.LayoutParams(0, -2, 1));
-        chip(assistantHeader, "DESCONECTADO", AMBER);
+        chip(assistantHeader, "MOTOR NO CONECTADO", AMBER);
         assistantAccess.addView(assistantHeader);
         space(assistantAccess, 9);
+        assistantAccess.addView(label("PEGASUS IA", 22, WHITE, true));
+        space(assistantAccess, 4);
+        assistantAccess.addView(label("Un solo cerebro. Un equipo interno de especialistas. Una respuesta para el fundador.", 13, CYAN, true));
+        space(assistantAccess, 7);
+        assistantAccess.addView(label("Estado actual: interfaz identificada; conexión a modelos y memoria conversacional todavía pendiente.", 12, MUTED, false));
+        space(assistantAccess, 7);
         assistantAccess.addView(label("Supervisión técnica bajo autorización del propietario.", 15, WHITE, true));
         space(assistantAccess, 6);
         assistantAccess.addView(label("Permiso previsto: CORE de solo lectura. Sin acceso a contraseñas, tokens maestros, claves de firma, secretos, archivos privados ni consola del servidor.", 12, MUTED, false));
@@ -571,7 +577,7 @@ public final class CoreActivity extends Activity {
         assistantAccess.addView(label("CONTROL permanece separado. Cada operación sensible necesitará tu aprobación expresa y verificable.", 12, MUTED, false));
         space(assistantAccess, 10);
         Button assistantConnect = new Button(this);
-        assistantConnect.setText("CONEXIÓN NO HABILITADA · FALTA AUTENTICACIÓN PRIVADA");
+        assistantConnect.setText("PEGASUS IA · CONEXIÓN PENDIENTE");
         styleActionButton(assistantConnect, AMBER, false);
         assistantConnect.setEnabled(false);
         assistantConnect.setAlpha(0.72f);
