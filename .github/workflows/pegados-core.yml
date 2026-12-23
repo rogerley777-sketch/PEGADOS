@@ -89,6 +89,7 @@ jobs:
           fi
           sha256sum "$APK"
       - name: Publicar APK CORE verificada como descarga directa
+        if: github.event_name == 'push' && github.ref == 'refs/heads/pegados-core-clean-integration'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
