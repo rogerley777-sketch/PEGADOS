@@ -1,7 +1,10 @@
 import unittest
+from datetime import datetime, timezone
 
 from team_pipeline import PegasusTeam, Specialist
 from model_adapter import ProviderError
+from context_builder import KnowledgeContextBuilder
+from knowledge import KnowledgeIndex, KnowledgeSource
 
 
 class FakeProvider:
@@ -38,6 +41,28 @@ class PegasusTeamTests(unittest.TestCase):
         self.assertEqual(len(providers["research"].calls), 1)
         self.assertEqual(len(providers["security"].calls), 1)
         self.assertEqual(len(providers["synthesis"].calls), 1)
+
+    def test_run_grounded_retrieves_pegados_sources_before_specialists(self):
+        providers = self.make_team()
+        team = PegasusTeam(
+            providers, (Specialist("analyst", "research", "Analiza."),),
+            synthesis_provider="synthesis",
+        )
+        index = KnowledgeIndex((
+            KnowledgeSource(
+                source_id="api-safety",
+                title="PEGADOS API safety",
+                project="PEGADOS",
+                content="The API remains bound to localhost and is not public.",
+                updated_at=datetime(2026, 12, 23, tzinfo=timezone.utc),
+                reference="core/system-server/DEPLOYMENT-READINESS.md",
+            ),
+        ))
+        result = team.run_grounded("Check API safety", KnowledgeContextBuilder(index))
+        self.assertEqual(result.answer, "Resumen único para el fundador")
+        specialist_prompt = providers["research"].calls[0][1]["content"]
+        self.assertIn("api-safety", specialist_prompt)
+        self.assertIn("DEPLOYMENT-READINESS.md", specialist_prompt)
 
     def test_rejects_empty_or_oversized_request(self):
         providers = self.make_team()
