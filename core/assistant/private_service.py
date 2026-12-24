@@ -4,7 +4,6 @@ from __future__ import annotations
 import hmac
 import os
 
-from ai_hub import PegasusAIHub
 from chat_service import PegasusChatService
 from context_builder import KnowledgeContextBuilder
 from http_boundary import PegasusChatEndpoint
@@ -31,7 +30,6 @@ def build_private_pegasus_endpoint() -> tuple[PegasusChatEndpoint, FounderTokenA
     founder_token = os.environ.get("PEGADOS_PEGASUS_FOUNDER_TOKEN", "")
     authenticator = FounderTokenAuthenticator(founder_token)
     provider = OpenAICompatibleChat(ModelConfig.from_env())
-    hub = PegasusAIHub({"primary": provider}, {"general": "primary"})
     team = PegasusTeam(
         {"primary": provider},
         (
@@ -43,9 +41,6 @@ def build_private_pegasus_endpoint() -> tuple[PegasusChatEndpoint, FounderTokenA
         ),
         synthesis_provider="primary",
     )
-    # Hub is instantiated as the single-provider routing boundary. Team uses
-    # the same private provider for one specialist pass and one synthesis pass.
-    del hub
     service = PegasusChatService(
         team,
         KnowledgeContextBuilder(build_pegados_index()),
