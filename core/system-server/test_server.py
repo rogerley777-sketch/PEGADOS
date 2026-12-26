@@ -478,5 +478,56 @@ class CoreApiTests(unittest.TestCase):
         code, _ = self.request("/not-a-route")
         self.assertEqual(code, 404)
 
+    def test_pegasus_chat_requires_dedicated_founder_token(self):
+        from unittest.mock import patch
+
+        class Authenticator:
+            def authenticate(self, token):
+                return token == "founder-" + ("f" * 40)
+
+        class Endpoint:
+            max_body_bytes = 16384
+            def handle(self, founder_id, content_type, body):
+                raise AssertionError("unauthorized request must not reach endpoint")
+
+        with patch.object(server, "PEGASUS_AUTHENTICATOR", Authenticator()), patch.object(
+            server, "PEGASUS_ENDPOINT", Endpoint()
+        ):
+            code, payload = self.request(
+                "/v1/pegasus/chat", server.READ_TOKEN, "POST", {"message": "status"}
+            )
+        self.assertEqual(code, 401)
+        self.assertEqual(payload["error"], "unauthorized")
+
+    def test_pegasus_chat_delegates_only_after_founder_authentication(self):
+        from unittest.mock import patch
+
+        class Authenticator:
+            def authenticate(self, token):
+                return token == "founder-" + ("f" * 40)
+
+        class Endpoint:
+            max_body_bytes = 16384
+            def __init__(self):
+                self.calls = []
+            def handle(self, founder_id, content_type, body):
+                self.calls.append((founder_id, content_type, body))
+                return 200, {"answer": "Respuesta de prueba"}
+
+        endpoint = Endpoint()
+        token = "founder-" + ("f" * 40)
+        with patch.object(server, "PEGASUS_AUTHENTICATOR", Authenticator()), patch.object(
+            server, "PEGASUS_ENDPOINT", endpoint
+        ):
+            code, payload = self.request(
+                "/v1/pegasus/chat", token, "POST", {"message": "Revisa PEGADOS"}
+            )
+        self.assertEqual(code, 200)
+        self.assertEqual(payload["answer"], "Respuesta de prueba")
+        self.assertEqual(len(endpoint.calls), 1)
+        self.assertEqual(endpoint.calls[0][0], "PEGADOS_OWNER")
+        self.assertEqual(endpoint.calls[0][1], "application/json")
+        self.assertEqual(json.loads(endpoint.calls[0][2].decode("utf-8")), {"message": "Revisa PEGADOS"})
+
 if __name__ == "__main__":
     unittest.main()
