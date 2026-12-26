@@ -1,0 +1,17 @@
+[Unit]
+Description=Create and verify a PEGADOS CORE SQLite backup
+After=pegados-core.service
+Requires=pegados-core.service
+
+[Service]
+Type=oneshot
+User=pegados
+Group=pegados
+WorkingDirectory=/opt/pegados/core-system/server
+EnvironmentFile=/etc/pegados/core.env
+ExecStart=/usr/bin/python3 /opt/pegados/core-system/server/backup.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pegados/core-system/server/data /opt/pegados/core-system/server/backups
