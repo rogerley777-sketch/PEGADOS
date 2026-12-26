@@ -200,10 +200,10 @@ public final class CoreActivity extends Activity {
         return (SecretKey) store.getKey(KEY_ALIAS, null);
     }
 
-    private void savePrivateConfig(String endpoint, String token) throws Exception {
+    private void savePrivateConfig(String endpoint, String token, String founderToken) throws Exception {
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE, privateConfigKey());
-        byte[] encrypted = cipher.doFinal((endpoint + "\n" + token).getBytes(StandardCharsets.UTF_8));
+        byte[] encrypted = cipher.doFinal((endpoint + "\n" + token + "\n" + founderToken).getBytes(StandardCharsets.UTF_8));
         byte[] iv = cipher.getIV();
         byte[] packed = new byte[iv.length + encrypted.length];
         System.arraycopy(iv, 0, packed, 0, iv.length);
@@ -224,7 +224,8 @@ public final class CoreActivity extends Activity {
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.DECRYPT_MODE, privateConfigKey(), new GCMParameterSpec(128, iv));
         String[] values = new String(cipher.doFinal(encrypted), StandardCharsets.UTF_8).split("\n", 2);
-        if (values.length != 2) throw new IllegalStateException("Configuración privada inválida");
+        if (values.length == 2) return new String[]{values[0], values[1], ""};
+        if (values.length != 3) throw new IllegalStateException("Configuración privada inválida");
         return values;
     }
 
@@ -504,6 +505,17 @@ public final class CoreActivity extends Activity {
         tokenInput.setPadding(12, 9, 12, 9);
         tokenInput.setBackground(shape(PANEL_ALT, Color.rgb(57, 67, 94), 12));
         ownServer.addView(tokenInput);
+        space(ownServer, 7);
+        EditText founderTokenInput = new EditText(this);
+        founderTokenInput.setSingleLine(true);
+        founderTokenInput.setTextSize(13);
+        founderTokenInput.setTextColor(WHITE);
+        founderTokenInput.setHintTextColor(MUTED);
+        founderTokenInput.setHint("Token EXCLUSIVO de PEGASUS IA (distinto al token de lectura)");
+        founderTokenInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        founderTokenInput.setPadding(12, 9, 12, 9);
+        founderTokenInput.setBackground(shape(PANEL_ALT, Color.rgb(92, 74, 145), 12));
+        ownServer.addView(founderTokenInput);
         space(ownServer, 8);
         TextView serverStatus = label("SERVIDOR PROPIO SIN CONFIGURAR", 11, AMBER, true);
         ownServer.addView(serverStatus);
@@ -522,13 +534,15 @@ public final class CoreActivity extends Activity {
         saveServer.setOnClickListener(view -> {
             String endpoint = endpointInput.getText().toString().trim();
             String token = tokenInput.getText().toString().trim();
-            if (!isValidServerEndpoint(endpoint) || token.length() < 40) {
-                Toast.makeText(this, "Ingresa una URL HTTPS válida y el token privado del servidor PEGADOS.", Toast.LENGTH_LONG).show();
+            String founderToken = founderTokenInput.getText().toString().trim();
+            if (!isValidServerEndpoint(endpoint) || token.length() < 40 || founderToken.length() < 40 || token.equals(founderToken)) {
+                Toast.makeText(this, "Ingresa HTTPS y dos tokens distintos de al menos 40 caracteres: lectura y fundador PEGASUS.", Toast.LENGTH_LONG).show();
                 return;
             }
             try {
-                savePrivateConfig(endpoint, token);
+                savePrivateConfig(endpoint, token, founderToken);
                 tokenInput.setText("");
+                founderTokenInput.setText("");
                 Toast.makeText(this, "Configuración guardada cifrada en este dispositivo.", Toast.LENGTH_SHORT).show();
                 refreshOwnServer(serverStatus, domainStatus);
             } catch (Exception error) {
@@ -547,7 +561,9 @@ public final class CoreActivity extends Activity {
             String[] saved = loadPrivateConfig();
             if (saved != null) {
                 endpointInput.setText(saved[0]);
-                serverStatus.setText("SERVIDOR CONFIGURADO · PULSA ACTUALIZAR PARA VERIFICAR");
+                serverStatus.setText(saved.length > 2 && !saved[2].isEmpty()
+                    ? "SERVIDOR Y CREDENCIAL PEGASUS CONFIGURADOS · PULSA ACTUALIZAR PARA VERIFICAR"
+                    : "SERVIDOR CONFIGURADO · FALTA TOKEN EXCLUSIVO PEGASUS");
             }
         } catch (Exception ignored) {
             serverStatus.setText("CONFIGURACIÓN PRIVADA DAÑADA · VUELVE A CONFIGURAR");
