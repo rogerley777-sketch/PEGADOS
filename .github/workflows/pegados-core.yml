@@ -1,0 +1,112 @@
+name: PEGADOS CORE - APK ORIGINAL FIRMADA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - pegados-core-clean-integration
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build_core_signed:
+    name: Compilar, firmar y verificar PEGADOS CORE
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout rama aislada
+        uses: actions/checkout@v4
+      - name: Verificar servidor propio PEGADOS CORE
+        run: |
+          python3 -m py_compile core/system-server/server.py core/system-server/backup.py core/assistant/agent_runtime.py core/assistant/knowledge.py core/assistant/model_adapter.py core/assistant/ai_hub.py core/assistant/context_builder.py core/assistant/team_pipeline.py core/assistant/chat_service.py core/assistant/http_boundary.py core/assistant/private_service.py
+          python3 -m unittest discover -s core/assistant -p 'test_*.py' -v
+          bash -n core/system-server/install-on-vps.sh
+          test -s core/system-server/pegados-core-backup.service
+          test -s core/system-server/pegados-core-backup.timer
+          python3 -m unittest discover -s core/system-server -p 'test_*.py' -v
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Exigir firma original exclusiva de CORE
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.PEGADOS_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PEGADOS_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PEGADOS_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PEGADOS_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" || -z "$STORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+            echo "::error::Faltan secretos de firma PEGADOS existentes. No se generará una APK de reemplazo."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/pegados-core-original.jks"
+          chmod 600 "$RUNNER_TEMP/pegados-core-original.jks"
+          echo "PEGADOS_CORE_KEYSTORE_PATH=$RUNNER_TEMP/pegados-core-original.jks" >> "$GITHUB_ENV"
+          echo "PEGADOS_CORE_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "PEGADOS_CORE_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "PEGADOS_CORE_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          KEYTOOL="$(command -v keytool || true)"
+          if [[ -z "$KEYTOOL" || ! -x "$KEYTOOL" ]]; then
+            echo "::error::No se encontró keytool en el JDK configurado."
+            exit 1
+          fi
+          KEYTOOL_OUTPUT="$("$KEYTOOL" -list -v -keystore "$RUNNER_TEMP/pegados-core-original.jks" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)"
+          KEY_CERT_SHA256="$(printf '%s\\n' "$KEYTOOL_OUTPUT" | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1 | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          if [[ ! "$KEY_CERT_SHA256" =~ ^[a-f0-9]{64}$ ]]; then
+            echo "::error::No se pudo obtener la huella SHA-256 del certificado contenido en el keystore PEGADOS."
+            exit 1
+          fi
+          echo "PEGADOS_CORE_EXPECTED_CERT_SHA256=$KEY_CERT_SHA256" >> "$GITHUB_ENV"
+      - name: Instalar Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
+      - name: Compilar APK release firmada
+        run: gradle --no-daemon :core:assembleRelease
+      - name: Verificar paquete, firma y certificado original
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="core/build/outputs/apk/release/core-release.apk"
+          test -s "$APK"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "com.pegados.core"
+          SIGNATURE="$("$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK")"
+          printf '%s\\n' "$SIGNATURE"
+          ACTUAL_CERT_SHA256="$(printf '%s\\n' "$SIGNATURE" | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1 | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          if [[ -z "$ACTUAL_CERT_SHA256" || "$ACTUAL_CERT_SHA256" != "$PEGADOS_CORE_EXPECTED_CERT_SHA256" ]]; then
+            echo "::error::La huella del certificado de la APK no coincide con el certificado original registrado por el propietario."
+            exit 1
+          fi
+          sha256sum "$APK"
+      - name: Publicar APK CORE verificada como descarga directa
+        if: github.event_name == 'push' && github.ref == 'refs/heads/pegados-core-clean-integration'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="core/build/outputs/apk/release/core-release.apk"
+          TAG="pegados-core-build-${GITHUB_RUN_NUMBER}"
+          ASSET="PEGADOS-CORE-OFICIAL.apk"
+          cp "$APK" "$ASSET"
+          gh release create "$TAG" "$ASSET" --repo "$GITHUB_REPOSITORY" --title "PEGADOS CORE - Build #${GITHUB_RUN_NUMBER}" --notes "APK release firmada. Certificado original PEGADOS verificado en CI. Rama: ${GITHUB_REF_NAME}."
+      - name: Publicar artefacto de respaldo
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEGADOS-CORE-APK-ORIGINAL-FIRMADA
+          path: core/build/outputs/apk/release/core-release.apk
+          if-no-files-found: error
+          retention-days: 90
+      - name: Eliminar keystore temporal
+        if: always()
+        run: rm -f "$RUNNER_TEMP/pegados-core-original.jks"

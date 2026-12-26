@@ -1,0 +1,28 @@
+# Optional HTTPS edge. Start with:
+# docker compose -f compose.yaml -f compose.proxy.yaml up -d --build
+services:
+  pegados-core:
+    expose:
+      - "8787"
+  caddy:
+    image: caddy:2
+    container_name: pegados-edge
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      pegados-core:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  caddy_data:
+  caddy_config:
