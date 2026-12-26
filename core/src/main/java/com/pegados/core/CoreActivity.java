@@ -265,6 +265,82 @@ public final class CoreActivity extends Activity {
         });
     }
 
+    private void sendPegasusMessage(String message, TextView transcript, Button sendButton) {
+        networkExecutor.execute(() -> {
+            HttpsURLConnection connection = null;
+            try {
+                String[] config = loadPrivateConfig();
+                if (config == null || config.length < 3 || config[2].length() < 40 || config[1].equals(config[2])) {
+                    throw new IllegalStateException("Configura el token exclusivo del fundador para PEGASUS IA.");
+                }
+                String endpoint = config[0].replaceAll("/+$", "");
+                if (!isValidServerEndpoint(endpoint)) throw new IllegalStateException("Servidor HTTPS no válido.");
+                JSONObject request = new JSONObject();
+                request.put("message", message);
+                byte[] body = request.toString().getBytes(StandardCharsets.UTF_8);
+                if (body.length > 12000) throw new IllegalArgumentException("El mensaje supera el límite permitido.");
+                URL url = new URL(endpoint + "/v1/pegasus/chat");
+                connection = (HttpsURLConnection) url.openConnection();
+                connection.setRequestMethod("POST");
+                connection.setConnectTimeout(10000);
+                connection.setReadTimeout(45000);
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Authorization", "Bearer " + config[2]);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                connection.setRequestProperty("Accept", "application/json");
+                connection.setFixedLengthStreamingMode(body.length);
+                try (java.io.OutputStream output = connection.getOutputStream()) {
+                    output.write(body);
+                }
+                int code = connection.getResponseCode();
+                InputStream input = code >= 200 && code < 300 ? connection.getInputStream() : connection.getErrorStream();
+                ByteArrayOutputStream output = new ByteArrayOutputStream();
+                if (input != null) {
+                    byte[] buffer = new byte[2048];
+                    int read;
+                    while ((read = input.read(buffer)) != -1) {
+                        if (output.size() + read > 65536) throw new IllegalStateException("Respuesta del servidor demasiado grande.");
+                        output.write(buffer, 0, read);
+                    }
+                    input.close();
+                }
+                JSONObject payload = new JSONObject(output.toString("UTF-8"));
+                if (code != 200) {
+                    String error = payload.optString("error", "HTTP " + code);
+                    throw new IllegalStateException("PEGASUS no disponible: " + error);
+                }
+                String answer = payload.optString("answer", "").trim();
+                if (answer.isEmpty()) throw new IllegalStateException("PEGASUS devolvió una respuesta vacía.");
+                JSONArray contributors = payload.optJSONArray("contributors");
+                StringBuilder display = new StringBuilder("PEGASUS IA\\n").append(answer);
+                if (contributors != null && contributors.length() > 0) {
+                    display.append("\\n\\nAnálisis interno: ");
+                    for (int i = 0; i < contributors.length(); i++) {
+                        if (i > 0) display.append(", ");
+                        display.append(contributors.optString(i));
+                    }
+                }
+                final String result = display.toString();
+                mainHandler.post(() -> {
+                    transcript.setText(result);
+                    sendButton.setEnabled(true);
+                    sendButton.setText("ENVIAR A PEGASUS IA");
+                    sendButton.setAlpha(1f);
+                });
+            } catch (Exception error) {
+                final String messageText = error.getMessage() == null ? "No se pudo conectar con PEGASUS IA." : error.getMessage();
+                mainHandler.post(() -> {
+                    transcript.setText("PEGASUS IA · CONEXIÓN NO DISPONIBLE\\n" + messageText);
+                    sendButton.setEnabled(true);
+                    sendButton.setText("REINTENTAR");
+                    sendButton.setAlpha(1f);
+                });
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        });
+    }
+
     private void refreshOwnServer(final TextView status, final TextView domains) {
         networkExecutor.execute(() -> {
             HttpsURLConnection connection = null;
@@ -611,19 +687,38 @@ public final class CoreActivity extends Activity {
         chatInput.setTextColor(WHITE);
         chatInput.setHintTextColor(MUTED);
         chatInput.setHint("Escribe a PEGASUS IA...");
-        chatInput.setEnabled(false);
+        chatInput.setEnabled(true);
         chatInput.setPadding(12, 10, 12, 10);
         chatInput.setBackground(shape(PANEL_ALT, Color.rgb(57, 67, 94), 12));
         assistantAccess.addView(chatInput);
         space(assistantAccess, 6);
         Button assistantConnect = new Button(this);
-        assistantConnect.setText("CHAT NO DISPONIBLE · FALTA CONEXIÓN PRIVADA");
-        styleActionButton(assistantConnect, AMBER, false);
-        assistantConnect.setEnabled(false);
-        assistantConnect.setAlpha(0.72f);
+        assistantConnect.setText("ENVIAR A PEGASUS IA");
+        styleActionButton(assistantConnect, CYAN, true);
+        assistantConnect.setOnClickListener(view -> {
+            String message = chatInput.getText().toString().trim();
+            if (message.isEmpty()) {
+                Toast.makeText(this, "Escribe tu consulta para PEGASUS IA.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (message.length() > 8000) {
+                Toast.makeText(this, "La consulta supera el límite de 8.000 caracteres.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            chatInput.setText("");
+            chatTranscript.removeAllViews();
+            chatTranscript.addView(label("TÚ", 10, CYAN, true));
+            space(chatTranscript, 4);
+            chatTranscript.addView(label(message, 12, WHITE, false));
+            space(chatTranscript, 8);
+            chatTranscript.addView(label("PEGASUS IA · CONSULTANDO SERVIDOR PRIVADO...", 10, VIOLET, true));
+            assistantConnect.setEnabled(false);
+            assistantConnect.setText("CONSULTANDO...");
+            sendPegasusMessage(message, (TextView) chatTranscript.getChildAt(chatTranscript.getChildCount() - 1), assistantConnect);
+        });
         assistantAccess.addView(assistantConnect);
         space(assistantAccess, 5);
-        assistantAccess.addView(label("El chat se activará después de desplegar el servidor, configurar el proveedor de modelos y probar autenticación, autorización y revocación. No se enviarán mensajes ni se inventarán respuestas antes de eso.", 10, AMBER, false));
+        assistantAccess.addView(label("El chat envía consultas solo por HTTPS y usa la credencial exclusiva del fundador, separada del token de lectura. Si el servidor o el motor no están configurados, mostrará el error real; no simula respuestas.", 10, AMBER, false));
         root.addView(assistantAccess);
 
         space(root, 14);
